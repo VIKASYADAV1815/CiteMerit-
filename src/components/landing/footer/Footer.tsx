@@ -6,6 +6,7 @@ const COLUMNS = [
     links: [
       { label: "About", href: "#story" },
       { label: "FAQ", href: "#faq" },
+      { label: "Waitlist", href: "/waitlist" },
     ],
   },
   {

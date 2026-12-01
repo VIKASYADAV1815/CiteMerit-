@@ -72,7 +72,7 @@ export function AuditPromptInspector({
       <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <h2 className="text-[19px] font-medium tracking-[-0.025em] text-[#141416]">
-            Live Buyer Prompt Inspector
+            Buyer Prompt Inspector
           </h2>
           <p className="mt-0.5 text-[12.5px] font-light text-black/45">
             Select any buyer question to inspect exact AI recommendations and
@@ -128,7 +128,7 @@ export function AuditPromptInspector({
                           : "text-black/45"
                       }`}
                     >
-                      {mentionCount}/5 engines
+                      {mentionCount}/3 engines
                     </span>
                   </div>
                   <p

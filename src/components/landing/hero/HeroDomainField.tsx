@@ -151,14 +151,14 @@ export function HeroDomainField() {
           </div>
         </div>
 
-        <div className="shrink-0 text-[13.5px]">
+        <div className="shrink-0 text-[12.5px] sm:text-[13.5px]">
           <HeroPrimaryButton type="submit" />
         </div>
       </form>
 
       {/* Boxless dissolve-ui AvatarStack + Clean Floating Telemetry Caption (Zero outer box) */}
       <div
-        className="mt-4 flex flex-wrap items-center justify-center gap-3 text-[12.5px] font-normal text-white/90"
+        className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[11.5px] sm:gap-3 sm:text-[12.5px] font-normal text-white/90"
         style={STACK_VARS}
       >
         <AvatarStack avatars={ENGINE_AVATARS} max={5} size="sm" />

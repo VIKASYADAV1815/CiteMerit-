@@ -8,10 +8,10 @@ export function PreFooterButtons() {
       <RimButton
         withArrow
         onClick={() => {
-          window.location.assign("/audit/citemerit.com");
+          window.location.assign("/waitlist");
         }}
       >
-        See a sample report
+        Join the waitlist
       </RimButton>
       <RimButton
         white

@@ -25,10 +25,10 @@ const PLANS: PlanSpec[] = [
     monthlyPrice: 39,
     yearlyMonthlyEquivalent: 31,
     yearlyTotal: "$372 yearly · planned",
-    ctaLabel: "See sample report",
-    limitsSummary: "1 domain · 10 buyer prompts",
+    ctaLabel: "Join waitlist",
+    limitsSummary: "1 domain · 10 prompts · 3 engines",
     features: [
-      { label: "Weekly AI visibility scan", detail: "3 engines" },
+      { label: "Weekly AI visibility scan" },
       { label: "Source gaps & AI-readiness check" },
       { label: "Top 3 actions every week" },
       { label: "Launch Kit & Reply Helper" },
@@ -46,13 +46,17 @@ const PLANS: PlanSpec[] = [
     yearlyMonthlyEquivalent: 79,
     yearlyTotal: "$948 yearly · planned",
     popular: true,
-    ctaLabel: "See sample report",
-    limitsSummary: "3 domains · 25 buyer prompts",
+    ctaLabel: "Join waitlist",
+    limitsSummary: "3 domains · 25 prompts · 3 engines",
     features: [
-      { label: "Everything in Starter, with higher limits" },
-      { label: "Weekly scan plus limited extra scans", detail: "3 engines" },
-      { label: "200 reply drafts / month" },
+      { label: "Weekly AI visibility scan + limited extra scans" },
+      { label: "Source gaps & AI-readiness check" },
+      { label: "Top 3 actions every week" },
+      { label: "Launch Kit & Reply Helper" },
+      { label: "Comparison page drafts" },
+      { label: "200 reply drafts / month", detail: "4x" },
       { label: "Up to 1,000 X posts checked / month" },
+      { label: "Weekly email with what changed" },
     ],
   },
   {
@@ -239,7 +243,7 @@ export function PricingSection() {
                       {plan.popular ? (
                         <RimButton
                           withArrow
-                          onClick={() => window.location.assign("/audit/citemerit.com")}
+                          onClick={() => window.location.assign("/waitlist")}
                           className="!w-full justify-center"
                         >
                           {plan.ctaLabel}
@@ -248,7 +252,7 @@ export function PricingSection() {
                         <RimButton
                           white
                           onClick={() => {
-                            if (plan.id !== "agency") window.location.assign("/audit/citemerit.com");
+                            if (plan.id !== "agency") window.location.assign("/waitlist");
                           }}
                           className="!w-full justify-center"
                         >

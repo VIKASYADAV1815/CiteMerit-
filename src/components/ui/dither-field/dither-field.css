@@ -74,12 +74,16 @@
 
 @media (max-width: 640px) {
   .dh-dither h1 {
-    font-size: 36px;
+    font-size: clamp(27px, 8vw, 32px);
+    line-height: 1.14;
   }
   .dh-dither p {
-    font-size: 15px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
+  /* top padding clears the navbar so the block sits in the visual centre */
   .dh-dither-content {
-    padding: 0 20px 88px;
+    padding: 56px 20px 0;
   }
 }

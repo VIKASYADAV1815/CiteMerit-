@@ -39,8 +39,9 @@ export function AuditReportClient({
     setIsScanning(true);
   };
 
+  /* No trial yet: every upgrade button leads to the waitlist */
   const openTrialModal = () => {
-    setShowTrialModal(true);
+    window.location.assign("/waitlist");
   };
 
   const onboardingUrl = `/onboarding?domain=${encodeURIComponent(report.domain)}`;

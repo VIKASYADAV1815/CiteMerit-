@@ -19,9 +19,7 @@ import type {
 const CHANNEL_FILTERS: { id: "all" | SourceChannelId; label: string }[] = [
   { id: "all", label: "All" },
   { id: "x", label: "X" },
-  { id: "producthunt", label: "Product Hunt" },
   { id: "reddit", label: "Reddit" },
-  { id: "hn", label: "Hacker News" },
 ];
 
 const REPLY_TONES: { id: ReplyToneId; label: string }[] = [
@@ -231,11 +229,10 @@ export function AuditCitedSources({
       <div className="mb-4 flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div className="min-w-0">
           <h2 className="text-[19px] font-medium tracking-[-0.025em] text-[#141416]">
-            High-Weight Cited Sources Ready to Capture
+            Cited sources where you could show up
           </h2>
           <p className="mt-0.5 text-[12.5px] font-light text-black/45">
-            First 2 live threads unlocked with ready-to-post drafts across X,
-            Product Hunt, Reddit &amp; Ask HN.
+            Two example sources with drafts you would review and post yourself.
           </p>
         </div>
 
@@ -342,8 +339,7 @@ export function AuditCitedSources({
                 {report.brandName}
               </h3>
               <p className="mx-auto mt-1.5 max-w-[360px] text-[12.5px] font-light leading-[1.55] text-black/50">
-                Access every open X, Product Hunt, Reddit &amp; Ask HN thread,
-                24/7 autonomous buyer agents, and 1-click GEO comparison pages
+                CiteMerit is still being built. Join the waitlist to hear about source gaps, weekly actions and page drafts
                 for{" "}
                 <span className="font-normal text-[#141416]">
                   {report.domain}
@@ -354,13 +350,13 @@ export function AuditCitedSources({
               <div className="mt-5 flex justify-center">
                 <div className="text-[13px]">
                   <RimButton withArrow onClick={onUnlockClick}>
-                    Unlock full audit &amp; start trial
+                    Join the waitlist
                   </RimButton>
                 </div>
               </div>
 
               <p className="mt-3 text-[11.5px] font-light text-black/40">
-                7-day free trial · Cancel anytime · No spam automation
+                Early development · You approve every post
               </p>
             </div>
           </div>

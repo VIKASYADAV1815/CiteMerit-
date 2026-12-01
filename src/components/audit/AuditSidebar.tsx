@@ -34,9 +34,9 @@ interface AuditSidebarProps {
 }
 
 const LOCKED_WORKSPACE_ITEMS = [
-  { id: "agents", label: "24/7 AI Agents", icon: Bot },
+  { id: "agents", label: "5 AI Agents", icon: Bot },
   { id: "geo-studio", label: "GEO Page Studio", icon: FileCode2 },
-  { id: "alerts", label: "Live Alert Routing", icon: Bell },
+  { id: "alerts", label: "Weekly Updates", icon: Bell },
   { id: "radar", label: "Competitor Radar", icon: Radar },
 ] as const;
 
@@ -181,10 +181,10 @@ export function AuditSidebar({
               </div>
             </div>
             <div className="flex items-center justify-between px-2.5 pb-1.5 pt-2 text-[10.5px]">
-              <span className="font-medium text-black/55">Public snapshot</span>
+              <span className="font-medium text-black/55">Example data</span>
               <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Live
+                Demo
               </span>
             </div>
           </div>
@@ -317,7 +317,7 @@ export function AuditSidebar({
               Unlock {remainingSources} hidden sources
             </div>
             <p className="mt-1 text-[11.5px] font-light leading-[1.45] text-black/45">
-              24/7 AI buyer agents &amp; GEO pages for{" "}
+              Weekly actions &amp; page drafts for{" "}
               <span className="font-normal text-[#141416]">{domain}</span>.
             </p>
 
@@ -326,7 +326,7 @@ export function AuditSidebar({
               onClick={onUnlockClick}
               className="group mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#141416] px-3 py-2 text-[12px] font-medium text-white transition-colors hover:bg-[#232327]"
             >
-              <span>Unlock workspace</span>
+              <span>Join waitlist</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </button>
           </div>

@@ -190,7 +190,7 @@ export function AuditScoreOverview({
                     AI Visibility Score
                   </h2>
                   <p className="mt-0.5 text-[12px] font-light text-black/45">
-                    5 buyer prompts · 5 answer engines
+                    5 buyer prompts · 3 answer engines · example
                   </p>
                 </div>
 
@@ -437,7 +437,7 @@ export function AuditScoreOverview({
                 </p>
               </div>
               <span className="hidden shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 font-mono text-[10.5px] font-medium text-emerald-700 sm:inline-block">
-                5 engines live
+                3 engines · example
               </span>
             </div>
 
@@ -871,7 +871,7 @@ export function AuditScoreOverview({
             tag: "Citations",
             tagClass: "bg-sky-500/10 text-sky-700",
             title: "Capture 4 open cited threads",
-            sub: `Reply on X, Product Hunt & r/SaaS where ${report.geoGap.targetCompetitor} is cited`,
+            sub: `Reply on X & r/SaaS where ${report.geoGap.targetCompetitor} is cited`,
             impact: "+19% SOV",
             pct: 25,
             ringColor: "#E85D26",
@@ -894,7 +894,7 @@ export function AuditScoreOverview({
             step: "03",
             priority: "Auto",
             priorityClass: "bg-amber-500/10 text-amber-700",
-            tag: "24/7 Agent",
+            tag: "Weekly plan",
             tagClass: "bg-emerald-500/10 text-emerald-700",
             title: "Activate Churn & Buyer Radar",
             sub: `15-min Slack & Telegram alerts on ${report.geoGap.targetCompetitor} complaints`,

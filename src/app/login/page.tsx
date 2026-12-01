@@ -1,17 +1,6 @@
-import type { Metadata } from "next";
-import { AuthShell } from "@/components/auth/AuthShell";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Log in — CiteMerit",
-  description:
-    "Sign in to track AI search citations, live buyer threads, and GEO comparison pages.",
-};
-
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ domain?: string }>;
-}) {
-  const { domain } = await searchParams;
-  return <AuthShell initialMode="login" prefillDomain={domain} />;
+/* Accounts are not open yet. To bring auth back, render <AuthShell /> here again. */
+export default function LoginPage() {
+  redirect("/waitlist");
 }

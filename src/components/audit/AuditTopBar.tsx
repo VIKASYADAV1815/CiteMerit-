@@ -131,7 +131,7 @@ export function AuditTopBar({
           <button
             type="button"
             onClick={onRerunScan}
-            title="Re-run live scan"
+            title="Replay demo"
             className="inline-flex h-[34px] items-center gap-1.5 rounded-[10px] bg-white/95 px-2.5 text-[12px] font-medium text-black/65 transition-colors hover:bg-white hover:text-[#141416] sm:px-3"
           >
             <RotateCw className="h-3.5 w-3.5 text-black/45" />
@@ -158,7 +158,7 @@ export function AuditTopBar({
 
           <div className="text-[12px] sm:text-[12.5px]">
             <RimButton withArrow onClick={onStartTrial}>
-              <span className="hidden sm:inline">Start 7-day trial</span>
+              <span className="hidden sm:inline">Join waitlist</span>
               <span className="sm:hidden">Trial</span>
             </RimButton>
           </div>

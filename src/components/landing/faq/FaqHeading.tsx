@@ -20,14 +20,14 @@ export function FaqHeading() {
           <span>Still have a specific question?</span>
         </div>
         <p className="mt-1.5 text-[12.5px] font-normal leading-[1.5] text-black/45">
-          CiteMerit is still being built. See an example of how
-          a report could look.
+          CiteMerit is still being built. Join the waitlist to
+          hear about early access.
         </p>
         <a
-          href="#visibility-gap"
+          href="/waitlist"
           className="mt-3 inline-flex items-center gap-1.5 rounded-[8px] bg-[#f3f3f6] px-3 py-1.5 text-[12px] font-normal text-[#141416] no-underline transition-colors hover:bg-[#F05A28] hover:text-white"
         >
-          <span>See the example flow</span>
+          <span>Join the waitlist</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

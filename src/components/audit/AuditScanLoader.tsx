@@ -14,23 +14,19 @@ import type { AiEngineId, SourceChannelId } from "@/lib/audit/types";
 const ENGINES: { id: AiEngineId; label: string }[] = [
   { id: "chatgpt", label: "ChatGPT" },
   { id: "perplexity", label: "Perplexity" },
-  { id: "claude", label: "Claude" },
   { id: "gemini", label: "Gemini" },
-  { id: "grok", label: "Grok" },
 ];
 
 const CHANNELS: { id: SourceChannelId; label: string }[] = [
   { id: "x", label: "X" },
-  { id: "producthunt", label: "Product Hunt" },
   { id: "reddit", label: "Reddit" },
-  { id: "hn", label: "Ask HN" },
 ];
 
 const STATUS_LINES = [
-  "Extracting brand DNA & category competitors",
-  "Querying 5 AI answer engines on buyer prompts",
-  "Cross-matching X, Product Hunt, Reddit & Ask HN",
-  "Verifying comparison pages & JSON-LD schema",
+  "Loading the demo report",
+  "Showing how 3 AI engines would appear",
+  "Adding example X & Reddit sources",
+  "Adding example page checks",
 ];
 
 /* 5 precision architectural rails converging from top 5 chips (x: 48, 144, 240, 336, 432) into center hub (x: 240, y: 74) */
@@ -211,7 +207,7 @@ export function AuditScanLoader({
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E85D26]" />
                 </span>
                 <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-black/55">
-                  Citation Engine // Live
+                  Demo // Example data
                 </span>
               </div>
               <div className="flex items-center gap-2">
