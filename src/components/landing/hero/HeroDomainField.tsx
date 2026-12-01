@@ -103,11 +103,11 @@ export function HeroDomainField() {
   };
 
   return (
-    <div className="mx-auto mt-7 w-full max-w-[440px]">
-      {/* Compact solid-white floating domain bar (restored original 440px width & visible https://) */}
+    <div className="mx-auto mt-6 w-full max-w-[360px] sm:mt-7 sm:max-w-[440px]">
+      {/* Compact solid-white floating domain bar (stacked touch-friendly card on <640px, horizontal pill on sm+) */}
       <form
         onSubmit={handleSubmit}
-        className="flex w-full items-center gap-1.5 rounded-[12px] bg-white p-1.5 transition-all duration-150"
+        className="flex w-full flex-col items-stretch gap-2 rounded-[14px] bg-white p-2 transition-all duration-150 sm:flex-row sm:items-center sm:gap-1.5 sm:rounded-[12px] sm:p-1.5"
         style={{
           boxShadow:
             "0 20px 44px -14px rgba(112, 30, 5, 0.32), 0 2px 6px rgba(112, 30, 5, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1)",
@@ -117,10 +117,10 @@ export function HeroDomainField() {
           Enter your domain
         </label>
 
-        <div className="relative flex min-w-0 flex-1 items-center overflow-hidden py-1 pl-3 pr-2">
+        <div className="relative flex min-w-0 flex-1 items-center overflow-hidden rounded-[9px] bg-black/[0.03] py-2.5 pl-3 pr-2.5 sm:rounded-none sm:bg-transparent sm:py-1 sm:pl-3 sm:pr-2">
           <span
             aria-hidden="true"
-            className="mr-1.5 shrink-0 select-none text-[13.5px] font-normal text-black/35"
+            className="mr-1.5 shrink-0 select-none text-[14px] font-normal text-black/35 sm:text-[13.5px]"
           >
             https://
           </span>
@@ -137,12 +137,12 @@ export function HeroDomainField() {
               onBlur={() => setIsFocused(false)}
               onChange={(e) => setDomain(e.target.value)}
               placeholder={isFocused ? "yourstartup.com" : ""}
-              className="w-full min-w-0 bg-transparent text-[14px] font-normal text-[#141416] placeholder:text-black/30 focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-[16px] font-normal text-[#141416] placeholder:text-black/30 focus:outline-none sm:text-[14px]"
             />
             {!isFocused && domain.length === 0 && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-nowrap text-[14px] font-normal text-black/30"
+                className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-nowrap text-[15px] font-normal text-black/30 sm:text-[14px]"
               >
                 <span className="truncate">{typedText}</span>
                 <span className="ml-0.5 inline-block h-3.5 w-[1px] shrink-0 animate-pulse bg-black/30" />
@@ -151,23 +151,26 @@ export function HeroDomainField() {
           </div>
         </div>
 
-        <div className="shrink-0 text-[12.5px] sm:text-[13.5px]">
-          <HeroPrimaryButton type="submit" />
+        <div className="w-full shrink-0 text-[14px] sm:w-auto sm:text-[13.5px]">
+          <HeroPrimaryButton
+            type="submit"
+            className="w-full justify-center sm:w-auto"
+          />
         </div>
       </form>
 
       {/* Boxless dissolve-ui AvatarStack + Clean Floating Telemetry Caption (Zero outer box) */}
       <div
-        className="mt-4 flex items-center justify-center gap-2.5 whitespace-nowrap text-[11px] sm:gap-3 sm:text-[12.5px] font-normal text-white/90"
+        className="mt-4 flex items-center justify-center gap-2 whitespace-nowrap text-[11.5px] font-normal text-white/95 sm:gap-3 sm:text-[12.5px] sm:text-white/90"
         style={STACK_VARS}
       >
         {/* The stack box is as wide as its spread state. The negative margin hides that spare room,
             so the closed row stays centred and hovering spreads the icons leftwards without moving anything.
             Very narrow phones have no room to spread, so it is switched off there. */}
-        <div className="-ml-[50px] flex h-7 shrink-0 max-[374px]:pointer-events-none">
+        <div className="-ml-[46px] flex h-7 shrink-0 max-[374px]:pointer-events-none sm:-ml-[50px]">
           <AvatarStack avatars={ENGINE_AVATARS} max={5} size="sm" spreadGap={4} />
         </div>
-        <span className="text-center font-medium text-[#141416] sm:font-normal sm:text-white">
+        <span className="text-center font-normal text-white">
           3 AI engines · Claude <span className="hidden sm:inline">coming </span>soon
           <span className="hidden sm:inline"> · X &amp; Reddit</span>
         </span>

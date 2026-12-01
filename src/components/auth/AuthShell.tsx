@@ -8,6 +8,7 @@ import { ArrowLeft, Check, Eye, EyeOff, Link2, Lock, Mail, User } from "lucide-r
 import { DitherField } from "@/components/ui/dither-field/dither-field";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
 import { METALLIC_PLATE_STYLE } from "@/components/landing/visibility-gap/HardwarePrimitives";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 function GoogleColorIcon() {
   return (
@@ -53,21 +54,7 @@ function BrushedAuthEmblem() {
         className="relative z-10 grid h-[44px] w-[44px] place-items-center rounded-[13px]"
         style={METALLIC_PLATE_STYLE}
       >
-        <svg
-          viewBox="0 0 22 22"
-          fill="none"
-          className="h-[22px] w-[22px]"
-          aria-hidden="true"
-        >
-          <circle
-            cx="11"
-            cy="11"
-            r="5.25"
-            stroke="#E85D26"
-            strokeWidth="1.9"
-          />
-          <circle cx="11" cy="11" r="1.9" fill="#141416" />
-        </svg>
+        <BrandMark className="h-[28px] w-[28px]" />
       </div>
     </div>
   );
@@ -146,29 +133,7 @@ export function AuthShell({
             href="/"
             className="inline-flex items-center gap-2 text-white no-underline transition-opacity hover:opacity-85"
           >
-            <svg
-              viewBox="0 0 22 22"
-              fill="none"
-              className="h-[22px] w-[22px]"
-              aria-hidden="true"
-            >
-              <rect
-                x="1.5"
-                y="1.5"
-                width="19"
-                height="19"
-                rx="5.5"
-                fill="#ffffff"
-              />
-              <circle
-                cx="11"
-                cy="11"
-                r="4.25"
-                stroke="#E85D26"
-                strokeWidth="1.7"
-              />
-              <circle cx="11" cy="11" r="1.4" fill="#E85D26" />
-            </svg>
+            <BrandMark onOrange className="h-[28px] w-[28px]" />
             <span
               translate="no"
               className="text-[15.5px] font-medium tracking-[-0.02em] text-white"

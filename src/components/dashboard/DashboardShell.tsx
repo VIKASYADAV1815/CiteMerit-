@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { AuditScanLoader } from "@/components/audit/AuditScanLoader";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { WORKSPACE_PROFILE } from "@/lib/dashboard/mockDashboardData";
 
 const PRIMARY_NAV = [
@@ -124,29 +125,7 @@ function SidebarContent({
             onClick={onNavigate}
             className="inline-flex items-center gap-2 text-[#141416] no-underline transition-opacity hover:opacity-75"
           >
-            <svg
-              viewBox="0 0 22 22"
-              fill="none"
-              className="h-[19px] w-[19px]"
-              aria-hidden="true"
-            >
-              <rect
-                x="1.5"
-                y="1.5"
-                width="19"
-                height="19"
-                rx="5.5"
-                fill="#141416"
-              />
-              <circle
-                cx="11"
-                cy="11"
-                r="4.25"
-                stroke="#E85D26"
-                strokeWidth="1.6"
-              />
-              <circle cx="11" cy="11" r="1.4" fill="#E85D26" />
-            </svg>
+            <BrandMark className="h-[26px] w-[26px]" />
             <span
               translate="no"
               className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"

@@ -91,6 +91,11 @@ export function WaitlistModal() {
           your details to hear about early access.
         </p>
 
+        <p className="mx-auto mb-4 max-w-[340px] rounded-[10px] border border-[#E85D26]/20 bg-[#fff7f3] px-3 py-2 text-center text-[12.5px] leading-[1.5] text-[#141416]">
+          <strong className="font-semibold text-[#b8430f]">Early access:</strong>{" "}
+          the first 10 founders get a free manual mini audit.
+        </p>
+
         <WaitlistCount />
 
         <WaitlistForm />

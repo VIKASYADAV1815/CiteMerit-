@@ -72,18 +72,23 @@
   line-height: 1.56;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
+  .dh-dither {
+    min-height: 100svh;
+  }
   .dh-dither h1 {
-    font-size: clamp(27px, 8vw, 32px);
-    line-height: 1.14;
+    font-size: clamp(30px, 8.2vw, 37px);
+    line-height: 1.13;
+    letter-spacing: -0.032em;
   }
   .dh-dither p {
+    max-width: 340px;
     margin-top: 14px;
-    font-size: 13.5px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.54;
   }
-  /* top padding clears the navbar so the block sits in the visual centre */
+  /* Keeps the entire mobile hero centered inside the solid rich orange upper canvas above the halftone wave */
   .dh-dither-content {
-    padding: 56px 20px 0;
+    padding: 84px 18px 128px;
   }
 }

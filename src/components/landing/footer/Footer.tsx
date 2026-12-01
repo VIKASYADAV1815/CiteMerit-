@@ -1,4 +1,5 @@
 import "./footer-glow.css";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 const COLUMNS = [
   {
@@ -36,31 +37,9 @@ export function Footer() {
           <div className="dh-footer-brand-block">
             <a
               href="/"
-              className="inline-flex items-center gap-2 text-[15.5px] font-normal tracking-[-0.02em] text-[#141416] no-underline"
+              className="inline-flex items-center gap-2 text-[15.5px] font-medium tracking-[-0.02em] text-[#141416] no-underline"
             >
-              <svg
-                viewBox="0 0 22 22"
-                fill="none"
-                className="h-[20px] w-[20px]"
-                aria-hidden="true"
-              >
-                <rect
-                  x="1.5"
-                  y="1.5"
-                  width="19"
-                  height="19"
-                  rx="5.5"
-                  fill="#141416"
-                />
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="4.25"
-                  stroke="#F05A28"
-                  strokeWidth="1.6"
-                />
-                <circle cx="11" cy="11" r="1.4" fill="#F05A28" />
-              </svg>
+              <BrandMark className="h-[27px] w-[27px]" />
               <span translate="no">CiteMerit</span>
             </a>
             <p>

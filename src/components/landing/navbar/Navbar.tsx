@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 const NAV_LINKS = [
   { label: "Citations", href: "#visibility-gap" },
@@ -20,38 +21,16 @@ export function Navbar() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <div className="mx-auto grid h-[76px] max-w-[1120px] grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-[66px] max-w-[1120px] grid-cols-[1fr_auto] items-center gap-4 px-4 sm:h-[76px] sm:gap-6 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         {/* Brand */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 justify-self-start text-white no-underline transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 justify-self-start text-white no-underline transition-opacity hover:opacity-90 sm:gap-2.5"
         >
-          <svg
-            viewBox="0 0 22 22"
-            fill="none"
-            className="h-[20px] w-[20px]"
-            aria-hidden="true"
-          >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="19"
-              height="19"
-              rx="5.5"
-              fill="#ffffff"
-            />
-            <circle
-              cx="11"
-              cy="11"
-              r="4.25"
-              stroke="#E85D26"
-              strokeWidth="1.6"
-            />
-            <circle cx="11" cy="11" r="1.4" fill="#E85D26" />
-          </svg>
+          <BrandMark onOrange className="h-[25px] w-[25px] sm:h-[28px] sm:w-[28px]" />
           <span
             translate="no"
-            className="text-[15.5px] font-medium tracking-[-0.02em] text-white"
+            className="font-['Open_Runde',system-ui,sans-serif] text-[19px] leading-none font-medium tracking-[-0.032em] text-white sm:text-[22px]"
           >
             CiteMerit
           </span>
@@ -92,8 +71,8 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center justify-self-end gap-2.5 sm:gap-3.5">
-          <div className="text-[13.5px]">
+        <div className="flex items-center justify-self-end gap-2 sm:gap-3.5">
+          <div className="text-[12.5px] sm:text-[13.5px]">
             <Link href="/waitlist" className="no-underline">
               <RimButton white>Join waitlist</RimButton>
             </Link>
@@ -104,7 +83,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid h-10 w-10 place-items-center rounded-[9px] bg-white/[0.16] text-white lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-[9px] bg-white/[0.16] text-white sm:h-10 sm:w-10 lg:hidden"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
               <path

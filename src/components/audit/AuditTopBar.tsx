@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Link2, RotateCw, Search } from "lucide-react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { BrandMark } from "@/components/brand/BrandMark";
 import { normalizeDomainInput } from "@/lib/audit/generateAuditReport";
 
 export function AuditTopBar({
@@ -69,29 +70,7 @@ export function AuditTopBar({
           href="/"
           className="inline-flex shrink-0 items-center gap-2 text-[#141416] no-underline lg:hidden"
         >
-          <svg
-            viewBox="0 0 22 22"
-            fill="none"
-            className="h-[19px] w-[19px]"
-            aria-hidden="true"
-          >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="19"
-              height="19"
-              rx="5.5"
-              fill="#141416"
-            />
-            <circle
-              cx="11"
-              cy="11"
-              r="4.25"
-              stroke="#E85D26"
-              strokeWidth="1.6"
-            />
-            <circle cx="11" cy="11" r="1.4" fill="#E85D26" />
-          </svg>
+          <BrandMark className="h-[26px] w-[26px]" />
           <span
             translate="no"
             className="hidden text-[14.5px] font-medium tracking-[-0.02em] text-[#141416] sm:inline"

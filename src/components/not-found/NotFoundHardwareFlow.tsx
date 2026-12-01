@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Compass, Unlink2 } from "lucide-react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { BrandMark } from "@/components/brand/BrandMark";
 import {
   HardwareScrews,
   MagneticHousing,
@@ -32,29 +33,7 @@ export function NotFoundHardwareFlow() {
             href="/"
             className="inline-flex items-center gap-2 text-[#141416] no-underline transition-opacity hover:opacity-75"
           >
-            <svg
-              viewBox="0 0 22 22"
-              fill="none"
-              className="h-[20px] w-[20px]"
-              aria-hidden="true"
-            >
-              <rect
-                x="1.5"
-                y="1.5"
-                width="19"
-                height="19"
-                rx="5.5"
-                fill="#141416"
-              />
-              <circle
-                cx="11"
-                cy="11"
-                r="4.25"
-                stroke="#E85D26"
-                strokeWidth="1.6"
-              />
-              <circle cx="11" cy="11" r="1.4" fill="#E85D26" />
-            </svg>
+            <BrandMark className="h-[27px] w-[27px]" />
             <span
               translate="no"
               className="text-[15px] font-medium tracking-[-0.02em] text-[#141416]"
