@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { WaitlistCount } from "./WaitlistCount";
 import { WaitlistForm } from "./WaitlistForm";
 
 export const OPEN_WAITLIST_EVENT = "open-waitlist";
@@ -85,10 +86,12 @@ export function WaitlistModal() {
         >
           Join the waitlist
         </h2>
-        <p className="mx-auto mb-5 mt-2 max-w-[320px] text-center text-[13px] leading-[1.55] text-black/50">
+        <p className="mx-auto mb-3 mt-2 max-w-[320px] text-center text-[13px] leading-[1.55] text-black/50">
           CiteMerit is still being built, so accounts are not open yet. Leave
           your details to hear about early access.
         </p>
+
+        <WaitlistCount />
 
         <WaitlistForm />
       </div>
