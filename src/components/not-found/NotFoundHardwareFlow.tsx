@@ -59,7 +59,7 @@ export function NotFoundHardwareFlow() {
               translate="no"
               className="text-[15px] font-medium tracking-[-0.02em] text-[#141416]"
             >
-              CiteSniper
+              CiteMerit
             </span>
           </Link>
         </div>
@@ -211,7 +211,7 @@ export function NotFoundHardwareFlow() {
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <Link href="/" className="no-underline">
-                  <RimButton withArrow>Return to CiteSniper</RimButton>
+                  <RimButton withArrow>Return to CiteMerit</RimButton>
                 </Link>
                 <Link
                   href="/dashboard"

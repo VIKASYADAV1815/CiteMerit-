@@ -17,3 +17,6 @@ coverage/
 .DS_Store
 Thumbs.db
 .vercel
+
+# temporary production build check
+.buildcheck/

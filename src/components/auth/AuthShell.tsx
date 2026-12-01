@@ -32,7 +32,7 @@ function GoogleColorIcon() {
   );
 }
 
-/* Machined brushed-aluminum app emblem inside subtle dot-matrix halo (100% CiteSniper hardware DNA) */
+/* Machined brushed-aluminum app emblem inside subtle dot-matrix halo (100% CiteMerit hardware DNA) */
 function BrushedAuthEmblem() {
   return (
     <div className="relative mx-auto flex h-[64px] w-[64px] items-center justify-center">
@@ -173,7 +173,7 @@ export function AuthShell({
               translate="no"
               className="text-[15.5px] font-medium tracking-[-0.02em] text-white"
             >
-              CiteSniper
+              CiteMerit
             </span>
           </Link>
 
@@ -190,7 +190,7 @@ export function AuthShell({
           </Link>
         </header>
 
-        {/* Center Floating Double-Tray Card (100% CiteSniper #e4e5e9 + #ffffff + #E85D26 Theme) */}
+        {/* Center Floating Double-Tray Card (100% CiteMerit #e4e5e9 + #ffffff + #E85D26 Theme) */}
         <main className="relative z-10 mx-auto my-auto flex w-full max-w-[408px] flex-col items-center py-6">
           {prefillDomain && (
             <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-black/20 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-md">
@@ -199,7 +199,7 @@ export function AuthShell({
             </div>
           )}
 
-          {/* Outer CiteSniper Signature Tray (#e4e5e9) */}
+          {/* Outer CiteMerit Signature Tray (#e4e5e9) */}
           <div className="w-full rounded-[24px] bg-[#e4e5e9]/95 p-1.5 backdrop-blur-xl">
             {/* Inner Pure White Stage */}
             <div className="rounded-[19px] bg-white px-6 py-7 sm:px-7">
@@ -340,7 +340,7 @@ export function AuthShell({
                         </div>
                       )}
 
-                      {/* Signature CiteSniper Vermilion RimButton */}
+                      {/* Signature CiteMerit Vermilion RimButton */}
                       <div className="pt-1.5 text-[13.5px]">
                         <RimButton
                           type="submit"
@@ -416,7 +416,7 @@ export function AuthShell({
 
         {/* Quiet Bottom Strip */}
         <footer className="relative z-10 mx-auto flex w-full max-w-[1200px] items-center justify-between text-[11.5px] font-light text-black/45">
-          <span>© {new Date().getFullYear()} CiteSniper</span>
+          <span>© {new Date().getFullYear()} CiteMerit</span>
           <div className="flex items-center gap-4">
             <Link
               href="/#pricing"

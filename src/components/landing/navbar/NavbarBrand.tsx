@@ -27,7 +27,7 @@ export function NavbarBrand() {
         translate="no"
         className="text-[15px] font-semibold tracking-[-0.02em] text-[#000000]"
       >
-        CiteSniper
+        CiteMerit
       </span>
     </Link>
   );

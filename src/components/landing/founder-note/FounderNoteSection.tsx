@@ -20,21 +20,20 @@ export function FounderNoteSection() {
 
           <div className="mt-5 space-y-4 text-[15.5px] font-normal leading-[1.7] text-black/55">
             <p className="m-0">
-              We asked ChatGPT for the best tool in our own category—and watched
-              it hand buyers to three older competitors from a single unlocked
-              Reddit thread. Nobody was tracking which threads actually feed AI
-              answers.
+              More buyers can now ask AI which tool to use. I started CiteMerit
+              with one question: when they ask about a product like yours, who
+              gets named, and why might you be missing?
             </p>
             <p className="m-0">
-              Instead of spamming links or drowning in keyword alerts, we built
-              CiteSniper to find those exact high-weight threads and help
-              founders leave helpful, rule-safe replies before the next crawl.
+              I&apos;m building it to turn that answer into a few honest actions
+              each week, with drafts you review yourself. No bot accounts and no
+              promised rankings.
             </p>
           </div>
 
           <div className="mt-8 flex items-center justify-between gap-4 border-t border-black/[0.06] pt-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-black/40">
-              Built for founders &amp; agencies
+              Being built for founders
             </span>
 
             <div className="flex items-center gap-3">
@@ -72,7 +71,7 @@ export function FounderNoteSection() {
                   </svg>
                 </div>
                 <span className="mt-0.5 text-[11.5px] font-normal text-black/45">
-                  Founder, CiteSniper
+                  Founder, CiteMerit
                 </span>
               </div>
             </div>

@@ -31,7 +31,7 @@ function formatBrandName(domain: string): string {
     framer: "Framer",
     cal: "Cal.com",
     resend: "Resend",
-    citesniper: "CiteSniper",
+    citemerit: "CiteMerit",
   };
   if (presets[root]) return presets[root];
   return root
@@ -149,7 +149,7 @@ export function generateAuditReport(rawDomain: string): AuditReport {
     domain,
     brandName,
     category: preset.category,
-    scannedAtLabel: "Just now · Live snapshot",
+    scannedAtLabel: "Sample report · Example data, not a real scan",
     visibilityScore: baseScore,
     grade,
     mentionedPrompts,

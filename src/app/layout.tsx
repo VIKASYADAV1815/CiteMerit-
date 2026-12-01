@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CiteSniper — Get Recommended First on ChatGPT, Perplexity & Claude",
+  title: "CiteMerit: Get found by AI. Join the right conversations.",
   description:
-    "Audit where AI answer engines cite your competitors. Deploy 24/7 autonomous agents across X, Product Hunt, Reddit & HN, and publish GEO comparison pages so LLMs pick you.",
+    "CiteMerit is an early-stage tool for founders: see who AI recommends instead of you, what to fix, and which conversations to join.",
 };
 
 export const viewport: Viewport = {

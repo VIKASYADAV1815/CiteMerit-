@@ -229,7 +229,7 @@ export function OnboardingWizard({
             translate="no"
             className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"
           >
-            CiteSniper
+            CiteMerit
           </span>
         </Link>
 

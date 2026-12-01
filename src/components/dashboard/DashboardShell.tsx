@@ -151,7 +151,7 @@ function SidebarContent({
               translate="no"
               className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"
             >
-              CiteSniper
+              CiteMerit
             </span>
           </Link>
           <span className="rounded-full bg-white/90 px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-[#E85D26]">

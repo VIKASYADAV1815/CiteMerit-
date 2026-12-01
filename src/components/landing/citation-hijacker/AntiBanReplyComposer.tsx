@@ -24,7 +24,7 @@ export function AntiBanReplyComposer({ thread }: AntiBanReplyComposerProps) {
   const replyText = thread.replies[mode];
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(replyText);
+    navigator.clipboard?.writeText(replyText).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -36,7 +36,7 @@ export function AntiBanReplyComposer({ thread }: AntiBanReplyComposerProps) {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[13px] font-medium text-black/50">
-              {thread.channelLabel} · Original thread
+              {thread.channelLabel} · Example conversation
             </span>
             <Status state="live">{thread.safetyStatus}</Status>
           </div>
@@ -53,7 +53,7 @@ export function AntiBanReplyComposer({ thread }: AntiBanReplyComposerProps) {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <span className="text-[13px] font-medium text-[#141416]">
-              AI Agent draft tone
+              Draft style
             </span>
             <SegmentedControl
               label="Reply tone"
@@ -75,7 +75,7 @@ export function AntiBanReplyComposer({ thread }: AntiBanReplyComposerProps) {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2">
           <span className="text-[13px] text-black/50">
-            Estimated visibility lift:{" "}
+            Goal:{" "}
             <strong className="font-medium text-[#141416]">
               {thread.lift}
             </strong>
@@ -86,7 +86,7 @@ export function AntiBanReplyComposer({ thread }: AntiBanReplyComposerProps) {
               {copied ? "Copied" : "Copy reply"}
             </RimButton>
             <RimButton withArrow onClick={handleCopy}>
-              Open thread
+              Copy & post
             </RimButton>
           </div>
         </div>

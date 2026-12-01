@@ -96,7 +96,7 @@ export function AuditTopBar({
             translate="no"
             className="hidden text-[14.5px] font-medium tracking-[-0.02em] text-[#141416] sm:inline"
           >
-            CiteSniper
+            CiteMerit
           </span>
         </Link>
 

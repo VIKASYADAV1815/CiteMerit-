@@ -2,26 +2,25 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { RedditIcon } from "@/components/landing/hero/AiEngineIcons";
 
 const ALERT_CHANNELS = [
   {
+    id: "email",
+    name: "Weekly Email",
+    detail: "Top 3 actions + changes",
+    toast: "Example: weekly plan ready",
+  },
+  {
     id: "slack",
     name: "Slack",
-    detail: "#buyer-leads · instant",
-    toast: "Pinged #buyer-leads · r/SaaS (14s)",
+    detail: "Weekly updates in Slack",
+    toast: "Slack updates are coming soon",
   },
   {
     id: "telegram",
     name: "Telegram",
-    detail: "@founder_alerts · < 20s",
-    toast: "Sent to @founder_alerts · Ask HN (18s)",
-  },
-  {
-    id: "email",
-    name: "Email Digest",
-    detail: "Daily 9am · top 5 buyers",
-    toast: "Queued in daily digest · 5 leads",
+    detail: "Weekly updates in Telegram",
+    toast: "Telegram updates are coming soon",
   },
 ] as const;
 
@@ -80,17 +79,18 @@ function MailIcon() {
 
 export function FeatureAlertTimelineCard() {
   const [enabled, setEnabled] = useState<Record<ChannelId, boolean>>({
-    slack: true,
-    telegram: true,
-    email: false,
+    slack: false,
+    telegram: false,
+    email: true,
   });
-  const [lastTouched, setLastTouched] = useState<ChannelId>("slack");
+  const [lastTouched, setLastTouched] = useState<ChannelId>("email");
 
   const activeToast =
     ALERT_CHANNELS.find((c) => c.id === lastTouched) ?? ALERT_CHANNELS[0];
-  const activeCount = Object.values(enabled).filter(Boolean).length;
 
+  /* Only email is planned for V1; the other channels are not switchable yet */
   const handleToggle = (id: ChannelId) => {
+    if (id !== "email") return;
     setEnabled((prev) => ({ ...prev, [id]: !prev[id] }));
     setLastTouched(id);
   };
@@ -102,7 +102,15 @@ export function FeatureAlertTimelineCard() {
         {/* Top Live Delivery Pill (Dynamic-Island inspired calm toast) */}
         <div className="flex items-center justify-between gap-2 rounded-[11px] bg-[#f3f4f7] px-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
-            <RedditIcon className="h-5 w-5 shrink-0" />
+            <span className="grid h-5 w-5 shrink-0 place-items-center">
+              {lastTouched === "slack" ? (
+                <SlackIcon />
+              ) : lastTouched === "telegram" ? (
+                <TelegramIcon />
+              ) : (
+                <MailIcon />
+              )}
+            </span>
             <AnimatePresence mode="wait">
               <motion.span
                 key={`${lastTouched}-${String(enabled[lastTouched])}`}
@@ -112,14 +120,14 @@ export function FeatureAlertTimelineCard() {
                 transition={{ duration: 0.16 }}
                 className="truncate text-[10.5px] font-medium text-[#141416]"
               >
-                {enabled[lastTouched]
-                  ? activeToast.toast
-                  : `${activeToast.name} alerts paused`}
+                {activeToast.id === "email" && !enabled.email
+                  ? "Weekly email paused"
+                  : activeToast.toast}
               </motion.span>
             </AnimatePresence>
           </div>
           <span className="shrink-0 font-mono text-[9px] text-[#15803d]">
-            {activeCount}/3 on
+            {enabled.email ? "Email on" : "Email off"}
           </span>
         </div>
 
@@ -153,14 +161,21 @@ export function FeatureAlertTimelineCard() {
                     </div>
                   </div>
 
+                  {ch.id !== "email" && (
+                    <span className="shrink-0 rounded-[5px] bg-[#fff1eb] px-1.5 py-0.5 font-mono text-[9px] font-medium text-[#d64a17]">
+                      Soon
+                    </span>
+                  )}
+
                   {/* Tactile Apple iOS Sliding Switch */}
                   <button
                     type="button"
                     role="switch"
+                    disabled={ch.id !== "email"}
                     aria-checked={isOn}
                     aria-label={`Toggle ${ch.name}`}
                     onClick={() => handleToggle(ch.id)}
-                    className={`relative h-[20px] w-[34px] shrink-0 rounded-full p-[2px] transition-colors ${
+                    className={`relative h-[20px] w-[34px] shrink-0 rounded-full p-[2px] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                       isOn ? "bg-[#10b981]" : "bg-black/15"
                     }`}
                   >
@@ -186,11 +201,11 @@ export function FeatureAlertTimelineCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          15-minute buyer intercept alerts
+          Updates without the dashboard
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Get instant Slack or Telegram alerts with a ready reply the moment a
-          buyer asks for a tool in your category.
+          A weekly email with your top actions and what changed.
+          Slack and Telegram are coming soon.
         </p>
       </div>
     </article>

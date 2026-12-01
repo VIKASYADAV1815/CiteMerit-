@@ -10,17 +10,16 @@ import {
 import { normalizeDomainInput } from "@/lib/audit/generateAuditReport";
 
 const TYPEWRITER_DOMAINS = [
-  "postiz.com",
-  "rankprompt.com",
-  "bazzly.ai",
-  "chatseo.app",
+  "citemerit.com",
+  "60frames.studio",
+  "snapicon.dev",
 ];
 
 function svgDataUrl(svg: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-/* Official AI engine & community SVG badges for dissolve-ui AvatarStack (5 shown + "+4" chip = 9 engines) */
+/* Official AI engine & community SVG badges for dissolve-ui AvatarStack (3 engines + 2 channels) */
 const ENGINE_AVATARS: AvatarStackItem[] = [
   {
     id: "chatgpt",
@@ -30,10 +29,10 @@ const ENGINE_AVATARS: AvatarStackItem[] = [
     ),
   },
   {
-    id: "claude",
-    name: "Anthropic Claude",
+    id: "perplexity",
+    name: "Perplexity",
     src: svgDataUrl(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 509.64"><rect width="512" height="509.64" fill="#D77655"/><path fill="#FCF2EE" fill-rule="nonzero" d="M142.27 316.619l73.655-41.326 1.238-3.589-1.238-1.996-3.589-.001-12.31-.759-42.084-1.138-36.498-1.516-35.361-1.896-8.897-1.895-8.34-10.995.859-5.484 7.482-5.03 10.717.935 23.683 1.617 35.537 2.452 25.782 1.517 38.193 3.968h6.064l.86-2.451-2.073-1.517-1.618-1.517-36.776-24.922-39.81-26.338-20.852-15.166-11.273-7.683-5.687-7.204-2.451-15.721 10.237-11.273 13.75.935 3.513.936 13.928 10.716 29.749 23.027 38.848 28.612 5.687 4.727 2.275-1.617.278-1.138-2.553-4.271-21.13-38.193-22.546-38.848-10.035-16.101-2.654-9.655c-.935-3.968-1.617-7.304-1.617-11.374l11.652-15.823 6.445-2.073 15.545 2.073 6.547 5.687 9.655 22.092 15.646 34.78 24.265 47.291 7.103 14.028 3.791 12.992 1.416 3.968 2.449-.001v-2.275l1.997-26.641 3.69-32.707 3.589-42.084 1.239-11.854 5.863-14.206 11.652-7.683 9.099 4.348 7.482 10.716-1.036 6.926-4.449 28.915-8.72 45.294-5.687 30.331h3.313l3.792-3.791 15.342-20.372 25.782-32.227 11.374-12.789 13.27-14.129 8.517-6.724 16.1-.001 11.854 17.617-5.307 18.199-16.581 21.029-13.75 17.819-19.716 26.54-12.309 21.231 1.138 1.694 2.932-.278 44.536-9.479 24.062-4.347 28.714-4.928 12.992 6.066 1.416 6.167-5.106 12.613-30.71 7.583-36.018 7.204-53.636 12.689-.657.48.758.935 24.164 2.275 10.337.556h25.301l47.114 3.514 12.309 8.139 7.381 9.959-1.238 7.583-18.957 9.655-25.579-6.066-59.702-14.205-20.474-5.106-2.83-.001v1.694l17.061 16.682 31.266 28.233 39.152 36.397 1.997 8.999-5.03 7.102-5.307-.758-34.401-25.883-13.27-11.651-30.053-25.302-1.996-.001v2.654l6.926 10.136 36.574 54.975 1.895 16.859-2.653 5.485-9.479 3.311-10.414-1.895-21.408-30.054-22.092-33.844-17.819-30.331-2.173 1.238-10.515 113.261-4.929 5.788-11.374 4.348-9.478-7.204-5.03-11.652 5.03-23.027 6.066-30.052 4.928-23.886 4.449-29.674 2.654-9.858-.177-.657-2.173.278-22.37 30.71-34.021 45.977-26.919 28.815-6.445 2.553-11.173-5.789 1.037-10.337 6.243-9.2 37.257-47.392 22.47-29.371 14.508-16.961-.101-2.451h-.859l-98.954 64.251-17.618 2.275-7.583-7.103.936-11.652 3.589-3.791 29.749-20.474-.101.102.024.101z"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1b808d"/><text x="32" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff">P</text></svg>`
     ),
   },
   {
@@ -44,10 +43,10 @@ const ENGINE_AVATARS: AvatarStackItem[] = [
     ),
   },
   {
-    id: "grok",
-    name: "xAI Grok",
+    id: "x",
+    name: "X",
     src: svgDataUrl(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#ffffff"/><g transform="translate(96,102) scale(0.625)"><path fill-rule="evenodd" clip-rule="evenodd" d="M197.76 315.52l170.197-125.803c8.342-6.186 20.267-3.776 24.256 5.803 20.907 50.539 11.563 111.253-30.08 152.939-41.621 41.685-99.562 50.816-152.512 29.994l-57.834 26.816c82.965 56.768 183.701 42.731 246.656-20.33 49.941-50.006 65.408-118.166 50.944-179.627l.128.149c-20.971-90.282 5.162-126.378 58.666-200.17 1.28-1.75 2.56-3.499 3.819-5.291l-70.421 70.507v-.214l-243.883 245.27m-35.072 30.528c-59.563-56.96-49.28-145.088 1.515-195.926 37.568-37.61 99.136-52.97 152.874-30.4l57.707-26.666a166.554 166.554 0 00-39.019-21.334 191.467 191.467 0 00-208.042 41.942c-54.038 54.101-71.04 137.301-41.856 208.298 21.802 53.056-13.931 90.582-49.92 128.47C23.104 463.915 10.304 477.333 0 491.541l162.56-145.386" fill="#000"/></g></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#141416"/><text x="32" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff">X</text></svg>`
     ),
   },
   {
@@ -57,10 +56,6 @@ const ENGINE_AVATARS: AvatarStackItem[] = [
       `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect width="512" height="512" fill="#ff4500"/><g transform="translate(1.249 1.608) scale(1.99024)"><circle cx="200.6" cy="123.7" r="29.9" fill="#ffffff"/><circle cx="55.4" cy="123.7" r="29.9" fill="#ffffff"/><ellipse cx="128.1" cy="149.3" rx="85.3" ry="64" fill="#ffffff"/><circle cx="90" cy="141" r="14" fill="#ff4500"/><circle cx="166" cy="141" r="14" fill="#ff4500"/><path d="M128.1 166.2c-10.4 0-20.3.5-29.5 1.4-1.6.2-2.6 1.8-2 3.2 5.2 12.3 17.3 21 31.5 21s26.3-8.6 31.5-21c.6-1.5-.4-3.1-2-3.2-9.2-.8-19.1-1.4-29.5-1.4z" fill="#172e35"/><circle cx="174.8" cy="55.5" r="21.2" fill="#ffffff"/><path d="M127.8 88c-2.5 0-4.6-1.1-4.6-2.7 0-19 15.4-34.4 34.4-34.4 2.5 0 4.6 2.1 4.6 4.6 0 2.5-2.1 4.6-4.6 4.6-13.9 0-25.2 11.3-25.2 25.2 0 1.7-2.1 2.7-4.6 2.7z" fill="#172e35"/></g></svg>`
     ),
   },
-  { id: "perplexity", name: "Perplexity Sonar" },
-  { id: "x", name: "X Discussions" },
-  { id: "ph", name: "Product Hunt" },
-  { id: "hn", name: "Hacker News" },
 ];
 
 const STACK_VARS = {
@@ -102,7 +97,7 @@ export function HeroDomainField() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const rawTarget = domain.trim() || TYPEWRITER_DOMAINS[phraseIndex] || "postiz.com";
+    const rawTarget = domain.trim() || TYPEWRITER_DOMAINS[phraseIndex] || "citemerit.com";
     const cleanDomain = normalizeDomainInput(rawTarget);
     router.push(`/audit/${encodeURIComponent(cleanDomain)}`);
   };
@@ -167,8 +162,8 @@ export function HeroDomainField() {
         style={STACK_VARS}
       >
         <AvatarStack avatars={ENGINE_AVATARS} max={5} size="sm" />
-        <span className="text-white/85">
-          5 AI engines · 4 live channels · 30s free audit
+        <span className="text-center text-white [text-shadow:0_1px_3px_rgba(110,30,4,0.75),0_0_12px_rgba(110,30,4,0.55)]">
+          3 AI engines · Claude coming soon · X &amp; Reddit
         </span>
       </div>
     </div>

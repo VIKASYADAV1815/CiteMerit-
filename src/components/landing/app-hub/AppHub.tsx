@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { AnimatePresence, motion } from "framer-motion";
 import {
   OpenAiIcon,
-  ClaudeIcon,
+  PerplexityIcon,
   GeminiIcon,
   RedditIcon,
   XIcon,
 } from "@/components/landing/hero/AiEngineIcons";
 
 type EngineKey = "chatgpt" | "perplexity" | "gemini";
-type ChannelKey = "x" | "ph" | "reddit";
+type ChannelKey = "x" | "ph" | "reddit"; // "ph" slot now shows blog lists
 
 const INTERCEPT_EVENTS: {
   engineId: EngineKey;
@@ -27,42 +27,42 @@ const INTERCEPT_EVENTS: {
 }[] = [
   {
     engineId: "chatgpt",
-    engineName: "ChatGPT Search",
-    time: "Just now",
+    engineName: "ChatGPT",
+    time: "Example",
     channelId: "x",
-    channelTitle: "X · @sarah_saas live",
-    threadTitle: "Paying $129/mo for Ahrefs just to track AI mentions?",
+    channelTitle: "X · example post",
+    threadTitle: "What do you use to make demo videos?",
     draftSnippet:
-      "Track the exact 10 prompts ChatGPT cites—we jumped to #1 in 7 days…",
-    actionTag: "X Reply Draft",
-    intent: "96% Intent",
-    lift: "+26% SOV",
+      "Founder here, so I'm biased: I'm building 60frames…",
+    actionTag: "You post it",
+    intent: "Draft",
+    lift: "X reply",
   },
   {
     engineId: "perplexity",
-    engineName: "Perplexity Sonar",
-    time: "2m ago",
+    engineName: "Perplexity",
+    time: "Example",
     channelId: "ph",
-    channelTitle: "Product Hunt · Discussion",
-    threadTitle: "Best AI search & lead tool now that GummySearch closed?",
+    channelTitle: "Blog list · example",
+    threadTitle: "Animated icon libraries for React",
     draftSnippet:
-      "We score 0–100 buyer intent across X, PH & Reddit to cut 90% noise…",
-    actionTag: "Peer Comment",
-    intent: "94% Intent",
-    lift: "+28% SOV",
+      "Your list was useful. Could you look at Snapicon too?…",
+    actionTag: "You send it",
+    intent: "Gap",
+    lift: "Outreach",
   },
   {
     engineId: "gemini",
-    engineName: "Gemini Grounding",
-    time: "4m ago",
+    engineName: "Gemini",
+    time: "Example",
     channelId: "reddit",
-    channelTitle: "r/SaaS · thread unlocked",
-    threadTitle: "What self-hosted social scheduler has native MCP & API?",
+    channelTitle: "r/SaaS · example thread" ,
+    threadTitle: "How do I check if AI mentions my product?",
     draftSnippet:
-      "Moved from Buffer to self-hosted Postiz—native MCP + n8n, 0 links…",
-    actionTag: "Stealth Reply",
-    intent: "92% Intent",
-    lift: "+22% SOV",
+      "Disclosure: I build CiteMerit. Here is where I'd start…",
+    actionTag: "You post it",
+    intent: "Draft",
+    lift: "Reddit reply",
   },
 ];
 
@@ -198,8 +198,8 @@ function HubCometBeam({
       Array.from({ length: TAIL_SEGS }, (_, idx) => {
         const f = idx / TAIL_SEGS;
         return {
-          width: 2.0 * Math.pow(1 - f, 1.35) + 0.35,
-          alpha: Math.pow(1 - f, 1.55) * 0.94,
+          width: Number((2.0 * Math.pow(1 - f, 1.35) + 0.35).toFixed(3)),
+          alpha: Number((Math.pow(1 - f, 1.55) * 0.94).toFixed(3)),
           stroke: f < 0.18 ? "#ffffff" : color,
         };
       }),
@@ -353,7 +353,7 @@ function ChannelSquircle({ id }: { id: ChannelKey }) {
   if (id === "ph") {
     return (
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#DA552F] font-sans text-[12px] font-semibold text-white">
-        P
+        B
       </span>
     );
   }
@@ -413,11 +413,11 @@ export function AppHub() {
         {/* Section Heading */}
         <div className="mx-auto max-w-[540px] text-center">
           <h2 className="m-0 text-[34px] font-medium leading-[1.12] tracking-[-0.03em] text-[#141416]">
-            Wired into every answer engine
+            AI answers and conversations, together
           </h2>
           <p className="mt-2.5 text-[14.5px] font-light leading-[1.55] text-black/45">
-            One continuous pipeline connecting ChatGPT, Perplexity, and Gemini
-            citations to live X, Product Hunt, and Reddit buyers.
+            See what ChatGPT, Perplexity and Gemini cite,
+            then act on X, Reddit and the pages that matter.
           </p>
         </div>
 
@@ -544,7 +544,7 @@ export function AppHub() {
                   </span>
                 </div>
 
-                {/* NODE 2: Claude Brushed-Metal Tile (31%) */}
+                {/* NODE 2: Perplexity Brushed-Metal Tile (31%) */}
                 <div
                   className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
                   style={{ left: "31%", top: "106px" }}
@@ -554,10 +554,10 @@ export function AppHub() {
                     style={METALLIC_NODE_TILE}
                   >
                     <MiniNodeRivets />
-                    <ClaudeIcon className="h-[21px] w-[21px]" />
+                    <PerplexityIcon className="h-[20px] w-[20px] text-[#1b808d]" />
                   </div>
                   <span className="mt-1.5 text-[10.5px] font-normal text-black/50">
-                    Claude
+                    Perplexity
                   </span>
                 </div>
 
@@ -591,7 +591,7 @@ export function AppHub() {
                     <XIcon className="h-4 w-4 text-[#141416]" />
                   </div>
                   <span className="mt-1.5 text-[10.5px] font-normal text-black/50">
-                    X Radar
+                    X
                   </span>
                 </div>
 
@@ -621,12 +621,12 @@ export function AppHub() {
                   className="pointer-events-none absolute inset-x-4 top-0 h-5 rounded-t-[10px] border border-black/[0.06] bg-[#eef0f5]"
                 />
                 {/* Front Receiver Bar */}
-                <div className="relative flex items-center justify-between rounded-[11px] border border-black/[0.07] bg-[#f7f8fb] px-3.5 py-2">
-                  <div className="flex items-center gap-1.5">
+                <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-[11px] border border-black/[0.07] bg-[#f7f8fb] px-3.5 py-2">
+                  <div className="flex min-w-0 items-center gap-1.5">
                     <span className="h-2 w-2 rounded-[2px] bg-[#FF4500]/75" />
                     <span className="h-2 w-2 rounded-[2px] bg-[#10a37f]/75" />
-                    <span className="ml-1 font-mono text-[10.5px] text-black/50">
-                      citation-router.ts
+                    <span className="ml-1 truncate font-mono text-[10.5px] text-black/50">
+                      example flow
                     </span>
                   </div>
 
@@ -643,11 +643,11 @@ export function AppHub() {
                         syncing ? "bg-[#E85D26]" : "bg-black/25"
                       }`}
                     />
-                    <span>{syncing ? "Live Sync" : "Paused"}</span>
+                    <span>{syncing ? "Preview" : "Paused"}</span>
                   </button>
 
-                  <span className="hidden font-mono text-[10.5px] text-black/45 tabular-nums sm:inline">
-                    148 citations synced
+                  <span className="hidden justify-self-end font-mono text-[10.5px] text-black/45 tabular-nums sm:inline">
+                    Illustration
                   </span>
                 </div>
               </div>
@@ -656,11 +656,11 @@ export function AppHub() {
             {/* Bottom Tray Caption */}
             <div className="px-3.5 pb-3 pt-3">
               <h3 className="text-[15.5px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-                Integrations with AI &amp; buyer channels
+                AI engines and channels in one flow
               </h3>
               <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-                Seamlessly sync citations across ChatGPT, Perplexity, and Gemini
-                with live X, Product Hunt, and Reddit buyer threads.
+                Sources from ChatGPT, Perplexity and Gemini sit next to
+                the X and Reddit conversations you choose to join.
               </p>
             </div>
           </article>
@@ -704,7 +704,7 @@ export function AppHub() {
                           {ev.channelId === "x"
                             ? "X"
                             : ev.channelId === "ph"
-                            ? "Product Hunt"
+                            ? "Blog list"
                             : "Reddit"}
                         </span>
                       </button>
@@ -804,11 +804,11 @@ export function AppHub() {
             {/* Bottom Tray Caption */}
             <div className="px-3.5 pb-3 pt-3">
               <h3 className="text-[15.5px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-                Ready before competitors notice
+                Drafts ready for your review
               </h3>
               <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-                While you build, autonomous agents extract cited X, Product
-                Hunt, and Reddit discussions and draft replies automatically.
+                Get a draft for a reply, an outreach note or a page.
+                You edit it and decide whether it goes out.
               </p>
             </div>
           </article>

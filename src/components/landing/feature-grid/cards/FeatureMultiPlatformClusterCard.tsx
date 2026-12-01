@@ -7,45 +7,44 @@ import {
   PerplexityIcon,
   ClaudeIcon,
   GeminiIcon,
-  GrokIcon,
   RedditIcon,
 } from "@/components/landing/hero/AiEngineIcons";
 
 const ENGINE_OPTIONS = [
   {
-    id: "gemini",
-    name: "Gemini 2.5",
-    metric: "21x",
-    accent: "#4f46e5",
-    promptHint: "GSC quick-win schema",
-  },
-  {
     id: "chatgpt",
-    name: "ChatGPT Search",
-    metric: "18x",
+    name: "ChatGPT",
+    metric: "V1",
     accent: "#10a37f",
-    promptHint: "best AI social scheduler",
+    promptHint: "best demo video tool",
   },
   {
-    id: "claude",
-    name: "Claude Web",
-    metric: "14x",
-    accent: "#d77655",
-    promptHint: "GummySearch replacement",
+    id: "perplexity",
+    name: "Perplexity",
+    metric: "V1",
+    accent: "#1b808d",
+    promptHint: "Rival A alternative",
   },
   {
-    id: "grok",
-    name: "Grok X Search",
-    metric: "19x",
-    accent: "#141416",
-    promptHint: "Ahrefs churn threads on X",
+    id: "gemini",
+    name: "Gemini",
+    metric: "V1",
+    accent: "#4f46e5",
+    promptHint: "screen recording to video",
   },
   {
     id: "reddit",
-    name: "Reddit + PH",
-    metric: "142",
+    name: "Reddit sources",
+    metric: "V1",
     accent: "#ff4500",
-    promptHint: "unlocked buyer threads",
+    promptHint: "threads cited by AI",
+  },
+  {
+    id: "more",
+    name: "Claude",
+    metric: "Soon",
+    accent: "#141416",
+    promptHint: "Claude support is coming soon",
   },
 ] as const;
 
@@ -56,15 +55,15 @@ function MenuBrandLogo({ id }: { id: EngineId }) {
   if (id === "chatgpt") {
     return <OpenAiIcon className="h-3.5 w-3.5 text-[#141416]" />;
   }
-  if (id === "claude") return <ClaudeIcon className="h-3.5 w-3.5" />;
-  if (id === "grok") return <GrokIcon className="h-3.5 w-3.5 text-[#141416]" />;
+  if (id === "perplexity") return <PerplexityIcon className="h-3.5 w-3.5" />;
+  if (id === "more") return <ClaudeIcon className="h-3.5 w-3.5" />;
   return <RedditIcon className="h-3.5 w-3.5" />;
 }
 
 export function FeatureMultiPlatformClusterCard() {
   const [selectedId, setSelectedId] = useState<EngineId>("chatgpt");
   const active =
-    ENGINE_OPTIONS.find((item) => item.id === selectedId) ?? ENGINE_OPTIONS[1];
+    ENGINE_OPTIONS.find((item) => item.id === selectedId) ?? ENGINE_OPTIONS[0];
 
   return (
     <article className="group flex flex-col justify-between rounded-[20px] bg-[#e4e5e9] p-1 transition-colors duration-200 hover:bg-[#d6d8df]">
@@ -79,22 +78,22 @@ export function FeatureMultiPlatformClusterCard() {
                 Active Scope
               </div>
               <div className="mt-0.5 font-mono text-[8.5px] text-black/40">
-                15m live sync
+                Weekly scan
               </div>
             </div>
 
             <div className="space-y-1.5 border-l border-black/10 pl-2">
               <div className="flex items-center gap-1.5 text-[9.5px] text-black/60">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
-                <span>9 AI engines</span>
+                <span>3 AI engines</span>
               </div>
               <div className="flex items-center gap-1.5 text-[9.5px] text-black/60">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ff4500]" />
-                <span>4 communities</span>
+                <span>Cited sources</span>
               </div>
               <div className="flex items-center gap-1.5 text-[9.5px] text-black/50">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4f46e5]" />
-                <span>GEO pages</span>
+                <span>Page drafts</span>
               </div>
             </div>
           </div>
@@ -209,11 +208,11 @@ export function FeatureMultiPlatformClusterCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Every engine, one workspace
+          Three engines, one view
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Audit ChatGPT, Perplexity, Claude, Gemini, and live Reddit/HN threads
-          from one calm command bar.
+          Compare answers from ChatGPT, Perplexity and Gemini, with sources
+          and scan dates. Claude is coming soon.
         </p>
       </div>
     </article>

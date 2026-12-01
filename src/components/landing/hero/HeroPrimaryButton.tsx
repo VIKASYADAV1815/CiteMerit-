@@ -11,7 +11,7 @@ export function HeroPrimaryButton({
 }) {
   return (
     <RimButton type={type} withArrow onClick={onClick}>
-      Run free audit
+      See sample
     </RimButton>
   );
 }

@@ -1,8 +1,12 @@
 export function HeroSubheading() {
   return (
     <p>
-      Find every source AI cites for your competitors. Deploy 24/7 agents across
-      X, Reddit &amp; Product Hunt—and publish GEO pages so LLMs recommend you.
+      <span className="sm:block">
+        See who AI recommends instead of you, and get 3 things to fix every week.
+      </span>{" "}
+      <span className="sm:block">
+        Join the right conversations on X &amp; Reddit. Now in early development.
+      </span>
     </p>
   );
 }

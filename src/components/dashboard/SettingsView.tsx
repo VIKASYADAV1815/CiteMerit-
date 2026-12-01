@@ -54,7 +54,7 @@ export function SettingsView() {
 
   const [alerts, setAlerts] = useState({
     slack: true,
-    slackUrl: "https://hooks.slack.com/services/T07/B09/citesniper",
+    slackUrl: "https://hooks.slack.com/services/T07/B09/citemerit",
     telegram: true,
     telegramHandle: "@founder_radar",
     digest: true,
@@ -65,7 +65,7 @@ export function SettingsView() {
   const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [copiedAuditLink, setCopiedAuditLink] = useState(false);
 
-  const referralSnippet = `<script src="https://cdn.citesniper.com/ai-ref.js" data-site="${WORKSPACE_PROFILE.domain}" defer></script>`;
+  const referralSnippet = `<script src="https://cdn.citemerit.com/ai-ref.js" data-site="${WORKSPACE_PROFILE.domain}" defer></script>`;
 
   const handleAddCompetitor = () => {
     const val = newComp.trim();

@@ -1,6 +1,6 @@
 const NAV_ITEMS = [
   { label: "Citations", href: "#visibility-gap" },
-  { label: "Reply Coach", href: "#citation-hijacker" },
+  { label: "Reply Helper", href: "#citation-hijacker" },
   { label: "Features", href: "#features" },
   { label: "Engines", href: "#engines" },
   { label: "Pricing", href: "#pricing" },

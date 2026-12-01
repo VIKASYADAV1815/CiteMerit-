@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   OpenAiIcon,
-  ClaudeIcon,
+  PerplexityIcon,
   GeminiIcon,
   RedditIcon,
   XIcon,
@@ -12,21 +12,19 @@ import {
 
 const AGENT_VIEWS = {
   threads: {
-    title: "AI Agent coverage",
-    subtitle:
-      "Autonomous agents monitor X, Product Hunt, and Reddit around the clock.",
-    pct: 84,
-    usedLabel: "1,260 / 1,500 prompts",
-    leftLabel: "240 left",
+    title: "Weekly run",
+    subtitle: "Scout, Analyst and Strategist turn a scan into your plan.",
+    pct: 60,
+    usedLabel: "3 of 5 steps",
+    leftLabel: "2 left",
     barGradient: "linear-gradient(90deg, #10b981 0%, #06b6d4 52%, #6366f1 100%)",
   },
   pages: {
-    title: "GEO schema coverage",
-    subtitle:
-      "Comparison pages and FAQPage JSON-LD blocks synced for LLM crawlers.",
-    pct: 92,
-    usedLabel: "22 / 24 schema blocks",
-    leftLabel: "2 queued",
+    title: "Drafts for review",
+    subtitle: "Writer and Connector prepare drafts. You approve and post.",
+    pct: 40,
+    usedLabel: "2 of 5 reviewed",
+    leftLabel: "3 waiting",
     barGradient: "linear-gradient(90deg, #E85D26 0%, #ec4899 52%, #6366f1 100%)",
   },
 } as const;
@@ -67,7 +65,7 @@ export function FeatureGeoSchemaBuilderCard() {
                   </svg>
                 </span>
                 <span className="text-[10px] font-medium text-black/55">
-                  Autonomous Agents
+                  5 Agents · Example
                 </span>
               </div>
 
@@ -75,7 +73,7 @@ export function FeatureGeoSchemaBuilderCard() {
                 <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-white text-[#141416] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
                   <OpenAiIcon className="h-2.5 w-2.5" />
                 </span>
-                <ClaudeIcon className="h-4 w-4" />
+                <PerplexityIcon className="h-4 w-4" />
                 <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-white shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
                   <GeminiIcon className="h-3 w-3" />
                 </span>
@@ -127,17 +125,14 @@ export function FeatureGeoSchemaBuilderCard() {
                     : "border-black/[0.05] bg-[#f2f4f8]/80 hover:bg-white"
                 }`}
               >
-                <div className="text-[9px] text-black/45">Cited Leads</div>
+                <div className="text-[9px] text-black/45">Sources</div>
                 <div className="mt-1 flex items-center justify-between">
                   <span className="font-mono text-[12px] font-medium text-[#141416] tabular-nums">
-                    64
+                    12
                   </span>
                   <span className="flex items-center -space-x-1">
                     <span className="grid h-4 w-4 place-items-center rounded-[4px] border border-white bg-[#141416] text-white">
                       <XIcon className="h-2 w-2" />
-                    </span>
-                    <span className="grid h-4 w-4 place-items-center rounded-[4px] border border-white bg-[#DA552F] font-sans text-[8px] font-bold text-white">
-                      P
                     </span>
                     <RedditIcon className="h-4 w-4 rounded-[4px] border border-white" />
                   </span>
@@ -154,10 +149,10 @@ export function FeatureGeoSchemaBuilderCard() {
                     : "border-black/[0.05] bg-[#f2f4f8]/80 hover:bg-white"
                 }`}
               >
-                <div className="text-[9px] text-black/45">GEO Pages</div>
+                <div className="text-[9px] text-black/45">Drafts</div>
                 <div className="mt-1 flex items-center justify-between">
                   <span className="font-mono text-[12px] font-medium text-[#141416] tabular-nums">
-                    18
+                    5
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#eef2ff] px-1.5 py-[1px] font-mono text-[8px] font-medium text-[#4f46e5]">
                     <span>{`{}`}</span>
@@ -173,11 +168,11 @@ export function FeatureGeoSchemaBuilderCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Autonomous AI growth agents
+          Five agents, you stay in control
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Background agents watch X, Product Hunt, and Reddit 24/7 while
-          drafting GEO comparison pages and JSON-LD schema automatically.
+          Scout, Analyst, Strategist, Writer and Connector do the
+          research and drafts. Nothing is posted without you.
         </p>
       </div>
     </article>

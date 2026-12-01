@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AiVisibilityView } from "@/components/dashboard/AiVisibilityView";
 
 export const metadata: Metadata = {
-  title: "AI Search Visibility — CiteSniper",
+  title: "AI Search Visibility — CiteMerit",
   description:
     "Monitor buyer prompt rankings and raw AI responses across ChatGPT, Perplexity, Claude, Gemini & Grok.",
 };

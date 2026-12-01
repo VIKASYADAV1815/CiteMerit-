@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 
 export const metadata: Metadata = {
-  title: "Setup Workspace — CiteSniper",
+  title: "Setup Workspace — CiteMerit",
   description:
     "Configure your domain, competitors, buyer prompts, and 24/7 alert routing in 30 seconds.",
 };

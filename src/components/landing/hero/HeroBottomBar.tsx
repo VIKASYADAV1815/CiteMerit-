@@ -1,7 +1,7 @@
 "use client";
 
 /* Isometric Technical Line-Art Workflow Illustration (Inspired by illos.dev & Screenshots 2-5):
-   Shows CiteSniper's actual 4-stage pipeline in crisp isometric CAD geometry with subtle animation:
+   Shows CiteMerit's actual 4-stage pipeline in crisp isometric CAD geometry with subtle animation:
    01. Domain & Buyer Prompts enter the intake hopper
    02. 9-LLM Citation Tower (with rotating radar dial) extracts cited Reddit URLs
    03. Subreddit Rule Verification gate stamps 0% Ban Risk

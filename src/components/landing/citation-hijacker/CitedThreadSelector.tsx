@@ -27,72 +27,67 @@ export interface HijackableThread {
   };
 }
 
+/* Founder's own sites in illustrative conversations, not real posts */
 export const HIJACKABLE_THREADS: HijackableThread[] = [
   {
-    id: "thread-x",
-    platform: "x",
-    channelLabel: "X · @sarah_saas",
-    age: "14m ago",
-    llmCitations: "Indexed by ChatGPT & Perplexity",
-    safetyStatus: "Peer tone · Zero spam score",
-    engines: ["chatgpt", "perplexity"],
-    title:
-      "Paying $129/mo for Ahrefs just to track AI search mentions is wild—what are founders using?",
-    posterContext:
-      "We do $18k MRR from Google SEO, but every new demo call says they asked ChatGPT or Perplexity first. Need visibility + real buyer alerts.",
-    lift: "+26%",
-    replies: {
-      "No-link value":
-        "Traditional backlink suites miss LLM grounding completely. Track the exact 10–15 buyer prompts in ChatGPT & Perplexity, pull the cited discussions & missing comparison pages, and answer those first—we saw citation share jump inside 7 days.",
-      "Founder story":
-        "Felt the exact same pain with Ahrefs tabs going untouched. Built our AI agent to audit ChatGPT/Perplexity citations AND surface live buyer threads on X, Product Hunt & Reddit in one workspace.",
-      "Direct DM":
-        "Hey Sarah—saw your post on AI search visibility. I ran a quick 30-second citation audit on your domain showing the exact sources ChatGPT cites for your competitors. Want me to send the link?",
-    },
+    "id": "thread-x",
+    "platform": "x",
+    "channelLabel": "X · example post",
+    "age": "60frames",
+    "llmCitations": "Pasted into Reply Helper",
+    "safetyStatus": "You post it",
+    "engines": [
+      "chatgpt",
+      "perplexity"
+    ],
+    "title": "What are founders using to make product demo videos?",
+    "posterContext": "We launch next week and need a short demo. Editing by hand takes us a whole day.",
+    "lift": "Helpful reply",
+    "replies": {
+      "No-link value": "Pick the one screen that shows your product's main win and build a short clip around it. A focused demo is easier to make than a full tour.",
+      "Founder story": "I'm building 60frames, so I'm biased. It turns screenshots into animated product demos in the browser. Happy to show you how it works.",
+      "Direct DM": "Hi! I saw your post about demo videos. I'm the founder of 60frames. Would a quick look be useful? No problem if not."
+    }
   },
   {
-    id: "thread-ph",
-    platform: "producthunt",
-    channelLabel: "Product Hunt · Discussion",
-    age: "41 replies",
-    llmCitations: "Cited by ChatGPT & Gemini",
-    safetyStatus: "PH native tone · Verified safe",
-    engines: ["chatgpt", "gemini"],
-    title:
-      "Best AI search visibility & lead tool now that GummySearch is shutting down?",
-    posterContext:
-      "Looking for something that monitors X, Product Hunt, Hacker News, and Reddit without drowning us in 200 noisy keyword alerts a day.",
-    lift: "+24%",
-    replies: {
-      "No-link value":
-        "Keyword alerts fail because 90% of matches are tutorials or noise. Switching to an intent-scoring agent (0–100 buyer context across X, PH, HN, and Reddit) cut our alert noise by 90% while surfacing actual competitor churn.",
-      "Founder story":
-        "We hit this exact gap when GummySearch announced its shutdown—so we combined 24/7 multi-platform buyer intent agents with live ChatGPT & Perplexity citation tracking.",
-      "Direct DM":
-        "Hey! Drop your landing page URL and top 2 competitors—happy to spin up a free live Slack/Telegram feed of high-intent X, Product Hunt & Reddit buyers for you to test.",
-    },
+    "id": "thread-ph",
+    "platform": "reddit",
+    "channelLabel": "r/reactjs",
+    "age": "snapicon.dev",
+    "llmCitations": "Cited by ChatGPT & Gemini",
+    "safetyStatus": "Check subreddit rules",
+    "engines": [
+      "chatgpt",
+      "gemini"
+    ],
+    "title": "Any good animated icon sets for a Next.js app?",
+    "posterContext": "Static icons feel flat, but I don't want to hand-animate every SVG.",
+    "lift": "Helpful reply",
+    "replies": {
+      "No-link value": "Animate only the icons that react to a user action, like save or notify. Respect reduced-motion settings so the movement never gets in the way.",
+      "Founder story": "Disclosure: I'm building Snapicon, a library of animated SVG icons for React and Next.js. Compare a few options and see which motion style fits.",
+      "Direct DM": "Hi! I build Snapicon and read your question about animated icons. Happy to share how I'd set them up in Next.js, if that helps."
+    }
   },
   {
-    id: "thread-reddit",
-    platform: "reddit",
-    channelLabel: "r/agency",
-    age: "63 replies",
-    llmCitations: "Cited by Perplexity & Google AI",
-    safetyStatus: "AutoMod checked · No external link",
-    engines: ["perplexity", "gemini"],
-    title:
-      "Clients keep asking why they don't show up in ChatGPT. What are agencies offering?",
-    posterContext:
-      "We run a 7-person SEO agency. Clients keep sending screenshots of ChatGPT recommending their competitors and asking for a GEO retainer.",
-    lift: "+31%",
-    replies: {
-      "No-link value":
-        "We packaged an AI Search & Citation retainer: audit 25 buyer prompts across ChatGPT & Perplexity, publish structured comparison pages with FAQPage JSON-LD, and join the exact cited threads with helpful answers. Clients see measurable share-of-voice movement in 2–3 weeks.",
-      "Founder story":
-        "We built shareable 30-second client audit links specifically for SEO agencies running into this question—enter any prospect's domain before a sales call to show their exact AI visibility gap.",
-      "Direct DM":
-        "Hey! Read your r/agency thread. We have a white-label AI Visibility & Citation report you can run on any client prospect in 30 seconds—happy to share a sample link.",
-    },
+    "id": "thread-reddit",
+    "platform": "reddit",
+    "channelLabel": "r/SaaS",
+    "age": "CiteMerit",
+    "llmCitations": "Cited by Perplexity",
+    "safetyStatus": "Check subreddit rules",
+    "engines": [
+      "perplexity",
+      "gemini"
+    ],
+    "title": "How do I know if ChatGPT ever mentions my product?",
+    "posterContext": "A user said they found a rival by asking AI. I have no idea whether we show up.",
+    "lift": "Helpful reply",
+    "replies": {
+      "No-link value": "Write down ten questions a buyer would ask, run each a few times, and note who gets named and which sources are cited. Repeat weekly.",
+      "Founder story": "I'm building CiteMerit around this question, so weigh this accordingly. Even a simple spreadsheet of prompts and sources is a good start.",
+      "Direct DM": "Hi! I'm the founder of CiteMerit. I can send the prompt tracking template I'd start with, if you'd like it."
+    }
   },
 ];
 

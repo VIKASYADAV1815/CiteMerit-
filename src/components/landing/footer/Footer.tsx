@@ -4,10 +4,8 @@ const COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "#visibility-gap" },
-      { label: "Changelog", href: "#features" },
-      { label: "Customers", href: "#engines" },
-      { label: "Contact", href: "#footer" },
+      { label: "About", href: "#story" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
   {
@@ -16,25 +14,14 @@ const COLUMNS = [
       { label: "Citations", href: "#visibility-gap" },
       { label: "Features", href: "#features" },
       { label: "Pricing", href: "#pricing" },
-      { label: "Integrations", href: "#engines" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "GEO Docs", href: "#visibility-gap" },
-      { label: "Subreddit Rules", href: "#citation-hijacker" },
-      { label: "Guides", href: "#features" },
-      { label: "Community", href: "#engines" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy", href: "#footer" },
-      { label: "Terms", href: "#footer" },
-      { label: "Cookies", href: "#footer" },
-      { label: "Security", href: "#footer" },
+      { label: "Reply Helper", href: "#citation-hijacker" },
+      { label: "How it flows", href: "#engines" },
+      { label: "Sample report", href: "/audit/citemerit.com" },
     ],
   },
 ];
@@ -73,11 +60,11 @@ export function Footer() {
                 />
                 <circle cx="11" cy="11" r="1.4" fill="#F05A28" />
               </svg>
-              <span translate="no">CiteSniper</span>
+              <span translate="no">CiteMerit</span>
             </a>
             <p>
-              Helping SaaS teams win the community threads and comparison pages
-              that AI search engines cite.
+              Helping founders see where AI leaves them out,
+              and what to do next.
             </p>
           </div>
 
@@ -94,11 +81,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Giant Editorial Grayish Bottom-Faded "CiteSniper" Wordmark */}
+      {/* Giant Editorial Grayish Bottom-Faded "CiteMerit" Wordmark */}
       <div className="dh-footer-bottom-zone" aria-hidden="true">
         <div className="dh-footer-wordmark-wrap">
           <div translate="no" className="dh-footer-wordmark">
-            CiteSniper
+            CiteMerit
           </div>
         </div>
       </div>

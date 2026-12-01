@@ -1,8 +1,13 @@
 export function FeatureGridHeading() {
   return (
-    <div className="dh-features-head">
-      <h2>Everything you need to own AI search</h2>
-      <p>Six tools that turn missing ChatGPT mentions into daily buyers.</p>
+    <div className="mx-auto max-w-[560px] text-center">
+      <h2 className="m-0 text-[28px] font-medium leading-[1.12] tracking-[-0.03em] text-[#141416] sm:text-[34px]">
+        From missing in AI to a weekly plan
+      </h2>
+      <p className="mt-2.5 text-[14.5px] font-light leading-[1.55] text-black/50">
+        See the gap, get three actions, review the drafts and check what
+        changed. Planned for V1, shown here with example data.
+      </p>
     </div>
   );
 }

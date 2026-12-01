@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { OverviewView } from "@/components/dashboard/OverviewView";
 
 export const metadata: Metadata = {
-  title: "Command Center — CiteSniper",
+  title: "Command Center — CiteMerit",
   description:
     "Track weekly AI search visibility, live buyer leads, and verified citations.",
 };

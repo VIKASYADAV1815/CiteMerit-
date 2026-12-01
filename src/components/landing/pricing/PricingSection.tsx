@@ -21,58 +21,53 @@ const PLANS: PlanSpec[] = [
   {
     id: "starter",
     name: "Starter",
-    tagline: "For solo founders capturing early AI citations & buyer threads.",
+    tagline: "For a solo founder who wants to know where AI leaves them out.",
     monthlyPrice: 39,
     yearlyMonthlyEquivalent: 31,
-    yearlyTotal: "$372 billed yearly",
-    ctaLabel: "Start with Starter",
+    yearlyTotal: "$372 yearly · planned",
+    ctaLabel: "See sample report",
     limitsSummary: "1 domain · 10 buyer prompts",
     features: [
-      { label: "1 domain workspace & ICP auto-setup" },
-      { label: "10 buyer prompts tracked weekly", detail: "ChatGPT + Perplexity" },
-      { label: "Cited X, Product Hunt & Reddit discovery" },
-      { label: "50 rule-checked AI reply drafts / month" },
-      { label: "Daily email buyer digest" },
-      { label: "2 GEO comparison pages + JSON-LD / mo" },
+      { label: "Weekly AI visibility scan", detail: "3 engines" },
+      { label: "Source gaps & AI-readiness check" },
+      { label: "Top 3 actions every week" },
+      { label: "Launch Kit & Reply Helper" },
+      { label: "Comparison page drafts" },
+      { label: "50 reply drafts / month" },
+      { label: "Up to 300 X posts checked / month" },
+      { label: "Weekly email with what changed" },
     ],
   },
   {
     id: "growth",
     name: "Growth",
-    tagline: "Full AI search visibility + 24/7 autonomous buyer intercept agents.",
-    monthlyPrice: 79,
-    yearlyMonthlyEquivalent: 63,
-    yearlyTotal: "$756 billed yearly",
+    tagline: "For founders working on more prompts, products and conversations.",
+    monthlyPrice: 99,
+    yearlyMonthlyEquivalent: 79,
+    yearlyTotal: "$948 yearly · planned",
     popular: true,
-    ctaLabel: "Start 7-day free trial",
-    limitsSummary: "3 domains · 25 prompts · 15m alerts",
+    ctaLabel: "See sample report",
+    limitsSummary: "3 domains · 25 buyer prompts",
     features: [
-      { label: "3 domain workspaces & competitor tracking" },
-      { label: "25 buyer prompts across 9 AI engines", detail: "Every 3 days" },
-      { label: "24/7 X, Product Hunt, HN & Reddit radar" },
-      { label: "15-minute instant Slack & Telegram pings" },
-      { label: "Unlimited rule-safe replies & DM drafts" },
-      { label: "10 GEO comparison pages + FAQPage schema" },
-      { label: "Before & after Share-of-Voice diffing" },
+      { label: "Everything in Starter, with higher limits" },
+      { label: "Weekly scan plus limited extra scans", detail: "3 engines" },
+      { label: "200 reply drafts / month" },
+      { label: "Up to 1,000 X posts checked / month" },
     ],
   },
   {
     id: "agency",
     name: "Agency",
-    tagline: "Built for SEO & GEO agencies pitching high-retainer client audits.",
-    monthlyPrice: 149,
-    yearlyMonthlyEquivalent: 119,
-    yearlyTotal: "$1,428 billed yearly",
-    ctaLabel: "Choose Agency",
-    limitsSummary: "10 client domains · 100 prompts",
+    tagline: "For agencies managing AI visibility across client brands.",
+    monthlyPrice: 0,
+    yearlyMonthlyEquivalent: 0,
+    yearlyTotal: "",
+    ctaLabel: "Coming soon",
+    limitsSummary: "Planned for a later version",
     features: [
-      { label: "10 client workspaces & team seats" },
-      { label: "100 tracked buyer prompts across 9 LLMs" },
-      { label: "Shareable white-label /audit/[domain] links" },
-      { label: "Monthly client Share-of-Voice PDF exports" },
-      { label: "Unlimited replies, GEO pages & JSON-LD" },
-      { label: "Priority Slack/Webhook routing & API access" },
-      { label: "Dedicated onboarding & custom prompt packs" },
+      { label: "Client workspaces & team seats" },
+      { label: "White-label reports" },
+      { label: "PDF exports" },
     ],
   },
 ];
@@ -123,9 +118,8 @@ export function PricingSection() {
               Simple pricing, zero bloat
             </h2>
             <p className="mt-2.5 text-[14.5px] font-light leading-[1.55] text-black/50">
-              Replaces separate AI visibility trackers ($99/mo) and social lead
-              scrapers ($199/mo) in one workspace. One closed customer covers a
-              full year.
+              CiteMerit is in early development. These are planned prices
+              and limits, and they may change before launch.
             </p>
           </div>
 
@@ -205,7 +199,7 @@ export function PricingSection() {
                       </h3>
                       {plan.popular ? (
                         <span className="rounded-[6px] bg-[#fff1eb] px-2 py-0.5 font-mono text-[10px] font-medium text-[#d64a17]">
-                          Most Popular
+                          Recommended
                         </span>
                       ) : (
                         <span className="font-mono text-[10px] text-black/35">
@@ -221,16 +215,18 @@ export function PricingSection() {
                     {/* Crisp Price Block */}
                     <div className="mt-5 flex items-baseline gap-1.5">
                       <span className="text-[38px] font-medium leading-none tracking-[-0.04em] text-[#141416] tabular-nums">
-                        ${displayPrice}
+                        {plan.id === "agency" ? "Soon" : `$${displayPrice}`}
                       </span>
                       <span className="text-[13px] font-normal text-black/45">
-                        / month
+                        {plan.id === "agency" ? "" : "/ month"}
                       </span>
                     </div>
                     <div className="mt-1 font-mono text-[10.5px] text-black/40">
-                      {period === "yearly"
+                      {plan.id === "agency"
+                        ? "Not available yet"
+                        : period === "yearly"
                         ? plan.yearlyTotal
-                        : "Billed monthly · cancel anytime"}
+                        : "Planned price · not on sale yet"}
                     </div>
 
                     {/* Limits Summary Strip */}
@@ -243,9 +239,7 @@ export function PricingSection() {
                       {plan.popular ? (
                         <RimButton
                           withArrow
-                          onClick={() =>
-                            window.scrollTo({ top: 0, behavior: "smooth" })
-                          }
+                          onClick={() => window.location.assign("/audit/citemerit.com")}
                           className="!w-full justify-center"
                         >
                           {plan.ctaLabel}
@@ -253,9 +247,9 @@ export function PricingSection() {
                       ) : (
                         <RimButton
                           white
-                          onClick={() =>
-                            window.scrollTo({ top: 0, behavior: "smooth" })
-                          }
+                          onClick={() => {
+                            if (plan.id !== "agency") window.location.assign("/audit/citemerit.com");
+                          }}
                           className="!w-full justify-center"
                         >
                           {plan.ctaLabel}
@@ -297,17 +291,17 @@ export function PricingSection() {
         {/* Clean Bottom Trust & Custom Seats Strip */}
         <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-5 text-[12.5px] text-black/45 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>✓ Free 30-second domain audit</span>
-            <span>✓ Zero bot accounts or ban risk</span>
-            <span>✓ Cancel in 1 click</span>
+            <span>✓ Free mini audit planned</span>
+            <span>✓ You approve every post</span>
+            <span>✓ No bot accounts</span>
           </div>
           <div>
-            Managing 10+ client domains?{" "}
+            Running an agency?{" "}
             <a
-              href="#footer"
+              href="#faq"
               className="font-medium text-[#141416] underline decoration-black/25 underline-offset-4 hover:decoration-[#E85D26]"
             >
-              Talk to us
+              See the FAQ
             </a>
           </div>
         </div>

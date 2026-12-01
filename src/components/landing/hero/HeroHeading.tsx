@@ -5,28 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   OpenAiIcon,
   PerplexityIcon,
-  ClaudeIcon,
   GeminiIcon,
-  GrokIcon,
 } from "./AiEngineIcons";
 
 const MODELS = [
   { id: "chatgpt", name: "ChatGPT" },
   { id: "perplexity", name: "Perplexity" },
-  { id: "claude", name: "Claude" },
   { id: "gemini", name: "Gemini" },
-  { id: "grok", name: "Grok" },
 ] as const;
 
 /* Official full-color crisp brand badges framed cleanly for maximum clarity on the orange Hero */
 function HeroModelIcon({ id }: { id: (typeof MODELS)[number]["id"] }) {
-  if (id === "claude") {
-    return (
-      <span className="inline-grid h-[0.78em] w-[0.78em] shrink-0 place-items-center overflow-hidden rounded-[0.2em] ring-1 ring-white/35">
-        <ClaudeIcon className="h-full w-full" />
-      </span>
-    );
-  }
   return (
     <span className="inline-grid h-[0.78em] w-[0.78em] shrink-0 place-items-center rounded-[0.2em] bg-white p-[0.13em] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.22)]">
       {id === "chatgpt" && <OpenAiIcon className="h-full w-full text-[#141416]" />}
@@ -34,7 +23,6 @@ function HeroModelIcon({ id }: { id: (typeof MODELS)[number]["id"] }) {
         <PerplexityIcon className="h-full w-full text-[#1b808d]" />
       )}
       {id === "gemini" && <GeminiIcon className="h-full w-full" />}
-      {id === "grok" && <GrokIcon className="h-full w-full text-[#141416]" />}
     </span>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SettingsView } from "@/components/dashboard/SettingsView";
 
 export const metadata: Metadata = {
-  title: "Workspace, Alerts & Plan — CiteSniper",
+  title: "Workspace, Alerts & Plan — CiteMerit",
   description:
     "Configure tracked competitors, Slack/Telegram alerts, AI referral attribution, and billing.",
 };

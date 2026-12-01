@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CitationsStudioView } from "@/components/dashboard/CitationsStudioView";
 
 export const metadata: Metadata = {
-  title: "Cited Sources & Reply Studio — CiteSniper",
+  title: "Cited Sources & Reply Studio — CiteMerit",
   description:
     "Capture high-weight AI-cited threads across X, Product Hunt, Reddit, and Ask HN with rule-safe replies.",
 };

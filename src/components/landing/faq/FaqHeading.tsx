@@ -5,8 +5,8 @@ export function FaqHeading() {
         Questions, answered
       </h2>
       <p className="mt-2.5 max-w-[320px] text-[14.5px] font-normal leading-[1.55] text-black/45">
-        Everything you need to know about AI citation tracking, subreddit
-        safety, and how fast LLMs re-index your replies.
+        What CiteMerit is planned to do, what it cannot promise,
+        and where things stand today.
       </p>
 
       <div
@@ -20,14 +20,14 @@ export function FaqHeading() {
           <span>Still have a specific question?</span>
         </div>
         <p className="mt-1.5 text-[12.5px] font-normal leading-[1.5] text-black/45">
-          Send us your domain and we’ll run a manual 9-LLM citation gap audit
-          for your category.
+          CiteMerit is still being built. See an example of how
+          a report could look.
         </p>
         <a
           href="#visibility-gap"
           className="mt-3 inline-flex items-center gap-1.5 rounded-[8px] bg-[#f3f3f6] px-3 py-1.5 text-[12px] font-normal text-[#141416] no-underline transition-colors hover:bg-[#F05A28] hover:text-white"
         >
-          <span>Test your domain free</span>
+          <span>See the example flow</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

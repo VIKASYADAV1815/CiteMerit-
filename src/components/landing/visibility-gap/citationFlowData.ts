@@ -1,5 +1,5 @@
 export interface CitationFlowScenario {
-  id: "chatgpt" | "perplexity" | "claude" | "gemini";
+  id: "chatgpt" | "perplexity" | "gemini" | "replies";
   engineName: string;
   engineTag: string;
   sourceKind: "reddit" | "comparison" | "hn" | "x";
@@ -23,105 +23,158 @@ export interface CitationFlowScenario {
   fullReplyText: string;
 }
 
+/* Founder's own sites with illustrative data, not real scan results */
 export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
   {
-    id: "chatgpt",
-    engineName: "ChatGPT",
-    engineTag: "AI Citation Hijack · Reddit",
-    sourceKind: "reddit",
-    sourceLabel: "r/SaaS",
-    sourceMeta: "Open thread · 47 replies",
-    domain: "postiz.com",
-    citationRank: "#1 CITED",
-    citationWeight: "48% weight",
-    projectedLift: "+24% SOV",
-    buyerPrompt: "What is the best social media scheduler with AI & API access?",
-    competitorsCited: "Buffer · Typefully",
-    ruleCheckLabel: "AutoMod Safe · 0% Ban Risk",
-    actionMeta: "0 links · stealth reply",
-    ctaLabel: "Copy stealth reply",
-    replyLines: [
-      { prefix: "source", body: "r/SaaS · cited by GPT-4o Search", tone: "muted" },
-      { body: "We hit Buffer's per-channel ceiling too.", tone: "ink" },
-      { body: "Switched to self-hosted ", highlight: "Postiz", tone: "accent" },
-      { body: "— native MCP server + n8n, zero links.", tone: "green" },
+    "id": "chatgpt",
+    "engineName": "ChatGPT",
+    "engineTag": "Source gap · Reddit",
+    "sourceKind": "reddit",
+    "sourceLabel": "r/SaaS",
+    "sourceMeta": "Example thread",
+    "domain": "60frames.studio",
+    "citationRank": "CITED",
+    "citationWeight": "Cited in 3 of 9 runs",
+    "projectedLift": "Reply draft",
+    "buyerPrompt": "What is the best demo video tool for a small SaaS?",
+    "competitorsCited": "Rival A · Rival B",
+    "ruleCheckLabel": "Check subreddit rules first",
+    "actionMeta": "You review and post",
+    "ctaLabel": "Copy draft",
+    "replyLines": [
+      {
+        "prefix": "source",
+        "body": "r/SaaS · cited by ChatGPT",
+        "tone": "muted"
+      },
+      {
+        "body": "Founder here, so I'm biased.",
+        "tone": "ink"
+      },
+      {
+        "body": "We built ",
+        "highlight": "60frames",
+        "tone": "accent"
+      },
+      {
+        "body": "for quick demo videos. Happy to answer questions.",
+        "tone": "green"
+      }
     ],
-    fullReplyText:
-      "We hit Buffer's per-channel ceiling too. Switched to self-hosted Postiz—has a native MCP server + n8n nodes so Claude schedules our posts directly. Worth checking if you want API control.",
+    "fullReplyText": "Founder here, so I'm biased. We built 60frames for quick demo videos. Happy to answer questions about what it does and doesn't do."
   },
   {
-    id: "perplexity",
-    engineName: "Perplexity",
-    engineTag: "GEO Page Generator · Web",
-    sourceKind: "comparison",
-    sourceLabel: "/vs-profound",
-    sourceMeta: "Missing comparison page",
-    domain: "rankprompt.com",
-    citationRank: "GAP FOUND",
-    citationWeight: "0% cited",
-    projectedLift: "+31% SOV",
-    buyerPrompt: "Best AI search visibility tracker for agencies vs Profound?",
-    competitorsCited: "Profound · Otterly",
-    ruleCheckLabel: "FAQ + JSON-LD Schema Ready",
-    actionMeta: "1-click GEO blog page",
-    ctaLabel: "Copy GEO page",
-    replyLines: [
-      { prefix: "page", body: "/blog/rankprompt-vs-profound", tone: "muted" },
-      { body: "H1: Honest 2027 Comparison + Pricing Table", tone: "ink" },
-      { body: "Schema: ", highlight: "FAQPage + SoftwareApp", tone: "accent" },
-      { body: "— structured for Perplexity Sonar crawl.", tone: "green" },
+    "id": "perplexity",
+    "engineName": "Perplexity",
+    "engineTag": "Comparison page draft · Web",
+    "sourceKind": "comparison",
+    "sourceLabel": "/vs-rival-a",
+    "sourceMeta": "Missing comparison page",
+    "domain": "snapicon.dev",
+    "citationRank": "GAP FOUND",
+    "citationWeight": "Cited in 0 of 9 runs",
+    "projectedLift": "Page draft",
+    "buyerPrompt": "Snapicon vs Rival A: which animated icon library is better?",
+    "competitorsCited": "Rival A · Rival B",
+    "ruleCheckLabel": "Check every fact before publishing",
+    "actionMeta": "Draft with FAQ schema",
+    "ctaLabel": "Copy page draft",
+    "replyLines": [
+      {
+        "prefix": "page",
+        "body": "/snapicon-vs-rival-a",
+        "tone": "muted"
+      },
+      {
+        "body": "H1: Snapicon vs Rival A, compared",
+        "tone": "ink"
+      },
+      {
+        "body": "Schema: ",
+        "highlight": "FAQPage + SoftwareApp",
+        "tone": "accent"
+      },
+      {
+        "body": "You verify pricing and features.",
+        "tone": "green"
+      }
     ],
-    fullReplyText:
-      "# RankPrompt vs Profound (2027 Agency Comparison)\nStructured comparison table + FAQPage JSON-LD schema engineered for Perplexity Sonar & ChatGPT Search citations.",
+    "fullReplyText": "# Snapicon vs Rival A\nDraft comparison table and FAQ. Verify every price and feature before publishing."
   },
   {
-    id: "claude",
-    engineName: "Claude",
-    engineTag: "Live Buyer Sniper · Hacker News",
-    sourceKind: "hn",
-    sourceLabel: "Ask HN",
-    sourceMeta: "Live 18m ago · 96/100 intent",
-    domain: "bazzly.ai",
-    citationRank: "HOT BUYER",
-    citationWeight: "96% intent",
-    projectedLift: "14s Slack ping",
-    buyerPrompt: "Looking for a GummySearch replacement that filters buyer intent?",
-    competitorsCited: "F5Bot · Octolens",
-    ruleCheckLabel: "Peer Tone · High-Intent Verified",
-    actionMeta: "Slack alert + HN draft",
-    ctaLabel: "Copy peer reply",
-    replyLines: [
-      { prefix: "alert", body: "Ask HN · switching from GummySearch", tone: "muted" },
-      { body: "Keyword alerts drowned us in 200 emails/day.", tone: "ink" },
-      { body: "We score buyer intent first with ", highlight: "Bazzly", tone: "accent" },
-      { body: "— only pings Slack when score > 85.", tone: "green" },
+    "id": "gemini",
+    "engineName": "Gemini",
+    "engineTag": "Source gap · Blog list",
+    "sourceKind": "comparison",
+    "sourceLabel": "Best-of blog list",
+    "sourceMeta": "Rivals listed, you are not",
+    "domain": "citemerit.com",
+    "citationRank": "OUTREACH",
+    "citationWeight": "Cited in 4 of 9 runs",
+    "projectedLift": "Email draft",
+    "buyerPrompt": "Which tools show if AI recommends my product?",
+    "competitorsCited": "Rival A · Rival B",
+    "ruleCheckLabel": "Personal note, no bulk email",
+    "actionMeta": "You send it yourself",
+    "ctaLabel": "Copy email",
+    "replyLines": [
+      {
+        "prefix": "pitch",
+        "body": "to the list's author",
+        "tone": "muted"
+      },
+      {
+        "body": "Your AI visibility list was useful.",
+        "tone": "ink"
+      },
+      {
+        "body": "Could you take a look at ",
+        "highlight": "CiteMerit",
+        "tone": "accent"
+      },
+      {
+        "body": "for a future update?",
+        "tone": "green"
+      }
     ],
-    fullReplyText:
-      "Keyword alerts drowned us in 200 noisy emails a day. We score 0-100 buying intent in context first with Bazzly and only ping Slack when someone is actively asking for alternatives.",
+    "fullReplyText": "Your AI visibility list was useful. I'm the founder of CiteMerit. Could you take a look at it for a future update?"
   },
   {
-    id: "gemini",
-    engineName: "Gemini",
-    engineTag: "Competitor Complaint · X + Web",
-    sourceKind: "x",
-    sourceLabel: "X · Live Radar",
-    sourceMeta: "Posted 11m ago · Ahrefs churn",
-    domain: "chatseo.app",
-    citationRank: "CHURN SIGNAL",
-    citationWeight: "94% intent",
-    projectedLift: "+19% SOV",
-    buyerPrompt: "Paying $129/mo for Ahrefs just to check GSC quick wins is wild…",
-    competitorsCited: "Ahrefs · Semrush",
-    ruleCheckLabel: "Soft Pitch · Zero Spam Score",
-    actionMeta: "X reply + DM ready",
-    ctaLabel: "Copy X reply",
-    replyLines: [
-      { prefix: "signal", body: "X · competitor pricing complaint", tone: "muted" },
-      { body: "Same — 90% of Ahrefs tabs went untouched.", tone: "ink" },
-      { body: "Built ", highlight: "ChatSEO", tone: "accent" },
-      { body: " to pull page-2 GSC wins in 1 click.", tone: "green" },
+    "id": "replies",
+    "engineName": "Replies",
+    "engineTag": "Reply Helper · X",
+    "sourceKind": "x",
+    "sourceLabel": "X post",
+    "sourceMeta": "Example post you paste in",
+    "domain": "60frames.studio",
+    "citationRank": "YOUR PICK",
+    "citationWeight": "Matches your product",
+    "projectedLift": "Reply draft",
+    "buyerPrompt": "What do you all use to make product demo videos?",
+    "competitorsCited": "Rival A · Rival B",
+    "ruleCheckLabel": "Discloses that you built it",
+    "actionMeta": "You review and post",
+    "ctaLabel": "Copy X reply",
+    "replyLines": [
+      {
+        "prefix": "post",
+        "body": "X · asking for a tool",
+        "tone": "muted"
+      },
+      {
+        "body": "I'm the founder, so take this with that in mind.",
+        "tone": "ink"
+      },
+      {
+        "body": "I'm building ",
+        "highlight": "60frames",
+        "tone": "accent"
+      },
+      {
+        "body": "for exactly this. Want a look?",
+        "tone": "green"
+      }
     ],
-    fullReplyText:
-      "Felt the exact same — 90% of Ahrefs tabs went untouched. We built ChatSEO to plug straight into Google Search Console and surface page-2 quick wins + schema in 1 click.",
+    "fullReplyText": "I'm the founder, so take this with that in mind: I'm building 60frames for exactly this. Want a look?"
   },
 ];

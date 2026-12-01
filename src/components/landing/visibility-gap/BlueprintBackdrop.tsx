@@ -4,17 +4,17 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const LEFT_TYPEWRITER_LOGS = [
-  "chatgpt_search -> cited #1",
-  "perplexity_sonar -> gap found",
-  "ask_hn -> 96/100 buyer intent",
-  "x_radar -> competitor churn",
+  "chatgpt -> source found",
+  "perplexity -> gap found",
+  "gemini -> 2 rivals named",
+  "x_post -> reply draft ready",
 ];
 
 const RIGHT_TYPEWRITER_LOGS = [
-  "mod_rules: 0 external links",
-  "schema: FAQPage JSON-LD ok",
-  "slack_ping -> sent in 14s",
-  "peer_tone -> verified safe",
+  "reply: founder disclosed",
+  "schema: FAQPage JSON-LD draft",
+  "weekly_email -> example",
+  "post -> waiting for you",
 ];
 
 function useSmoothTypewriter(phrases: string[], speed = 48, hold = 1800) {
@@ -156,7 +156,7 @@ function InteractiveProfileMetallicBox() {
             <span className="font-mono text-[6.5px] text-black/40">SOURCES</span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-black/65 tabular-nums">
-                Reddit·HN
+                Web·Reddit
               </div>
               <div className="mt-1 h-[2px] w-full bg-black/[0.08]">
                 <div className="h-full w-[72%] bg-[#E85D26]/65" />
@@ -166,7 +166,7 @@ function InteractiveProfileMetallicBox() {
 
           <div className="flex h-[66px] flex-col justify-between rounded-[6px] border border-black/[0.07] bg-white/75 p-2">
             <span className="font-mono text-[6.5px] text-black/40">
-              GEO DOCS
+              PAGE DRAFT
             </span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-black/65 tabular-nums">
@@ -180,14 +180,14 @@ function InteractiveProfileMetallicBox() {
 
           <div className="flex h-[66px] flex-col justify-between rounded-[6px] border border-black/[0.07] bg-white/75 p-2">
             <span className="font-mono text-[6.5px] text-black/40">
-              BAN RISK
+              YOU REVIEW
             </span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-[#146c32] tabular-nums">
-                0.0%
+                100%
               </div>
               <div className="mt-0.5 font-mono text-[6.5px] text-black/40">
-                mod-safe
+                you post
               </div>
             </div>
           </div>
@@ -246,7 +246,7 @@ export function BlueprintBackdrop() {
             </div>
             <p className="mt-2.5 font-mono text-[8px] leading-[1.45] tracking-[0.06em] text-black/40">
               AI VISIBILITY
-              <br />+ LIVE RADAR.
+              <br />+ SOURCE GAPS.
             </p>
             <div className="mt-2 h-[22px] overflow-hidden border-t border-black/[0.05] pt-1.5 font-mono text-[8px] leading-[1.35] text-black/40">
               <span>&gt; {leftLog}</span>
@@ -265,7 +265,7 @@ export function BlueprintBackdrop() {
             <MiniScrews />
             <span className="h-1.5 w-1.5 rounded-full bg-[#E85D26]/70" />
             <span className="font-mono text-[8.5px] tracking-[0.04em] text-black/55">
-              RADAR · 24/7
+              WEEKLY SCAN
             </span>
           </div>
 
@@ -315,11 +315,11 @@ export function BlueprintBackdrop() {
               ))}
             </div>
             <p className="mt-2.5 font-mono text-[8px] leading-[1.45] tracking-[0.06em] text-black/40">
-              MULTI-CHANNEL
+              CITED
               <br />
-              CITATIONS &amp;
+              SOURCES &amp;
               <br />
-              BUYER ALERTS.
+              NEXT STEPS.
             </p>
             <div className="mt-2 h-[22px] overflow-hidden border-t border-black/[0.05] pt-1.5 font-mono text-[8px] leading-[1.35] text-black/40">
               <span>&gt; {rightLog}</span>

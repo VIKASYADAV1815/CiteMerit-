@@ -7,32 +7,32 @@ const TONES = [
   {
     id: "nolink",
     label: "No-link",
-    part1: "Self-hosting with ",
-    hl1: "native MCP",
-    part2: " and ",
-    hl2: "open API",
-    part3: " cut our Buffer spend to $0 across 12 channels.",
-    tip: "0 external links · matches r/SaaS peer tone & AutoMod rules…",
+    part1: "What matters most for you, ",
+    hl1: "speed",
+    part2: " or ",
+    hl2: "editing control",
+    part3: "? That usually decides which demo tool fits.",
+    tip: "No link. Read the community rules before you post…",
   },
   {
     id: "founder",
     label: "Founder",
-    part1: "We hit the same wall after ",
-    hl1: "GummySearch",
-    part2: ", so we built ",
-    hl2: "intent scoring",
-    part3: " for Perplexity-cited threads.",
-    tip: "Disclosed builder angle · zero promo flags detected…",
+    part1: "Founder here: I'm building ",
+    hl1: "60frames",
+    part2: " for ",
+    hl2: "quick demo videos",
+    part3: ", so weigh my answer with that in mind.",
+    tip: "Says clearly that you built the product…",
   },
   {
     id: "concise",
     label: "Concise",
-    part1: "Switched to Docker-hosted ",
-    hl1: "Postiz + n8n",
-    part2: " for ",
-    hl2: "API control",
-    part3: " without per-seat pricing ceilings.",
-    tip: "Short technical benchmark · highest upvote survival rate…",
+    part1: "I make ",
+    hl1: "60frames",
+    part2: ". It turns ",
+    hl2: "screenshots",
+    part3: " into product demos. Happy to answer questions.",
+    tip: "Short, honest and easy to edit in your own voice…",
   },
 ] as const;
 
@@ -171,7 +171,7 @@ export function FeaturePlatformVoiceReplyCard() {
                     />
                   </svg>
                   <span className="text-[9.5px] font-medium text-[#141416]">
-                    AutoMod Verified
+                    Review before posting
                   </span>
                   <button
                     type="button"
@@ -193,11 +193,11 @@ export function FeaturePlatformVoiceReplyCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Anti-ban replies in your voice
+          Reply Helper in your voice
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Drafts value-first comments checked against each subreddit’s rules so
-          mods approve them and AI crawlers index your brand.
+          Paste a post and get helpful drafts for X or Reddit.
+          You check the rules, edit, and post it yourself.
         </p>
       </div>
     </article>

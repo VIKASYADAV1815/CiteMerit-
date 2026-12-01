@@ -9,22 +9,19 @@ import {
 
 const STACKED_ALERTS = [
   {
-    title: "3 High-Intent Buyers",
-    time: "14m ago",
-    summary:
-      "Founders switching from Ahrefs & Buffer on Ask HN, r/SaaS, and X — stealth drafts queued.",
+    title: "Top 3 actions ready",
+    time: "Mon",
+    summary: "Add pricing text, claim a directory listing, draft a comparison page.",
   },
   {
-    title: "Competitor Churn Alert",
-    time: "28m ago",
-    summary:
-      "r/indiehackers thread asking for GummySearch alternatives; 96% buying intent verified.",
+    title: "New source gap",
+    time: "Mon",
+    summary: "A cited blog list includes Rival A and Rival B, but not 60frames.",
   },
   {
-    title: "New AI Citation Gap",
-    time: "41m ago",
-    summary:
-      "Perplexity Sonar cited 2 unlocked Reddit threads mentioning competitors without your brand.",
+    title: "Since last scan",
+    time: "Mon",
+    summary: "60frames mentions: 1 of 9 runs, last week 0 of 9. Example only.",
   },
 ];
 
@@ -44,14 +41,14 @@ export function FeatureIntentScoringCard() {
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="truncate text-[11px] font-medium tracking-[-0.01em] text-[#141416]">
-                r/SaaS · Buyer Signal
+                Weekly plan · Example
               </span>
               <span className="shrink-0 text-[9.5px] font-normal text-black/35">
-                6m ago
+                Mon
               </span>
             </div>
             <p className="mt-0.5 line-clamp-2 text-[10.2px] font-normal leading-[1.35] text-black/65">
-              ↳ Buffer wants $120/mo; asking for an AI scheduler with API.
+              ↳ Example: 60frames missing from 8 of 9 answers.
             </p>
           </div>
         </div>
@@ -139,11 +136,11 @@ export function FeatureIntentScoringCard() {
                 Vikas Yadav
               </span>
               <span className="shrink-0 text-[9.5px] font-normal text-black/35">
-                1h ago
+                Done
               </span>
             </div>
             <p className="mt-0.5 truncate text-[10.2px] font-normal leading-[1.35] text-black/65">
-              ↳ Stealth reply live in r/bigseo · 0 links, AutoMod safe.
+              ↳ Marked done: pricing is now written as text.
             </p>
           </div>
         </div>
@@ -152,11 +149,11 @@ export function FeatureIntentScoringCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Meaning, not keyword noise
+          3 clear actions every week
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          High-intent Reddit, X, and Hacker News buyers land in a calm summary
-          stack—filtering out 90% of irrelevant chatter.
+          Each action explains why it matters, how much effort it takes,
+          and comes with a draft where one helps.
         </p>
       </div>
     </article>

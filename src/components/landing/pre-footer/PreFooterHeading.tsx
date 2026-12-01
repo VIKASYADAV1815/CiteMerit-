@@ -1,10 +1,10 @@
 export function PreFooterHeading() {
   return (
     <>
-      <h2>Own the threads where AI decides who wins.</h2>
+      <h2>Find where AI leaves you out.</h2>
       <p>
-        Enter your domain to uncover every open Reddit discussion and comparison
-        page feeding ChatGPT, Perplexity and Gemini in your category.
+        CiteMerit is being built to show the sources, the gaps and your next
+        three actions for ChatGPT, Perplexity and Gemini.
       </p>
     </>
   );

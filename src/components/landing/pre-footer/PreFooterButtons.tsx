@@ -8,10 +8,10 @@ export function PreFooterButtons() {
       <RimButton
         withArrow
         onClick={() => {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.location.assign("/audit/citemerit.com");
         }}
       >
-        Audit your domain
+        See a sample report
       </RimButton>
       <RimButton
         white

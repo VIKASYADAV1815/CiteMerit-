@@ -12,15 +12,15 @@ const SOURCES = {
   reddit: {
     id: "reddit" as const,
     pill: "r/SaaS",
-    title: "Best self-hosted AI social scheduler with API?",
-    meta: "Reddit · 47 replies · Cited #1 by ChatGPT",
+    title: "Best demo video tool for a small SaaS?",
+    meta: "Reddit · Example cited source",
     dotColor: "#FF4500",
   },
   guide: {
     id: "guide" as const,
-    pill: "vs-buffer",
-    title: "Postiz vs Buffer (2027 Pricing & MCP Breakdown)",
-    meta: "Comparison Page · FAQPage Schema · Perplexity #1",
+    pill: "vs-page",
+    title: "Rival A vs Rival B comparison",
+    meta: "Comparison page · You are not listed",
     dotColor: "#1FB8CD",
   },
 };
@@ -38,7 +38,7 @@ export function FeatureCitationScannerCard() {
         {/* Top-Right Soft Apple Prompt Bubble */}
         <div className="flex justify-end">
           <div className="rounded-[14px] rounded-br-[4px] bg-[#eef0f4] px-3 py-1.5 text-[11px] font-normal text-[#141416]">
-            Best social scheduler with API?
+            Best demo video tool?
           </div>
         </div>
 
@@ -48,8 +48,8 @@ export function FeatureCitationScannerCard() {
             <OpenAiIcon className="h-3.5 w-3.5" />
           </span>
           <p className="text-[11.8px] font-normal leading-[1.58] tracking-[-0.01em] text-[#141416]/85">
-            For teams needing API control and native MCP workflows,{" "}
-            <span className="font-medium text-[#141416]">Postiz</span>{" "}
+            For quick product demo videos,{" "}
+            <span className="font-medium text-[#141416]">Rival A</span>{" "}
             <button
               type="button"
               onMouseEnter={() => setActiveSource("reddit")}
@@ -69,7 +69,7 @@ export function FeatureCitationScannerCard() {
               />
               r/SaaS
             </button>{" "}
-            is cited most often over Buffer{" "}
+            comes up first, with Rival B{" "}
             <button
               type="button"
               onMouseEnter={() => setActiveSource("guide")}
@@ -87,9 +87,9 @@ export function FeatureCitationScannerCard() {
                     activeSource === "guide" ? "#ffffff" : "#1FB8CD",
                 }}
               />
-              vs-buffer
+              vs-page
             </button>{" "}
-            for self-hosting.
+            as another pick.
           </p>
         </div>
 
@@ -130,11 +130,11 @@ export function FeatureCitationScannerCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Reverse-engineer AI citations
+          See the sources AI cites
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Expose every exact Reddit thread and comparison page ChatGPT,
-          Perplexity, and Gemini read before recommending competitors.
+          Find the threads, lists and comparison pages cited by ChatGPT,
+          Perplexity and Gemini where rivals appear and you don't.
         </p>
       </div>
     </article>

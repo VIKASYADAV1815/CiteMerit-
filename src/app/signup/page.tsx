@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AuthShell } from "@/components/auth/AuthShell";
 
 export const metadata: Metadata = {
-  title: "Start 7-Day Free Trial — CiteSniper",
+  title: "Start 7-Day Free Trial — CiteMerit",
   description:
-    "Create your CiteSniper workspace to track 5 AI engines, deploy 24/7 buyer agents, and publish GEO comparison pages.",
+    "Create your CiteMerit workspace to track 5 AI engines, deploy 24/7 buyer agents, and publish GEO comparison pages.",
 };
 
 export default async function SignupPage({

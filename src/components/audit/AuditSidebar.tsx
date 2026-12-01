@@ -156,7 +156,7 @@ export function AuditSidebar({
                 translate="no"
                 className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"
               >
-                CiteSniper
+                CiteMerit
               </span>
             </Link>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-black/45">

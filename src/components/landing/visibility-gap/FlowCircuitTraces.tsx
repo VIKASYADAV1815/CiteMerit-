@@ -111,7 +111,7 @@ export function TaperedCometBeam({
   const segStyles = useMemo(() => {
     return Array.from({ length: TAIL_SEGMENTS }, (_, idx) => {
       const f = idx / TAIL_SEGMENTS;
-      const width = (1.65 * Math.pow(1 - f, 1.35) + 0.25) * scale;
+      const width = Number(((1.65 * Math.pow(1 - f, 1.35) + 0.25) * scale).toFixed(3));
       const baseAlpha = Math.pow(1 - f, 1.55) * 0.95;
       const stroke =
         f < 0.14

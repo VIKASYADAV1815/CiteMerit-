@@ -6,7 +6,6 @@ import { RimButton } from "@/components/ui/rim-button/rim-button";
 import {
   OpenAiIcon,
   PerplexityIcon,
-  ClaudeIcon,
   GeminiIcon,
   RedditIcon,
   XIcon,
@@ -35,7 +34,7 @@ function EngineLogo({
 }) {
   if (id === "chatgpt") return <OpenAiIcon className={className} />;
   if (id === "perplexity") return <PerplexityIcon className={className} />;
-  if (id === "claude") return <ClaudeIcon className={className} />;
+  if (id === "replies") return <XIcon className={className} />;
   return <GeminiIcon className={className} />;
 }
 
@@ -116,12 +115,12 @@ export function VisibilityGap() {
       {/* Clear Product-Value Section Header */}
       <div className="relative z-10 mx-auto max-w-[560px] text-center">
         <h2 className="m-0 text-[31px] font-medium leading-[1.12] tracking-[-0.03em] text-[#141416]">
-          Track AI answers, hijack cited sources, win buyers
+          Track AI answers, find source gaps, fix them
         </h2>
         <p className="mt-2 text-[14px] font-normal leading-[1.55] text-black/45">
-          CiteSniper audits ChatGPT, Perplexity, Claude, and Gemini—then turns
-          cited Reddit threads, Hacker News &amp; X buyer posts, and missing
-          comparison pages into ready-to-ship wins.
+          CiteMerit is being built to check ChatGPT, Perplexity, and Gemini, then turn
+          cited threads, blog lists, and missing
+          comparison pages into clear next steps. Example data shown below.
         </p>
 
         {/* Minimal Engine Selector Strip */}
@@ -273,13 +272,13 @@ export function VisibilityGap() {
                         {scenario.domain} · vs {scenario.competitorsCited}
                       </div>
                       <div className="mt-0.5 font-mono text-[11.5px] font-medium tracking-[-0.01em] text-[#141416] tabular-nums">
-                        {scenario.citationWeight} · Page 1
+                        {scenario.citationWeight}
                       </div>
                     </div>
 
                     <div className="text-right">
                       <div className="text-[9.5px] font-normal text-black/45">
-                        Est. impact
+                        Next step
                       </div>
                       <div className="mt-0.5 font-mono text-[12px] font-medium text-[#E85D26] tabular-nums">
                         {scenario.projectedLift}
