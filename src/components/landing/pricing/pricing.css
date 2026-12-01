@@ -1,0 +1,200 @@
+/* Light Pricing on #ededed with refined Open Runde weights (500 headings, 400 copy) */
+.dh-pricing {
+  --dh-pricing-tint: color-mix(in srgb, var(--dh-accent, #F05A28) 48%, transparent);
+  --dh-pricing-line: color-mix(in srgb, #78a600 32%, transparent);
+  container-type: inline-size;
+  padding: 72px 24px;
+  background: #ededed;
+  color: #111111;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.dh-pricing-head,
+.dh-pricing-plans,
+.dh-pricing-foot {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.dh-pricing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.dh-pricing h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.dh-pricing-head p {
+  margin: 6px 0 0;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.dh-pricing-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #e2e2e5;
+}
+.dh-pricing-switch button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.52);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dh-pricing-switch button[aria-checked="true"] {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.dh-pricing-switch span {
+  margin-left: 6px;
+  color: #4d6b00;
+  font-weight: 400;
+}
+.dh-pricing-switch button:focus-visible,
+.dh-pricing a:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.4);
+  outline-offset: 2px;
+}
+
+.dh-pricing-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.dh-pricing article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 24px -4px rgba(24, 25, 37, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.dh-pricing-art {
+  height: 88px;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent);
+  mask-image: linear-gradient(#000 20%, transparent);
+}
+.dh-pricing-art--dots {
+  background:
+    radial-gradient(circle, var(--dh-pricing-line) 1px, transparent 1.5px) 0 0 / 13px 13px,
+    radial-gradient(120% 140% at 0 0, var(--dh-pricing-tint), transparent 60%);
+}
+.dh-pricing-art--rings {
+  background:
+    repeating-radial-gradient(circle at 50% -40%, transparent 0 11px, var(--dh-pricing-line) 11px 12px),
+    radial-gradient(70% 130% at 50% 0, var(--dh-pricing-tint), transparent 70%);
+}
+.dh-pricing-art--grid {
+  background:
+    linear-gradient(var(--dh-pricing-line) 1px, transparent 1px) 0 0 / 100% 16px,
+    linear-gradient(90deg, var(--dh-pricing-line) 1px, transparent 1px) 0 0 / 16px 100%,
+    radial-gradient(120% 140% at 100% 0, var(--dh-pricing-tint), transparent 60%);
+  -webkit-mask-image: linear-gradient(200deg, #000 10%, transparent 60%);
+  mask-image: linear-gradient(200deg, #000 10%, transparent 60%);
+}
+.dh-pricing-flag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #f6f6f9;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.dh-pricing-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 4px 22px 22px;
+}
+.dh-pricing-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dh-pricing h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.dh-pricing-price {
+  margin: 0 0 0 auto;
+  color: rgba(0, 0, 0, 0.48);
+  font-size: 14.5px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.dh-pricing-price b {
+  color: #111111;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.dh-pricing-body > p {
+  margin: 10px 0 22px;
+  color: rgba(0, 0, 0, 0.48);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.dh-pricing-body > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  margin-top: auto;
+  border-radius: 10px;
+  background: #f6f6f9;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.dh-pricing-body > a:hover {
+  background: #ededf3;
+}
+.dh-pricing-body > a.dh-pricing-primary {
+  background: #F05A28;
+  color: #0A0A0A;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.dh-pricing-foot {
+  margin-top: 20px;
+  margin-bottom: 0;
+  color: rgba(0, 0, 0, 0.48);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.dh-pricing-foot a {
+  color: #111111;
+  text-underline-offset: 3px;
+}
+
+@container (max-width: 720px) {
+  .dh-pricing { padding: 48px 20px; }
+  .dh-pricing-head { flex-direction: column; align-items: stretch; }
+  .dh-pricing-switch button { flex: 1; height: 40px; }
+  .dh-pricing-plans { grid-template-columns: 1fr; }
+  .dh-pricing-body > a { height: 42px; }
+}

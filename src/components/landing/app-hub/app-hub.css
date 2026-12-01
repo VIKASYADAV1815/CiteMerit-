@@ -1,0 +1,184 @@
+/* Mathematically Locked 5-Node Flow Diagram + Dead-Center Brushed-Metallic Live Sync Button */
+.dh-sleek-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.dh-sleek-stage {
+  position: relative;
+  height: 260px;
+  background: #f7f7f9;
+  overflow: hidden;
+}
+
+.dh-sleek-dot-halo {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(circle 210px at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(circle 210px at 50% 45%, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.dh-coord-canvas {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+.dh-sleek-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 260px;
+  pointer-events: none;
+}
+
+.dh-coord-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.dh-coord-label {
+  position: absolute;
+  top: calc(100% + 7px);
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.dh-sleek-node {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dh-sleek-node:hover {
+  transform: scale(1.05);
+}
+
+.dh-sleek-node-center {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  background: #f0f0f3;
+  box-shadow: inset 0 0 0 1.25px rgba(0, 0, 0, 0.22);
+}
+
+.dh-sleek-node-center-inner {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+/* Layered Receiver Deck at bottom of stage */
+.dh-sleek-receiver-deck {
+  position: absolute;
+  inset-inline: 28px;
+  bottom: 0;
+  z-index: 3;
+}
+
+.dh-sleek-receiver-sheet {
+  margin: 0 24px;
+  height: 7px;
+  border-radius: 10px 10px 0 0;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dh-sleek-receiver-front {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 12px 12px 0 0;
+  background: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.07),
+    inset 1px 0 0 rgba(0, 0, 0, 0.05),
+    inset -1px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Dead-Center Brushed-Metallic Titanium Live Sync Button (Locked at left: 50%) */
+.dh-metallic-sync-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 31px;
+  padding: 0 15px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #434750 0%, #202227 46%, #111215 100%) padding-box,
+    linear-gradient(145deg, #ffffff 0%, #9fa3ae 22%, #ffffff 48%, #636772 74%, #eef0f5 100%) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 2px 5px rgba(0, 0, 0, 0.16);
+  color: #ffffff;
+  font-family: "Open Runde", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dh-metallic-sync-btn:hover {
+  filter: brightness(1.1);
+}
+
+.dh-metallic-sync-btn:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.dh-sleek-caption {
+  padding: 20px 26px 22px;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  text-align: left;
+}
+
+.dh-sleek-caption h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #111111;
+}
+
+.dh-sleek-caption p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.46);
+}

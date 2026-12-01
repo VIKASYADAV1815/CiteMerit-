@@ -1,0 +1,85 @@
+/* Full-Bleed Top-Down Woven Orange Halftone Wave Hero (designs.here craft on #ededed):
+   - Upper 68% is rich woven-textured warm orange with crisp WHITE typography
+   - Lower 32% shatters into sweeping scaled-square orange halftone dots dissolving cleanly into #ededed */
+
+.dh-dither {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--dh-bg, #ededed);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dh-dither-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--dh-accent, #E85D26);
+  pointer-events: none;
+}
+
+/* Soft bottom edge safety dissolve into #ededed below */
+.dh-dither::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 56px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(237, 237, 237, 0) 0%,
+    rgba(237, 237, 237, 0.55) 62%,
+    #ededed 100%
+  );
+}
+
+.dh-dither-content {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1120px;
+  padding: 0 24px 110px;
+  text-align: center;
+}
+
+.dh-dither h1 {
+  margin: 0;
+  font-family: "Open Runde", system-ui, sans-serif;
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.032em;
+  color: #ffffff;
+  text-shadow: 0 2px 24px rgba(122, 32, 6, 0.18);
+  text-wrap: balance;
+}
+
+.dh-dither p {
+  max-width: 580px;
+  margin: 18px auto 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "Open Runde", system-ui, sans-serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.56;
+}
+
+@media (max-width: 640px) {
+  .dh-dither h1 {
+    font-size: 36px;
+  }
+  .dh-dither p {
+    font-size: 15px;
+  }
+  .dh-dither-content {
+    padding: 0 20px 88px;
+  }
+}

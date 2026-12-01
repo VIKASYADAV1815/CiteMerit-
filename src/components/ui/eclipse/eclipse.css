@@ -1,0 +1,78 @@
+/* Full-Width Symmetrical Pre-Footer Horizon on #ededed:
+   Uses a pure 100%-width SVG quadratic curve (viewBox 0 0 1440 240, apex at x=720)
+   so the moon peak is mathematically guaranteed to sit at 50% dead-center under the buttons. */
+
+.dh-eclipse {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 56px 0 0;
+  background-color: #ededed;
+  color: #111111;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dh-eclipse-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dh-eclipse-horizon {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 180px;
+  margin-top: -18px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dh-eclipse-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dh-eclipse h1,
+.dh-eclipse h2 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: #111111;
+  text-wrap: balance;
+}
+
+.dh-eclipse p {
+  max-width: 430px;
+  margin: 14px auto 0;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .dh-eclipse h1,
+  .dh-eclipse h2 {
+    font-size: 30px;
+  }
+  .dh-eclipse-horizon {
+    height: 135px;
+  }
+}

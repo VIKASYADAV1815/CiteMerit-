@@ -1,0 +1,317 @@
+"use client";
+
+import { useState, type CSSProperties } from "react";
+import { motion } from "framer-motion";
+import { RimButton } from "@/components/ui/rim-button/rim-button";
+
+interface PlanSpec {
+  id: string;
+  name: string;
+  tagline: string;
+  monthlyPrice: number;
+  yearlyMonthlyEquivalent: number;
+  yearlyTotal: string;
+  popular?: boolean;
+  ctaLabel: string;
+  limitsSummary: string;
+  features: { label: string; detail?: string }[];
+}
+
+const PLANS: PlanSpec[] = [
+  {
+    id: "starter",
+    name: "Starter",
+    tagline: "For solo founders capturing early AI citations & buyer threads.",
+    monthlyPrice: 39,
+    yearlyMonthlyEquivalent: 31,
+    yearlyTotal: "$372 billed yearly",
+    ctaLabel: "Start with Starter",
+    limitsSummary: "1 domain · 10 buyer prompts",
+    features: [
+      { label: "1 domain workspace & ICP auto-setup" },
+      { label: "10 buyer prompts tracked weekly", detail: "ChatGPT + Perplexity" },
+      { label: "Cited X, Product Hunt & Reddit discovery" },
+      { label: "50 rule-checked AI reply drafts / month" },
+      { label: "Daily email buyer digest" },
+      { label: "2 GEO comparison pages + JSON-LD / mo" },
+    ],
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    tagline: "Full AI search visibility + 24/7 autonomous buyer intercept agents.",
+    monthlyPrice: 79,
+    yearlyMonthlyEquivalent: 63,
+    yearlyTotal: "$756 billed yearly",
+    popular: true,
+    ctaLabel: "Start 7-day free trial",
+    limitsSummary: "3 domains · 25 prompts · 15m alerts",
+    features: [
+      { label: "3 domain workspaces & competitor tracking" },
+      { label: "25 buyer prompts across 9 AI engines", detail: "Every 3 days" },
+      { label: "24/7 X, Product Hunt, HN & Reddit radar" },
+      { label: "15-minute instant Slack & Telegram pings" },
+      { label: "Unlimited rule-safe replies & DM drafts" },
+      { label: "10 GEO comparison pages + FAQPage schema" },
+      { label: "Before & after Share-of-Voice diffing" },
+    ],
+  },
+  {
+    id: "agency",
+    name: "Agency",
+    tagline: "Built for SEO & GEO agencies pitching high-retainer client audits.",
+    monthlyPrice: 149,
+    yearlyMonthlyEquivalent: 119,
+    yearlyTotal: "$1,428 billed yearly",
+    ctaLabel: "Choose Agency",
+    limitsSummary: "10 client domains · 100 prompts",
+    features: [
+      { label: "10 client workspaces & team seats" },
+      { label: "100 tracked buyer prompts across 9 LLMs" },
+      { label: "Shareable white-label /audit/[domain] links" },
+      { label: "Monthly client Share-of-Voice PDF exports" },
+      { label: "Unlimited replies, GEO pages & JSON-LD" },
+      { label: "Priority Slack/Webhook routing & API access" },
+      { label: "Dedicated onboarding & custom prompt packs" },
+    ],
+  },
+];
+
+/* Subtle brushed-metal border highlight for the recommended Growth outer tray */
+const POPULAR_TRAY_STYLE: CSSProperties = {
+  background:
+    "linear-gradient(155deg, #eceef3 0%, #dfe2ea 52%, #d6dae4 100%)",
+  boxShadow: "inset 0 0 0 1px rgba(232, 93, 38, 0.28)",
+};
+
+function CheckMark({ accent }: { accent?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-[2px] grid h-4 w-4 shrink-0 place-items-center rounded-[5px] ${
+        accent
+          ? "bg-[#fff1eb] text-[#E85D26]"
+          : "bg-[#eaf8ee] text-[#15803d]"
+      }`}
+    >
+      <svg viewBox="0 0 12 12" fill="none" className="h-2.5 w-2.5">
+        <path
+          d="M2.5 6.3L4.9 8.6L9.5 3.8"
+          stroke="currentColor"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+export function PricingSection() {
+  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
+
+  return (
+    <section
+      id="pricing"
+      className="scroll-mt-16 bg-[#ededed] px-4 py-20 text-[#141416] sm:px-6"
+    >
+      <div className="mx-auto max-w-[1080px]">
+        {/* Header Row: Left Value Pitch + Right Smooth Sliding Billing Switch */}
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-[540px]">
+            <h2 className="m-0 text-[34px] font-medium leading-[1.12] tracking-[-0.03em] text-[#141416]">
+              Simple pricing, zero bloat
+            </h2>
+            <p className="mt-2.5 text-[14.5px] font-light leading-[1.55] text-black/50">
+              Replaces separate AI visibility trackers ($99/mo) and social lead
+              scrapers ($199/mo) in one workspace. One closed customer covers a
+              full year.
+            </p>
+          </div>
+
+          {/* Sliding Framer Motion Billing Toggle */}
+          <div
+            role="radiogroup"
+            aria-label="Billing period"
+            className="inline-flex items-center rounded-[11px] bg-[#e2e3e8] p-1"
+          >
+            {(
+              [
+                { id: "monthly", label: "Monthly" },
+                { id: "yearly", label: "Yearly", badge: "Save 20%" },
+              ] as const
+            ).map((opt) => {
+              const selected = period === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setPeriod(opt.id)}
+                  className={`relative inline-flex h-[34px] items-center gap-1.5 rounded-[8px] px-3.5 text-[13px] transition-colors ${
+                    selected
+                      ? "font-medium text-[#141416]"
+                      : "font-normal text-black/50 hover:text-[#141416]"
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="pricing-period-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="pointer-events-none absolute inset-0 rounded-[8px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                  {"badge" in opt && (
+                    <span className="relative z-10 rounded-[5px] bg-[#fff1eb] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#d64a17]">
+                      {opt.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3 Detailed Architectural Pricing Cards (Matching Site #e4e5e9 p-1 Shell, Zero Drop Shadows) */}
+        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {PLANS.map((plan) => {
+            const displayPrice =
+              period === "yearly"
+                ? plan.yearlyMonthlyEquivalent
+                : plan.monthlyPrice;
+
+            return (
+              <article
+                key={plan.id}
+                className={`flex flex-col rounded-[20px] p-1 transition-colors duration-200 ${
+                  plan.popular
+                    ? ""
+                    : "bg-[#e4e5e9] hover:bg-[#d8dae1]"
+                }`}
+                style={plan.popular ? POPULAR_TRAY_STYLE : undefined}
+              >
+                <div className="flex flex-1 flex-col justify-between rounded-[16px] bg-white p-6">
+                  <div>
+                    {/* Plan Name + Recommended Badge */}
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="m-0 text-[16px] font-medium tracking-[-0.02em] text-[#141416]">
+                        {plan.name}
+                      </h3>
+                      {plan.popular ? (
+                        <span className="rounded-[6px] bg-[#fff1eb] px-2 py-0.5 font-mono text-[10px] font-medium text-[#d64a17]">
+                          Most Popular
+                        </span>
+                      ) : (
+                        <span className="font-mono text-[10px] text-black/35">
+                          {plan.id === "starter" ? "Solo" : "Teams"}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1.5 min-h-[38px] text-[12.5px] font-light leading-[1.48] text-black/45">
+                      {plan.tagline}
+                    </p>
+
+                    {/* Crisp Price Block */}
+                    <div className="mt-5 flex items-baseline gap-1.5">
+                      <span className="text-[38px] font-medium leading-none tracking-[-0.04em] text-[#141416] tabular-nums">
+                        ${displayPrice}
+                      </span>
+                      <span className="text-[13px] font-normal text-black/45">
+                        / month
+                      </span>
+                    </div>
+                    <div className="mt-1 font-mono text-[10.5px] text-black/40">
+                      {period === "yearly"
+                        ? plan.yearlyTotal
+                        : "Billed monthly · cancel anytime"}
+                    </div>
+
+                    {/* Limits Summary Strip */}
+                    <div className="mt-4 rounded-[9px] bg-[#f4f5f8] px-3 py-2 font-mono text-[10.5px] font-medium text-[#141416]/75">
+                      {plan.limitsSummary}
+                    </div>
+
+                    {/* CTA Button (Signature Brushed-Metal RimButton) */}
+                    <div className="mt-4">
+                      {plan.popular ? (
+                        <RimButton
+                          withArrow
+                          onClick={() =>
+                            window.scrollTo({ top: 0, behavior: "smooth" })
+                          }
+                          className="!w-full justify-center"
+                        >
+                          {plan.ctaLabel}
+                        </RimButton>
+                      ) : (
+                        <RimButton
+                          white
+                          onClick={() =>
+                            window.scrollTo({ top: 0, behavior: "smooth" })
+                          }
+                          className="!w-full justify-center"
+                        >
+                          {plan.ctaLabel}
+                        </RimButton>
+                      )}
+                    </div>
+
+                    {/* Detailed Feature Checklist */}
+                    <div className="mt-6 border-t border-black/[0.06] pt-5">
+                      <div className="font-mono text-[9.5px] uppercase tracking-[0.06em] text-black/35">
+                        What’s included
+                      </div>
+                      <ul className="mt-3 space-y-2.5">
+                        {plan.features.map((feat) => (
+                          <li
+                            key={feat.label}
+                            className="flex items-start gap-2.5 text-[12.8px] leading-[1.42] text-[#141416]/85"
+                          >
+                            <CheckMark accent={plan.popular} />
+                            <div className="min-w-0 flex-1">
+                              <span>{feat.label}</span>
+                              {feat.detail && (
+                                <span className="ml-1.5 rounded-[4px] bg-[#f3f4f7] px-1.5 py-[1px] font-mono text-[9.5px] text-black/45">
+                                  {feat.detail}
+                                </span>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Clean Bottom Trust & Custom Seats Strip */}
+        <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-5 text-[12.5px] text-black/45 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>✓ Free 30-second domain audit</span>
+            <span>✓ Zero bot accounts or ban risk</span>
+            <span>✓ Cancel in 1 click</span>
+          </div>
+          <div>
+            Managing 10+ client domains?{" "}
+            <a
+              href="#footer"
+              className="font-medium text-[#141416] underline decoration-black/25 underline-offset-4 hover:decoration-[#E85D26]"
+            >
+              Talk to us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

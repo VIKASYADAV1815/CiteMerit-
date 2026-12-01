@@ -1,0 +1,124 @@
+/* Clean Minimal Architectural Footer on #ededed (No Image, No Grid, No Divider Line):
+   - Pure #ededed navigation space
+   - Giant bottom-faded grayish "CiteSniper" wordmark cleanly grounded at the bottom */
+
+.dh-footer-fullbleed {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #ededed;
+  color: #141416;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding-top: 36px;
+}
+
+.dh-footer-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.dh-footer-sky-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 130px);
+  align-items: start;
+  gap: 32px;
+}
+
+.dh-footer-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dh-footer-brand-block p {
+  margin: 0;
+  max-width: 245px;
+  color: rgba(17, 17, 17, 0.45);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.dh-footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dh-footer-nav-col h3 {
+  margin: 0 0 3px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #141416;
+}
+
+.dh-footer-nav-col a {
+  width: fit-content;
+  color: rgba(17, 17, 17, 0.45);
+  font-size: 12.5px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.dh-footer-nav-col a:hover {
+  color: #141416;
+}
+
+/* Giant Bottom-Faded Wordmark Zone */
+.dh-footer-bottom-zone {
+  position: relative;
+  z-index: 3;
+  margin-top: 48px;
+}
+
+.dh-footer-wordmark-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dh-footer-wordmark {
+  font-size: clamp(68px, 15.8vw, 212px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.048em;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 22, 0.16) 0%,
+    rgba(20, 20, 22, 0.09) 48%,
+    rgba(20, 20, 22, 0.02) 84%,
+    rgba(20, 20, 22, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 900px) {
+  .dh-footer-sky-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .dh-footer-brand-block {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .dh-footer-container {
+    padding: 0 20px;
+  }
+}

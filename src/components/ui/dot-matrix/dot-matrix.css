@@ -1,0 +1,57 @@
+.dh-matrix {
+  --dh-matrix-colour: var(--dh-accent, #B6F500);
+  --dh-matrix-time: 1.6s;
+  display: inline-grid;
+  grid-template-columns: repeat(5, 0.3em);
+  gap: 0.2em;
+}
+.dh-matrix i {
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--dh-matrix-colour);
+  opacity: 0.22;
+  transform: scale(0.72);
+  animation: dh-matrix-on var(--dh-matrix-time) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--dh-matrix-wait, 0s) - var(--dh-matrix-time) * 2);
+}
+@keyframes dh-matrix-on {
+  0%,
+  55%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.72);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+.dh-matrix[data-kind="think"] i {
+  --dh-matrix-wait: calc(hypot(var(--x) - 2, var(--y) - 2) * 0.16s);
+}
+.dh-matrix[data-kind="spiral"] i {
+  --dh-matrix-wait: calc(var(--s) * 0.064s);
+}
+.dh-matrix[data-kind="scan"] i {
+  --dh-matrix-wait: calc(var(--x) * 0.13s);
+}
+.dh-matrix[data-kind="wave"] i {
+  --dh-matrix-wait: calc((var(--x) + var(--y)) * 0.1s);
+}
+.dh-matrix[data-kind="write"] i {
+  --dh-matrix-wait: calc((var(--y) * 5 + var(--x)) * 0.064s);
+}
+.dh-matrix[data-kind="spark"] {
+  --dh-matrix-time: 1.3s;
+}
+.dh-matrix[data-kind="spark"] i {
+  --dh-matrix-wait: calc(mod(var(--x) * 7 + var(--y) * 13 + var(--s) * 3, 11) * 0.118s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-matrix i {
+    opacity: 0.5;
+    transform: none;
+    animation: none;
+  }
+}
