@@ -53,7 +53,7 @@ export type AvatarStackInstance = {
 const DEFAULTS = { avatars: [] as AvatarStackItem[], max: 4, size: 'md' as AvatarStackSize, overlap: 0.3, spreadGap: 6, haptics: true };
 
 /** The stack's springs: crisp, a hint of bounce (the native SPRING). */
-const SPRING = { stiffness: 260, damping: 20, mass: 1, eps: 0.002 };
+const SPRING = { stiffness: 210, damping: 28, mass: 1, eps: 0.002 };
 /** A tap keeps it spread this long. */
 const TAP_HOLD = 2200;
 /** Hold this long before the stack spreads under the finger. */
@@ -68,8 +68,8 @@ const CSS = `
 :where(.dissolve-avatar-face) { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--dissolve-surface-2, rgb(229 229 234)); color: var(--dissolve-foreground, rgb(28 28 30)); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; outline: 1px solid var(--dissolve-border, rgb(60 60 67 / 0.12)); outline-offset: -1px; }
 :where(.dissolve-avatar-face img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 :where(.dissolve-avatar-tip) { position: absolute; left: 0; bottom: calc(100% + ${TIP_GAP}px); width: 0; display: flex; flex-direction: column; align-items: center; pointer-events: none; opacity: 0; z-index: 200; }
-:where(.dissolve-avatar-tip-pill) { padding: 5px 9px; border-radius: 8px; white-space: nowrap; font: 600 12px/16px system-ui, -apple-system, sans-serif; background: var(--dissolve-foreground, rgb(28 28 30)); color: var(--dissolve-background, rgb(255 255 255)); }
-:where(.dissolve-avatar-tip-arrow) { width: 8px; height: 8px; margin-top: -5px; border-radius: 1.5px; transform: rotate(45deg); background: var(--dissolve-foreground, rgb(28 28 30)); }
+:where(.dissolve-avatar-tip-pill) { padding: 5px 9px; border-radius: 8px; white-space: nowrap; font: 600 12px/16px system-ui, -apple-system, sans-serif; background: var(--dissolve-tip-bg, rgb(20 20 22 / 0.62)); color: var(--dissolve-tip-fg, rgb(255 255 255)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+:where(.dissolve-avatar-tip-arrow) { width: 10px; height: 5px; clip-path: polygon(0 0, 100% 0, 50% 100%); background: var(--dissolve-tip-bg, rgb(20 20 22 / 0.62)); }
 `;
 
 const initials = (name: string) => {
@@ -111,6 +111,7 @@ export function createAvatarStack(host: HTMLElement, initial: AvatarStackProps =
   let order: string[] = [];
   let shownN = 0;
   let hover = -1;
+  let offset = 0;
 
   const geo = () => {
     const s = AVATAR_STACK_SIZES[p().size] ?? AVATAR_STACK_SIZES.md;
@@ -121,15 +122,18 @@ export function createAvatarStack(host: HTMLElement, initial: AvatarStackProps =
   function render() {
     const g = geo();
     const step = g.closed + (g.open - g.closed) * sp.v;
-    host.style.width = Math.max(0, (count.v - 1) * step + g.size) + 'px';
+    // The box keeps its fully spread width and the avatars stay anchored to its right edge.
+    const box = Math.max(0, (count.v - 1) * g.open + g.size);
+    offset = box - Math.max(0, (count.v - 1) * step + g.size);
+    host.style.width = box + 'px';
     host.style.height = g.size + 'px';
     for (const s of slots.values()) {
       const scale = reducedMotion() ? 1 : 0.6 + 0.4 * s.life.v;
-      s.node.style.transform = `translate(${s.idx.v * step - g.ring}px, ${-g.ring - s.lift.v * 3}px) scale(${scale})`;
+      s.node.style.transform = `translate(${offset + s.idx.v * step - g.ring}px, ${-g.ring - s.lift.v * 3}px) scale(${scale})`;
       s.node.style.opacity = String(clamp(s.life.v));
     }
     tip.style.opacity = String(tipA.v);
-    tip.style.transform = `translate(${tipX.v * step + g.size / 2}px, ${(1 - tipA.v) * 4}px) scale(${0.96 + tipA.v * 0.04})`;
+    tip.style.transform = `translate(${offset + tipX.v * step + g.size / 2}px, ${(1 - tipA.v) * 4}px) scale(${0.96 + tipA.v * 0.04})`;
   }
 
   function slotNode() {
@@ -224,7 +228,7 @@ export function createAvatarStack(host: HTMLElement, initial: AvatarStackProps =
   /** The avatar under clientX: spread (or stacked) step, -1 over the chip and outside. */
   const at = (clientX: number, spreadNow = sp.v > 0.5) => {
     const g = geo();
-    const x = clientX - host.getBoundingClientRect().left;
+    const x = clientX - host.getBoundingClientRect().left - offset;
     const i = Math.floor(x / (spreadNow ? g.open : g.closed));
     return i >= 0 && i < shownN ? i : spreadNow ? -1 : Math.min(shownN - 1, Math.max(0, i));
   };

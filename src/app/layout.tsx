@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { WaitlistModal } from "@/components/waitlist/WaitlistModal";
 
 export const metadata: Metadata = {
   title: "CiteMerit: Get found by AI. Join the right conversations.",
@@ -26,6 +27,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <WaitlistModal />
       </body>
     </html>
   );

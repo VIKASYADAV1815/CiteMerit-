@@ -28,14 +28,14 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
   {
     "id": "chatgpt",
     "engineName": "ChatGPT",
-    "engineTag": "Source gap · Reddit",
+    "engineTag": "A buyer asks ChatGPT",
     "sourceKind": "reddit",
-    "sourceLabel": "r/SaaS",
-    "sourceMeta": "Example thread",
+    "sourceLabel": "r/SaaS thread",
+    "sourceMeta": "AI cites it. 60frames is not in it",
     "domain": "60frames.studio",
-    "citationRank": "CITED",
-    "citationWeight": "Cited in 3 of 9 runs",
-    "projectedLift": "Reply draft",
+    "citationRank": "GAP FOUND",
+    "citationWeight": "Rivals named, 60frames missing",
+    "projectedLift": "Reply on Reddit",
     "buyerPrompt": "What is the best demo video tool for a small SaaS?",
     "competitorsCited": "Rival A · Rival B",
     "ruleCheckLabel": "Check subreddit rules first",
@@ -43,8 +43,8 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
     "ctaLabel": "Copy draft",
     "replyLines": [
       {
-        "prefix": "source",
-        "body": "r/SaaS · cited by ChatGPT",
+        "prefix": "your reply",
+        "body": "ready to edit",
         "tone": "muted"
       },
       {
@@ -57,23 +57,23 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
         "tone": "accent"
       },
       {
-        "body": "for quick demo videos. Happy to answer questions.",
+        "body": "It turns screenshots into demos.",
         "tone": "green"
       }
     ],
-    "fullReplyText": "Founder here, so I'm biased. We built 60frames for quick demo videos. Happy to answer questions about what it does and doesn't do."
+    "fullReplyText": "Founder here, so I'm biased. We built 60frames: it turns screenshots into product demos. Happy to answer questions about what it does and doesn't do."
   },
   {
     "id": "perplexity",
     "engineName": "Perplexity",
-    "engineTag": "Comparison page draft · Web",
+    "engineTag": "A buyer asks Perplexity",
     "sourceKind": "comparison",
-    "sourceLabel": "/vs-rival-a",
-    "sourceMeta": "Missing comparison page",
+    "sourceLabel": "Rival comparison pages",
+    "sourceMeta": "AI cites them. Snapicon has none",
     "domain": "snapicon.dev",
     "citationRank": "GAP FOUND",
-    "citationWeight": "Cited in 0 of 9 runs",
-    "projectedLift": "Page draft",
+    "citationWeight": "Snapicon cited in 0 of 9 runs",
+    "projectedLift": "Create the page",
     "buyerPrompt": "Snapicon vs Rival A: which animated icon library is better?",
     "competitorsCited": "Rival A · Rival B",
     "ruleCheckLabel": "Check every fact before publishing",
@@ -81,7 +81,7 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
     "ctaLabel": "Copy page draft",
     "replyLines": [
       {
-        "prefix": "page",
+        "prefix": "your page",
         "body": "/snapicon-vs-rival-a",
         "tone": "muted"
       },
@@ -91,7 +91,7 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
       },
       {
         "body": "Schema: ",
-        "highlight": "FAQPage + SoftwareApp",
+        "highlight": "FAQPage + SoftwareApplication",
         "tone": "accent"
       },
       {
@@ -104,14 +104,14 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
   {
     "id": "gemini",
     "engineName": "Gemini",
-    "engineTag": "Source gap · Blog list",
+    "engineTag": "A buyer asks Gemini",
     "sourceKind": "comparison",
     "sourceLabel": "Best-of blog list",
-    "sourceMeta": "Rivals listed, you are not",
+    "sourceMeta": "AI cites it. CiteMerit is not on it",
     "domain": "citemerit.com",
-    "citationRank": "OUTREACH",
-    "citationWeight": "Cited in 4 of 9 runs",
-    "projectedLift": "Email draft",
+    "citationRank": "GAP FOUND",
+    "citationWeight": "Rivals listed, CiteMerit missing",
+    "projectedLift": "Email the author",
     "buyerPrompt": "Which tools show if AI recommends my product?",
     "competitorsCited": "Rival A · Rival B",
     "ruleCheckLabel": "Personal note, no bulk email",
@@ -119,12 +119,12 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
     "ctaLabel": "Copy email",
     "replyLines": [
       {
-        "prefix": "pitch",
+        "prefix": "your email",
         "body": "to the list's author",
         "tone": "muted"
       },
       {
-        "body": "Your AI visibility list was useful.",
+        "body": "Your list was useful.",
         "tone": "ink"
       },
       {
@@ -142,14 +142,14 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
   {
     "id": "replies",
     "engineName": "Replies",
-    "engineTag": "Reply Helper · X",
+    "engineTag": "Someone asks on X",
     "sourceKind": "x",
     "sourceLabel": "X post",
-    "sourceMeta": "Example post you paste in",
+    "sourceMeta": "You found it and paste it in",
     "domain": "60frames.studio",
-    "citationRank": "YOUR PICK",
-    "citationWeight": "Matches your product",
-    "projectedLift": "Reply draft",
+    "citationRank": "GOOD FIT",
+    "citationWeight": "They need what 60frames does",
+    "projectedLift": "Reply on X",
     "buyerPrompt": "What do you all use to make product demo videos?",
     "competitorsCited": "Rival A · Rival B",
     "ruleCheckLabel": "Discloses that you built it",
@@ -157,12 +157,12 @@ export const CITATION_FLOW_SCENARIOS: CitationFlowScenario[] = [
     "ctaLabel": "Copy X reply",
     "replyLines": [
       {
-        "prefix": "post",
-        "body": "X · asking for a tool",
+        "prefix": "your reply",
+        "body": "ready to edit",
         "tone": "muted"
       },
       {
-        "body": "I'm the founder, so take this with that in mind.",
+        "body": "I'm the founder, so keep that in mind.",
         "tone": "ink"
       },
       {

@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const LEFT_TYPEWRITER_LOGS = [
-  "chatgpt -> source found",
-  "perplexity -> gap found",
-  "gemini -> 2 rivals named",
-  "x_post -> reply draft ready",
+  "scan -> sources found",
+  "gap -> page missing",
+  "rivals -> 2 named",
+  "draft -> ready",
 ];
 
 const RIGHT_TYPEWRITER_LOGS = [
@@ -184,7 +184,7 @@ function InteractiveProfileMetallicBox() {
             </span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-[#146c32] tabular-nums">
-                100%
+                Always
               </div>
               <div className="mt-0.5 font-mono text-[6.5px] text-black/40">
                 you post
@@ -300,7 +300,7 @@ export function BlueprintBackdrop() {
             <MiniScrews />
             <span className="h-1.5 w-1.5 rounded-full bg-[#19bd55]/70" />
             <span className="font-mono text-[8.5px] tracking-[0.04em] text-black/55">
-              SCHEMA · SYNC
+              SCHEMA · DRAFT
             </span>
           </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { openWaitlist } from "@/components/waitlist/WaitlistModal";
 
 export function PreFooterButtons() {
   return (
@@ -8,7 +9,7 @@ export function PreFooterButtons() {
       <RimButton
         withArrow
         onClick={() => {
-          window.location.assign("/waitlist");
+          openWaitlist();
         }}
       >
         Join the waitlist

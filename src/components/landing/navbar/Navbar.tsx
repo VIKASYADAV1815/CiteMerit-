@@ -124,7 +124,7 @@ export function Navbar() {
           aria-label="Mobile"
           className="mx-5 max-w-[360px] rounded-[14px] sm:ml-auto sm:mr-8 bg-white p-2 shadow-[0_20px_44px_-14px_rgba(112,30,5,0.35)] lg:hidden"
         >
-          {NAV_LINKS.map((item) => (
+          {[...NAV_LINKS, { label: "Join waitlist", href: "/waitlist" }].map((item) => (
             <a
               key={item.href}
               href={item.href}

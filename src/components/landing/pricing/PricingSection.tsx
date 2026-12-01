@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { openWaitlist } from "@/components/waitlist/WaitlistModal";
 
 interface PlanSpec {
   id: string;
@@ -243,7 +244,7 @@ export function PricingSection() {
                       {plan.popular ? (
                         <RimButton
                           withArrow
-                          onClick={() => window.location.assign("/waitlist")}
+                          onClick={openWaitlist}
                           className="!w-full justify-center"
                         >
                           {plan.ctaLabel}
@@ -252,7 +253,7 @@ export function PricingSection() {
                         <RimButton
                           white
                           onClick={() => {
-                            if (plan.id !== "agency") window.location.assign("/waitlist");
+                            if (plan.id !== "agency") openWaitlist();
                           }}
                           className="!w-full justify-center"
                         >

@@ -1,5 +1,6 @@
 "use client";
 
+import { openWaitlist } from "@/components/waitlist/WaitlistModal";
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,7 +42,7 @@ export function AuditReportClient({
 
   /* No trial yet: every upgrade button leads to the waitlist */
   const openTrialModal = () => {
-    window.location.assign("/waitlist");
+    openWaitlist();
   };
 
   const onboardingUrl = `/onboarding?domain=${encodeURIComponent(report.domain)}`;
