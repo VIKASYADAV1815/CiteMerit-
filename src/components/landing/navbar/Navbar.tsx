@@ -21,7 +21,7 @@ export function Navbar() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <div className="mx-auto grid h-[66px] max-w-[1120px] grid-cols-[1fr_auto] items-center gap-4 px-4 sm:h-[76px] sm:gap-6 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-[76px] max-w-[1120px] grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         {/* Brand */}
         <Link
           href="/"
@@ -71,8 +71,8 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center justify-self-end gap-2 sm:gap-3.5">
-          <div className="text-[12.5px] sm:text-[13.5px]">
+        <div className="flex items-center justify-self-end gap-2.5 sm:gap-3.5">
+          <div className="text-[13.5px]">
             <Link href="/waitlist" className="no-underline">
               <RimButton white>Join waitlist</RimButton>
             </Link>
@@ -83,7 +83,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid h-9 w-9 place-items-center rounded-[9px] bg-white/[0.16] text-white sm:h-10 sm:w-10 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-[9px] bg-white/[0.16] text-white lg:hidden"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
               <path
