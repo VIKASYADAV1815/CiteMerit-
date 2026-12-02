@@ -22,6 +22,7 @@
   height: 100%;
   color: var(--dh-accent, #E85D26);
   pointer-events: none;
+  transform: translateZ(0);
 }
 
 /* Soft bottom edge safety dissolve into #ededed below */
@@ -73,6 +74,10 @@
 }
 
 @media (max-width: 640px) {
+  /* Lock hero height to static svh on mobile so collapsing the browser address bar during scroll never resizes or jumps the page */
+  .dh-dither {
+    min-height: 100svh;
+  }
   .dh-dither h1 {
     font-size: clamp(27px, 8vw, 32px);
     line-height: 1.14;

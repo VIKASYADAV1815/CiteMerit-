@@ -119,7 +119,13 @@ export function DitherField({
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { antialias: false });
+    const isMobile =
+      matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    const gl = canvas.getContext("webgl", {
+      antialias: false,
+      preserveDrawingBuffer: isMobile,
+      powerPreference: "high-performance",
+    });
     if (!gl) return;
 
     const compile = (type: number, source: string) => {
@@ -163,38 +169,88 @@ export function DitherField({
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let seen = true;
+    let lastClientW = 0;
+    let lastClientH = 0;
+    let lastDrawTime = 0;
+    // Gentle 30fps cadence on mobile touch devices keeps the GPU free for butter-smooth native scroll
+    const minFrameMs = isMobile ? 33 : 0;
 
-    const draw = (now: number) => {
-      frame = 0;
+    // Cache computed color outside the 60fps rAF loop (calling getComputedStyle per frame causes scroll jank on mobile)
+    const readTone = (): number[] => {
       const css = getComputedStyle(canvas).color;
       const matches = css.match(/[\d.]+/g);
       const parts = matches ? matches.slice(0, 3).map(Number) : [232, 93, 38];
-      gl.uniform3fv(
-        toneLoc,
-        css.startsWith("color(") ? parts : parts.map((part) => part / 255)
-      );
+      return css.startsWith("color(") ? parts : parts.map((part) => part / 255);
+    };
+    let cachedTone = readTone();
+
+    const renderFrame = (now: number) => {
+      if (canvas.width === 0 || canvas.height === 0) return;
+      lastDrawTime = now;
+      gl.uniform3fv(toneLoc, cachedTone);
       gl.uniform2f(sizeLoc, canvas.width, canvas.height);
       gl.uniform1f(timeLoc, still ? 8 : now / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const draw = (now: number) => {
+      frame = 0;
+      if (minFrameMs === 0 || now - lastDrawTime >= minFrameMs) {
+        renderFrame(now);
+      }
       if (seen && !still) frame = requestAnimationFrame(draw);
     };
 
     const start = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (!frame && seen) frame = requestAnimationFrame(draw);
     };
 
-    const sized = new ResizeObserver(() => {
-      canvas.width =
-        canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
-      canvas.height =
-        canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
-      gl.viewport(0, 0, canvas.width, canvas.height);
+    const syncSize = () => {
+      const cw = canvas.clientWidth;
+      const ch = canvas.clientHeight;
+      if (cw === 0 || ch === 0) return;
+
+      // On mobile touch browsers, scrolling collapses/expands the URL bar causing small height-only shifts.
+      // Ignoring height-only address-bar jitter prevents WebGL buffer reallocation & micro-second white flashes.
+      if (
+        isMobile &&
+        lastClientW > 0 &&
+        cw === lastClientW &&
+        Math.abs(ch - lastClientH) < 160
+      ) {
+        return;
+      }
+
+      lastClientW = cw;
+      lastClientH = ch;
+
+      // Mobile halftone cells are >=4.5px wide so DPR 1 looks visually crisp while cutting GPU load by 75% for silky scrolling.
+      const maxDpr = isMobile || window.innerWidth < 768 ? 1 : 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const nextW = Math.round(cw * dpr);
+      const nextH = Math.round(ch * dpr);
+
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+        gl.viewport(0, 0, nextW, nextH);
+        cachedTone = readTone();
+        // Paint synchronously in the exact same tick so resizing NEVER leaves the WebGL buffer blank for 1 frame.
+        renderFrame(performance.now());
+      }
       start();
-    });
+    };
+
+    const sized = new ResizeObserver(syncSize);
     const watched = new IntersectionObserver(([entry]) => {
       seen = entry.isIntersecting;
       if (seen) start();
+      else if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
     });
+    syncSize();
     sized.observe(canvas);
     watched.observe(canvas);
 
