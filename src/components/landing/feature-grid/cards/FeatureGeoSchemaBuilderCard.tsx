@@ -13,7 +13,7 @@ import {
 const AGENT_VIEWS = {
   threads: {
     title: "Weekly run",
-    subtitle: "Scout, Analyst and Strategist turn a scan into your plan.",
+    subtitle: "A scan turns into your gaps and your weekly plan.",
     pct: 60,
     usedLabel: "3 of 5 steps",
     leftLabel: "2 left",
@@ -21,7 +21,7 @@ const AGENT_VIEWS = {
   },
   pages: {
     title: "Drafts for review",
-    subtitle: "Writer and Connector prepare drafts. You approve and post.",
+    subtitle: "Drafts are prepared for you. You approve and post.",
     pct: 40,
     usedLabel: "2 of 5 reviewed",
     leftLabel: "3 waiting",
@@ -65,7 +65,7 @@ export function FeatureGeoSchemaBuilderCard() {
                   </svg>
                 </span>
                 <span className="text-[10px] font-medium text-black/55">
-                  5 Agents · Example
+                  Weekly run · Example
                 </span>
               </div>
 
@@ -168,11 +168,11 @@ export function FeatureGeoSchemaBuilderCard() {
       {/* BOTTOM: Original Soft Gray Caption Tray — Medium Heading + Thin Small Subheading */}
       <div className="px-3 pb-3 pt-3">
         <h3 className="text-[15px] font-medium leading-[1.25] tracking-[-0.02em] text-[#141416]">
-          Five agents, you stay in control
+          Every step, you stay in control
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Scout, Analyst, Strategist, Writer and Connector do the
-          research and drafts. Nothing is posted without you.
+          The scan, gaps, plan and drafts are prepared for
+          you. Nothing is posted without you.
         </p>
       </div>
     </article>

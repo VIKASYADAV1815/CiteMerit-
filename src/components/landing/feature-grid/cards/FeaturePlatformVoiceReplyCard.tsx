@@ -196,7 +196,7 @@ export function FeaturePlatformVoiceReplyCard() {
           Reply Helper in your voice
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
-          Paste a post and get helpful drafts for X or Reddit.
+          Coming soon: paste a post and get helpful drafts for X or Reddit.
           You check the rules, edit, and post it yourself.
         </p>
       </div>

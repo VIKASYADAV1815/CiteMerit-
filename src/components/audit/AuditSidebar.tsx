@@ -35,7 +35,7 @@ interface AuditSidebarProps {
 }
 
 const LOCKED_WORKSPACE_ITEMS = [
-  { id: "agents", label: "5 AI Agents", icon: Bot },
+  { id: "agents", label: "Weekly Plan", icon: Bot },
   { id: "geo-studio", label: "GEO Page Studio", icon: FileCode2 },
   { id: "alerts", label: "Weekly Updates", icon: Bell },
   { id: "radar", label: "Competitor Radar", icon: Radar },

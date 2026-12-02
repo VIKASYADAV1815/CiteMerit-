@@ -5,7 +5,7 @@ export function CitationHijackerHeading() {
         Join the right conversations on X &amp; Reddit
       </h2>
       <p className="mt-2.5 text-[15px] font-normal leading-[1.55] text-black/50">
-        Pick a conversation, get a helpful draft that says you built the product,
+        Coming soon: pick a conversation, get a helpful draft that says you built the product,
         then edit and post it yourself. Example data shown.
       </p>
     </div>
