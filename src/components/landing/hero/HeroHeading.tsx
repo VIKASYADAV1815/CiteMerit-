@@ -14,17 +14,19 @@ const MODELS = [
   { id: "gemini", name: "Gemini" },
 ] as const;
 
-/* Official full-color crisp brand badges framed cleanly for maximum clarity on the orange Hero */
+/* Free-floating original brand-colored icons — no white square box framing */
 function HeroModelIcon({ id }: { id: (typeof MODELS)[number]["id"] }) {
-  return (
-    <span className="inline-grid h-[0.78em] w-[0.78em] shrink-0 place-items-center rounded-[0.2em] bg-white p-[0.13em] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.22)]">
-      {id === "chatgpt" && <OpenAiIcon className="h-full w-full text-[#141416]" />}
-      {id === "perplexity" && (
-        <PerplexityIcon className="h-full w-full text-[#1b808d]" />
-      )}
-      {id === "gemini" && <GeminiIcon className="h-full w-full" />}
-    </span>
-  );
+  if (id === "chatgpt") {
+    return (
+      <OpenAiIcon className="h-[0.76em] w-[0.76em] shrink-0 text-[#141416]" />
+    );
+  }
+  if (id === "perplexity") {
+    return (
+      <PerplexityIcon className="h-[0.76em] w-[0.76em] shrink-0 text-[#1b808d]" />
+    );
+  }
+  return <GeminiIcon className="h-[0.78em] w-[0.78em] shrink-0" />;
 }
 
 export function HeroHeading() {

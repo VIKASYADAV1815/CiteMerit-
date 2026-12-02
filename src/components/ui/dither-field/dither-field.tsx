@@ -224,9 +224,9 @@ export function DitherField({
       lastClientW = cw;
       lastClientH = ch;
 
-      // Mobile halftone cells are >=4.5px wide so DPR 1 looks visually crisp while cutting GPU load by 75% for silky scrolling.
-      const maxDpr = isMobile || window.innerWidth < 768 ? 1 : 2;
-      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      // Keep full crisp DPR (up to 2) so dither micro-squares stay fine & identical on mobile;
+      // smoothness is handled by 100svh lock, preserveDrawingBuffer, cached style & 30fps cadence.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const nextW = Math.round(cw * dpr);
       const nextH = Math.round(ch * dpr);
 
