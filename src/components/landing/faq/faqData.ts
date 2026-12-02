@@ -7,6 +7,12 @@ export interface FaqEntry {
 
 export const FAQ_ITEMS: FaqEntry[] = [
   {
+    "id": "what-is-aeo",
+    "tag": "Basics",
+    "question": "What is AEO?",
+    "answer": "Answer Engine Optimization (AEO), also called GEO, is the work of helping AI tools such as ChatGPT, Perplexity and Gemini understand, mention and cite your product. It can improve your chances, but nobody can guarantee a mention."
+  },
+  {
     "id": "how-citations-work",
     "tag": "Discovery",
     "question": "How will CiteMerit know which sources AI cites?",
@@ -34,7 +40,7 @@ export const FAQ_ITEMS: FaqEntry[] = [
     "id": "vs-keyword-alerts",
     "tag": "Comparison",
     "question": "Is CiteMerit an SEO tool?",
-    "answer": "It focuses on AI answers, often called AEO or GEO: who gets named, which sources are cited, and what to fix next. Good SEO basics such as crawlable, clear pages still matter."
+    "answer": "It focuses on AI answers (AEO): who gets named, which sources are cited, and what to fix next. Good SEO basics such as crawlable, clear pages still matter."
   },
   {
     "id": "reddit-account-required",

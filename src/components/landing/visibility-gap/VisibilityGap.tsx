@@ -118,8 +118,8 @@ export function VisibilityGap() {
           Track AI answers, find source gaps, fix them
         </h2>
         <p className="mt-2 text-[14px] font-normal leading-[1.55] text-black/45">
-          A buyer asks AI. CiteMerit is being built to show where you are missing,
-          then hand you a draft to check and use.
+          Answer Engine Optimization in action: a buyer asks AI, CiteMerit shows
+          where you are missing and hands you a draft to check.
           Example data shown below.
         </p>
 

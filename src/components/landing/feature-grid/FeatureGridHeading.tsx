@@ -5,7 +5,7 @@ export function FeatureGridHeading() {
         From missing in AI to a weekly plan
       </h2>
       <p className="mt-2.5 text-[14.5px] font-light leading-[1.55] text-black/50">
-        See the gap, get three actions, review the drafts and check what
+        Your weekly AEO routine: see the gap, get three actions, check what
         changed. Planned for the first version, shown with example data. Reply Helper comes later.
       </p>
     </div>

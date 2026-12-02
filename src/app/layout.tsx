@@ -3,9 +3,9 @@ import "./globals.css";
 import { WaitlistModal } from "@/components/waitlist/WaitlistModal";
 
 export const metadata: Metadata = {
-  title: "CiteMerit: Get found by AI. Join the right conversations.",
+  title: "CiteMerit: AEO tool to get found by AI",
   description:
-    "CiteMerit is an early-stage tool for founders: see who AI recommends instead of you, what to fix, and which conversations to join.",
+    "CiteMerit is an early-stage Answer Engine Optimization (AEO) tool for founders: see who AI recommends instead of you, and what to fix every week.",
 };
 
 export const viewport: Viewport = {

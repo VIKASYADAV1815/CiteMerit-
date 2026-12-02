@@ -43,7 +43,7 @@ export function Footer() {
               <span translate="no">CiteMerit</span>
             </a>
             <p>
-              Helping founders see where AI leaves them out,
+              AEO for founders: see where AI leaves you out,
               and what to do next.
             </p>
           </div>

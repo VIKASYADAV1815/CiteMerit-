@@ -168,8 +168,8 @@ export function HeroDomainField() {
           <AvatarStack avatars={ENGINE_AVATARS} max={5} size="sm" spreadGap={4} />
         </div>
         <span className="text-center font-medium text-[#141416] sm:font-normal sm:text-white">
-          3 AI engines · Claude <span className="hidden sm:inline">coming </span>soon
-          <span className="hidden sm:inline"> · X &amp; Reddit</span>
+          Early access ·<span className="hidden sm:inline"> 3 AI engines ·</span> Claude{" "}
+          <span className="hidden sm:inline">coming </span>soon
         </span>
       </div>
     </div>
