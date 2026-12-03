@@ -7,7 +7,7 @@ import { WaitlistCount } from "./WaitlistCount";
 const FIELD =
   "mt-1.5 w-full rounded-[10px] border border-black/[0.1] bg-[#f7f8fb] px-3 py-2.5 text-[14px] text-[#141416] placeholder:text-black/30 focus:border-[#E85D26] focus:bg-white focus:outline-none";
 
-export function WaitlistForm() {
+export function WaitlistForm({ productUrl = "" }: { productUrl?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
@@ -77,6 +77,7 @@ export function WaitlistForm() {
           inputMode="url"
           required
           maxLength={300}
+          defaultValue={productUrl}
           placeholder="yourstartup.com"
           className={FIELD}
         />

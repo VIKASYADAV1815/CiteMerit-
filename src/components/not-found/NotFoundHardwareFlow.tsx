@@ -184,8 +184,7 @@ export function NotFoundHardwareFlow() {
               </h1>
               <p className="mt-2 text-[13px] font-light leading-[1.58] text-black/50">
                 Even AI search engines hit a dead end on a missing URL. Head
-                back to your workspace or run a live citation audit on any
-                domain.
+                back home, or join the waitlist for early access.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -193,10 +192,10 @@ export function NotFoundHardwareFlow() {
                   <RimButton withArrow>Return to CiteMerit</RimButton>
                 </Link>
                 <Link
-                  href="/dashboard"
+                  href="/waitlist"
                   className="inline-flex h-[38px] items-center gap-1.5 rounded-[10px] bg-[#f2f3f6] px-4 text-[12.5px] font-medium text-[#141416] no-underline transition-colors hover:bg-[#e7e9ef]"
                 >
-                  Open Dashboard
+                  Join the waitlist
                   <ArrowUpRight className="h-3.5 w-3.5 text-black/45" />
                 </Link>
               </div>

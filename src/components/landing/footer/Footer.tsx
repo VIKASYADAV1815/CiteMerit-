@@ -23,7 +23,7 @@ const COLUMNS = [
     links: [
       { label: "Reply Helper", href: "#citation-hijacker" },
       { label: "How it flows", href: "#engines" },
-      { label: "Sample report", href: "/audit/citemerit.com" },
+      { label: "Contact", href: "mailto:support@citemerit.com" },
     ],
   },
 ];

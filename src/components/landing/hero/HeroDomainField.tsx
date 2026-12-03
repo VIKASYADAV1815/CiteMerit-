@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { HeroPrimaryButton } from "./HeroPrimaryButton";
+import { openWaitlist } from "@/components/waitlist/WaitlistModal";
 import {
   AvatarStack,
   type AvatarStackItem,
@@ -66,7 +66,6 @@ const STACK_VARS = {
 } as CSSProperties;
 
 export function HeroDomainField() {
-  const router = useRouter();
   const [domain, setDomain] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -97,9 +96,9 @@ export function HeroDomainField() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const rawTarget = domain.trim() || TYPEWRITER_DOMAINS[phraseIndex] || "citemerit.com";
-    const cleanDomain = normalizeDomainInput(rawTarget);
-    router.push(`/audit/${encodeURIComponent(cleanDomain)}`);
+    /* The product is waitlist-only for now: the typed site goes into the waitlist form */
+    const typed = domain.trim();
+    openWaitlist(typed ? normalizeDomainInput(typed) : "");
   };
 
   return (

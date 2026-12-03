@@ -244,7 +244,7 @@ export function PricingSection() {
                       {plan.popular ? (
                         <RimButton
                           withArrow
-                          onClick={openWaitlist}
+                          onClick={() => openWaitlist()}
                           className="!w-full justify-center"
                         >
                           {plan.ctaLabel}

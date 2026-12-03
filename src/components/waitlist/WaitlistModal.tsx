@@ -5,18 +5,26 @@ import { WaitlistForm } from "./WaitlistForm";
 
 export const OPEN_WAITLIST_EVENT = "open-waitlist";
 
-export function openWaitlist() {
-  window.dispatchEvent(new Event(OPEN_WAITLIST_EVENT));
+/* productUrl, when given, is filled into the form's website field */
+export function openWaitlist(productUrl?: string) {
+  window.dispatchEvent(
+    new CustomEvent(OPEN_WAITLIST_EVENT, { detail: { productUrl } })
+  );
 }
 
 /* One popup for the whole site. It opens from any link to /waitlist, from openWaitlist(), or from ?waitlist=1 */
 export function WaitlistModal() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const [productUrl, setProductUrl] = useState("");
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const show = () => setOpen(true);
+    const show = (event?: Event) => {
+      const detail = (event as CustomEvent<{ productUrl?: string }> | undefined)?.detail;
+      setProductUrl(detail?.productUrl ?? "");
+      setOpen(true);
+    };
 
     /* Capture on window so this runs before the link navigates */
     const onClick = (event: MouseEvent) => {
@@ -26,9 +34,10 @@ export function WaitlistModal() {
       event.preventDefault();
       show();
     };
+    const showFromEvent = (event: Event) => show(event);
 
     window.addEventListener("click", onClick, true);
-    window.addEventListener(OPEN_WAITLIST_EVENT, show);
+    window.addEventListener(OPEN_WAITLIST_EVENT, showFromEvent);
 
     const url = new URL(window.location.href);
     if (url.searchParams.get("waitlist") === "1") {
@@ -39,7 +48,7 @@ export function WaitlistModal() {
 
     return () => {
       window.removeEventListener("click", onClick, true);
-      window.removeEventListener(OPEN_WAITLIST_EVENT, show);
+      window.removeEventListener(OPEN_WAITLIST_EVENT, showFromEvent);
     };
   }, []);
 
@@ -90,7 +99,7 @@ export function WaitlistModal() {
           your details to hear about early access.
         </p>
 
-        <WaitlistForm />
+        <WaitlistForm productUrl={productUrl} />
       </div>
     </dialog>
   );
