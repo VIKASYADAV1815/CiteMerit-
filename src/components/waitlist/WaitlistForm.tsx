@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
+import { WaitlistCount } from "./WaitlistCount";
 
 const FIELD =
   "mt-1.5 w-full rounded-[10px] border border-black/[0.1] bg-[#f7f8fb] px-3 py-2.5 text-[14px] text-[#141416] placeholder:text-black/30 focus:border-[#E85D26] focus:bg-white focus:outline-none";
@@ -44,11 +45,16 @@ export function WaitlistForm() {
         <p className="mx-auto mt-2 max-w-[320px] text-[13.5px] leading-[1.55] text-black/50">
           We&apos;ll email you about early access to CiteMerit.
         </p>
+        <div className="mt-4">
+          <WaitlistCount joined />
+        </div>
       </div>
     );
   }
 
   return (
+    <>
+    <WaitlistCount />
     <form onSubmit={submit} className="space-y-4 text-left">
       <label className="block text-[12.5px] font-medium text-[#141416]">
         Email
@@ -115,5 +121,6 @@ export function WaitlistForm() {
         CiteMerit.
       </p>
     </form>
+    </>
   );
 }

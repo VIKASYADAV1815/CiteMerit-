@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { WaitlistCount } from "./WaitlistCount";
 import { WaitlistForm } from "./WaitlistForm";
 
 export const OPEN_WAITLIST_EVENT = "open-waitlist";
@@ -95,8 +94,6 @@ export function WaitlistModal() {
           <strong className="font-semibold text-[#b8430f]">Early access:</strong>{" "}
           the first 10 founders get a free manual mini audit.
         </p>
-
-        <WaitlistCount />
 
         <WaitlistForm />
       </div>
