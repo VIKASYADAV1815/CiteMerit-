@@ -1,0 +1,184 @@
+/*
+ * Runs the real migration in an in-memory Postgres (PGlite) with small stand-ins for what
+ * Supabase provides (auth.users, auth.uid() and the anon, authenticated and service roles),
+ * then checks that one workspace can never see or change another's data.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { beforeAll, describe, expect, it } from "vitest";
+
+const MIGRATIONS = path.join(__dirname, "..", "migrations");
+
+const SUPABASE_STANDINS = `
+  create role anon nologin;
+  create role authenticated nologin;
+  create role service_role nologin bypassrls;
+  create schema auth;
+  create table auth.users (id uuid primary key, email text);
+  create function auth.uid() returns uuid language sql stable as
+    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  grant usage on schema auth, public to anon, authenticated, service_role;
+  grant execute on function auth.uid() to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+`;
+
+const A = "00000000-0000-4000-8000-00000000000a";
+const B = "00000000-0000-4000-8000-00000000000b";
+const MEMBER = "00000000-0000-4000-8000-0000000000c1";
+const WS_A = "10000000-0000-4000-8000-00000000000a";
+const WS_B = "10000000-0000-4000-8000-00000000000b";
+const BRAND_A = "20000000-0000-4000-8000-00000000000a";
+const BRAND_B = "20000000-0000-4000-8000-00000000000b";
+
+let db: PGlite;
+
+/* Runs SQL as a signed-in user (or anon when user is null), then switches back */
+async function as<T = Record<string, unknown>>(user: string | null, sql: string, params: unknown[] = []) {
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [user ?? ""]);
+  await db.exec(`set role ${user ? "authenticated" : "anon"}`);
+  try {
+    return (await db.query<T>(sql, params)).rows;
+  } finally {
+    await db.exec("reset role");
+  }
+}
+
+const fails = (user: string | null, sql: string, params: unknown[] = []) =>
+  expect(as(user, sql, params)).rejects.toThrow();
+
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(SUPABASE_STANDINS);
+  for (const file of fs.readdirSync(MIGRATIONS).filter((f) => f.endsWith(".sql")).sort()) {
+    await db.exec(fs.readFileSync(path.join(MIGRATIONS, file), "utf8"));
+  }
+
+  /* Seed as the server would: two workspaces, one extra member in A, data in each */
+  await db.exec(`
+    insert into auth.users values ('${A}', 'a@x.test'), ('${B}', 'b@x.test'), ('${MEMBER}', 'm@x.test');
+    insert into public.workspaces (id, name, owner_id) values ('${WS_A}', 'A', '${A}'), ('${WS_B}', 'B', '${B}');
+    insert into public.workspace_members values
+      ('${WS_A}', '${A}', 'owner'), ('${WS_B}', '${B}', 'owner'), ('${WS_A}', '${MEMBER}', 'member');
+    insert into public.brands (id, workspace_id, name, domain) values
+      ('${BRAND_A}', '${WS_A}', 'Snapicon', 'snapicon.dev'), ('${BRAND_B}', '${WS_B}', 'Other', 'other.dev');
+    insert into public.invites (email) values ('a@x.test');
+  `);
+  for (const [ws, brand] of [[WS_A, BRAND_A], [WS_B, BRAND_B]]) {
+    await db.query(
+      `with s as (insert into public.scans (workspace_id, brand_id, status) values ($1, $2, 'done') returning id),
+            a as (insert into public.answers (workspace_id, scan_id, prompt_text, engine, answer_text, brand_named)
+                  select $1, id, 'best icons?', 'openai', 'Lordicon', false from s returning id),
+            src as (insert into public.sources (workspace_id, url, host) values ($1, 'https://list.test/' || $1, 'list.test') returning id)
+       insert into public.citations (workspace_id, answer_id, source_id) select $1, a.id, src.id from a, src`,
+      [ws, brand]
+    );
+    await db.query(
+      `insert into public.actions (workspace_id, brand_id, week_of, title, why) values ($1, $2, '2026-12-07', 'Email the list author', 'Cited 5 times')`,
+      [ws, brand]
+    );
+    await db.query(
+      `insert into public.usage_events (workspace_id, kind, cost_usd) values ($1, 'ai_answer', 0.03)`,
+      [ws]
+    );
+  }
+});
+
+describe("workspace isolation", () => {
+  const tables = [
+    "workspaces", "workspace_members", "brands", "scans", "answers",
+    "sources", "citations", "actions", "usage_events",
+  ];
+
+  it.each(tables)("user A sees only workspace A in %s", async (table) => {
+    const column = table === "workspaces" ? "id" : "workspace_id";
+    const rows = await as<{ ws: string }>(A, `select distinct ${column}::text as ws from public.${table}`);
+    expect(rows.map((r) => r.ws)).toEqual([WS_A]);
+  });
+
+  it("user B sees only workspace B", async () => {
+    expect(await as(B, "select name from public.brands")).toEqual([{ name: "Other" }]);
+  });
+
+  it("a user outside every workspace sees nothing", async () => {
+    const stranger = "00000000-0000-4000-8000-0000000000ff";
+    expect(await as(stranger, "select * from public.brands")).toEqual([]);
+  });
+
+  it("the public anon key cannot read anything", async () => {
+    await fails(null, "select * from public.brands");
+    await fails(null, "select * from public.workspaces");
+  });
+
+  it("nobody but the server can read the invite list", async () => {
+    await fails(A, "select * from public.invites");
+  });
+});
+
+describe("what users may change", () => {
+  it("adds a brand and a competitor in their own workspace", async () => {
+    await as(A, `insert into public.brands (workspace_id, name, domain) values ($1, 'Second', 'second.dev')`, [WS_A]);
+    await as(A, `insert into public.competitors (workspace_id, brand_id, name) values ($1, $2, 'Lordicon')`, [WS_A, BRAND_A]);
+    expect(await as(A, "select name from public.competitors")).toEqual([{ name: "Lordicon" }]);
+  });
+
+  it("cannot add a brand to someone else's workspace", async () => {
+    await fails(A, `insert into public.brands (workspace_id, name, domain) values ($1, 'Sneaky', 'sneaky.dev')`, [WS_B]);
+  });
+
+  it("cannot attach a row in their workspace to another workspace's brand", async () => {
+    await fails(A, `insert into public.prompts (workspace_id, brand_id, text) values ($1, $2, 'best icons?')`, [WS_A, BRAND_B]);
+  });
+
+  it("cannot move a brand to another workspace", async () => {
+    await fails(A, `update public.brands set workspace_id = $1 where id = $2`, [WS_B, BRAND_A]);
+  });
+
+  it("cannot touch another workspace's rows", async () => {
+    await as(A, `update public.brands set name = 'Hacked' where id = $1`, [BRAND_B]);
+    await as(A, `delete from public.brands where id = $1`, [BRAND_B]);
+    const rows = await db.query<{ name: string }>("select name from public.brands where id = $1", [BRAND_B]);
+    expect(rows.rows).toEqual([{ name: "Other" }]);
+  });
+
+  it("cannot write scan results, sources or costs", async () => {
+    await fails(A, `insert into public.scans (workspace_id, brand_id) values ($1, $2)`, [WS_A, BRAND_A]);
+    await fails(A, `update public.answers set brand_named = true`);
+    await fails(A, `insert into public.usage_events (workspace_id, kind) values ($1, 'ai_answer')`, [WS_A]);
+    await fails(A, `delete from public.sources`);
+  });
+
+  it("can mark an action done but not rewrite it", async () => {
+    await as(A, `update public.actions set status = 'done', done_at = now()`);
+    expect(await as(A, "select status from public.actions")).toEqual([{ status: "done" }]);
+    await fails(A, `update public.actions set title = 'Something else'`);
+  });
+
+  it("only the owner renames a workspace, and nobody changes the plan", async () => {
+    await as(MEMBER, `update public.workspaces set name = 'Renamed by member' where id = $1`, [WS_A]);
+    expect((await db.query("select name from public.workspaces where id = $1", [WS_A])).rows).toEqual([{ name: "A" }]);
+    await as(A, `update public.workspaces set name = 'Studio' where id = $1`, [WS_A]);
+    expect((await db.query("select name from public.workspaces where id = $1", [WS_A])).rows).toEqual([{ name: "Studio" }]);
+    await fails(A, `update public.workspaces set plan = 'pro' where id = $1`, [WS_A]);
+  });
+
+  it("cannot add themselves to another workspace", async () => {
+    await fails(A, `insert into public.workspace_members values ($1, $2, 'owner')`, [WS_B, A]);
+  });
+});
+
+describe("data rules", () => {
+  it("rejects values outside the allowed lists", async () => {
+    await expect(
+      db.query(`insert into public.scans (workspace_id, brand_id, status) values ($1, $2, 'paused')`, [WS_A, BRAND_A])
+    ).rejects.toThrow();
+  });
+
+  it("deleting a workspace removes all of its data", async () => {
+    await db.query("delete from public.workspaces where id = $1", [WS_B]);
+    for (const table of ["brands", "scans", "answers", "sources", "citations", "actions", "usage_events"]) {
+      const { rows } = await db.query<{ n: number }>(`select count(*)::int as n from public.${table} where workspace_id = $1`, [WS_B]);
+      expect(rows[0].n, table).toBe(0);
+    }
+  });
+});

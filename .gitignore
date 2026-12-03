@@ -20,3 +20,6 @@ Thumbs.db
 
 # temporary production build check
 .buildcheck/
+
+# Supabase CLI local state
+supabase/.temp/
