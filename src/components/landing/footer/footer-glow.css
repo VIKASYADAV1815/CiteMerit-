@@ -45,6 +45,19 @@
   line-height: 1.5;
 }
 
+.dh-footer-email {
+  color: #141416;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 17, 17, 0.25);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.dh-footer-email:hover {
+  text-decoration-color: #141416;
+}
+
 .dh-footer-nav-col {
   display: flex;
   flex-direction: column;

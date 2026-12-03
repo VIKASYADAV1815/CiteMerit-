@@ -46,6 +46,9 @@ export function Footer() {
               AEO for founders: see where AI leaves you out,
               and what to do next.
             </p>
+            <a href="mailto:support@citemerit.com" className="dh-footer-email" translate="no">
+              support@citemerit.com
+            </a>
           </div>
 
           {COLUMNS.map((col) => (
