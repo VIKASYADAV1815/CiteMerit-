@@ -167,6 +167,27 @@ describe("what users may change", () => {
   });
 });
 
+describe("waitlist", () => {
+  it("lets the public key add a signup and nothing else", async () => {
+    await as(null, `insert into public.waitlist (email, product_url) values ('new@startup.io', 'startup.io')`);
+    await fails(null, "select * from public.waitlist");
+    await fails(null, "update public.waitlist set problem = 'x'");
+    await fails(null, "delete from public.waitlist");
+    await fails(null, "truncate public.waitlist");
+  });
+
+  it("gives signed-in users no access to the waitlist", async () => {
+    await fails(A, "select * from public.waitlist");
+    await fails(A, `insert into public.waitlist (email, product_url) values ('a@x.test', 'x.test')`);
+  });
+
+  it("counts real signups only", async () => {
+    await db.query(`insert into public.waitlist (email, product_url) values ('test@example.com', 'example.com')`);
+    const rows = await as<{ n: number }>(null, "select public.waitlist_count() as n");
+    expect(rows).toEqual([{ n: 1 }]);
+  });
+});
+
 describe("data rules", () => {
   it("rejects values outside the allowed lists", async () => {
     await expect(
