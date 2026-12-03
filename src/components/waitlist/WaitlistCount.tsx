@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-/* The line stays hidden until at least this many real people have joined */
-const MIN_TO_SHOW = 1;
-
+/* Always the real number from the database, zero included */
 function line(count: number, joined: boolean) {
   const total = count.toLocaleString("en-US");
+  if (count === 0) return "0 people waiting";
   if (joined) {
     return count === 1
       ? "You're the first one on the list"
@@ -32,8 +31,8 @@ export function WaitlistCount({ joined = false }: { joined?: boolean }) {
     return () => controller.abort();
   }, []);
 
-  /* No empty gap while there is nothing real to show */
-  if (count === null || count < MIN_TO_SHOW) return null;
+  /* Hidden only while loading or when the count cannot be read */
+  if (count === null) return null;
 
   return (
     <div className="mb-3 flex justify-center">

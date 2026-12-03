@@ -296,7 +296,7 @@ export function PricingSection() {
         {/* Clean Bottom Trust & Custom Seats Strip */}
         <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-black/[0.06] pt-5 text-[12.5px] text-black/45 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>✓ Free mini audit planned</span>
+            <span>✓ Waitlist open for early access</span>
             <span>✓ You approve every post</span>
             <span>✓ No bot accounts</span>
           </div>
