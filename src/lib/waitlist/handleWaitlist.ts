@@ -8,6 +8,9 @@ export interface WaitlistConfig {
 export interface WaitlistResult {
   status: number;
   body: { ok: boolean; error?: string };
+  /* Server side only: set when this request added a new person, so a welcome email can go
+     out once per address. Never sent to the browser. */
+  joined?: { email: string; productUrl: string };
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -71,8 +74,11 @@ export async function handleWaitlist(
       }
     );
 
+    if (response.ok) {
+      return { status: 200, body: { ok: true }, joined: { email, productUrl } };
+    }
     /* 409 = this email is already on the list. Same reply, so nobody can probe who signed up */
-    if (response.ok || response.status === 409) {
+    if (response.status === 409) {
       return { status: 200, body: { ok: true } };
     }
     console.error("waitlist insert failed with status", response.status);

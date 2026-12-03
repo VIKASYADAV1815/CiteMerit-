@@ -10,7 +10,11 @@ describe("handleWaitlist", () => {
     const send = reply(201);
     const result = await handleWaitlist(valid, config, send);
 
-    expect(result).toEqual({ status: 200, body: { ok: true } });
+    expect(result).toEqual({
+      status: 200,
+      body: { ok: true },
+      joined: { email: "founder@startup.io", productUrl: "startup.io" },
+    });
     const [url, init] = send.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://db.example.com/rest/v1/waitlist");
     expect(JSON.parse(init.body as string)).toEqual({
@@ -34,7 +38,7 @@ describe("handleWaitlist", () => {
     expect(headers.Authorization).toBe("Bearer eyJabc");
   });
 
-  it("answers the same way for an email that already signed up", async () => {
+  it("answers the same way for an email that already signed up, and marks no new signup", async () => {
     expect(await handleWaitlist(valid, config, reply(409))).toEqual({ status: 200, body: { ok: true } });
   });
 
@@ -42,6 +46,7 @@ describe("handleWaitlist", () => {
     const send = reply(201);
     const result = await handleWaitlist({ ...valid, company: "Bot Inc" }, config, send);
     expect(result.body.ok).toBe(true);
+    expect(result.joined).toBeUndefined();
     expect(send).not.toHaveBeenCalled();
   });
 

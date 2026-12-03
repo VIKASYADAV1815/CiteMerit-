@@ -183,8 +183,13 @@ describe("waitlist", () => {
 
   it("counts real signups only", async () => {
     await db.query(`insert into public.waitlist (email, product_url) values ('test@example.com', 'example.com')`);
+    await db.query(`insert into public.waitlist (email, product_url, is_test) values ('founder@gmail.test', 'x.io', true)`);
     const rows = await as<{ n: number }>(null, "select public.waitlist_count() as n");
     expect(rows).toEqual([{ n: 1 }]);
+  });
+
+  it("does not let the public key mark itself as a test signup", async () => {
+    await fails(null, `insert into public.waitlist (email, product_url, is_test) values ('sneaky@startup.io', 'x.io', true)`);
   });
 });
 

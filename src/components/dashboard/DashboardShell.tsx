@@ -374,6 +374,14 @@ function SidebarContent({
               founder@postiz.com
             </div>
           </div>
+          <form action="/auth/signout" method="post" className="shrink-0">
+            <button
+              type="submit"
+              className="rounded-[7px] px-2 py-1 text-[10.5px] font-medium text-black/45 transition-colors hover:bg-black/[0.05] hover:text-[#141416]"
+            >
+              Sign out
+            </button>
+          </form>
         </div>
       </div>
     </div>

@@ -1,34 +1,49 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { NextRequest } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NextRequest, NextResponse } from "next/server";
+
+const session = vi.hoisted(() => ({ user: null as null | { id: string } }));
+vi.mock("@/lib/supabase/middleware", () => ({
+  readSession: vi.fn(async () => ({ user: session.user, response: NextResponse.next() })),
+}));
+
 import { config, middleware } from "./middleware";
 
 const visit = (path: string) => middleware(new NextRequest(`https://www.citemerit.com${path}`));
 
+beforeEach(() => {
+  session.user = null;
+});
 afterEach(() => vi.unstubAllEnvs());
 
 describe("product lock", () => {
   it.each(["/dashboard", "/dashboard/settings", "/onboarding?domain=a.com", "/audit/a.com?instant=1"])(
-    "sends %s to the waitlist in production",
-    (path) => {
+    "sends a signed-out visitor from %s to the waitlist in production",
+    async (path) => {
       vi.stubEnv("NODE_ENV", "production");
       vi.stubEnv("PRODUCT_ACCESS", "");
-      const response = visit(path);
+      const response = await visit(path);
       expect(response.status).toBe(307);
       expect(response.headers.get("location")).toBe("https://www.citemerit.com/?waitlist=1");
     }
   );
 
-  it("stays open in local development", () => {
-    vi.stubEnv("NODE_ENV", "development");
-    expect(visit("/dashboard").headers.get("location")).toBeNull();
+  it("lets a signed-in (invited) user through in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    session.user = { id: "u1" };
+    expect((await visit("/dashboard")).headers.get("location")).toBeNull();
   });
 
-  it("opens only for the exact value open", () => {
+  it("stays open in local development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    expect((await visit("/dashboard")).headers.get("location")).toBeNull();
+  });
+
+  it("opens without sign-in only for the exact value open", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("PRODUCT_ACCESS", "true");
-    expect(visit("/dashboard").status).toBe(307);
+    expect((await visit("/dashboard")).status).toBe(307);
     vi.stubEnv("PRODUCT_ACCESS", "open");
-    expect(visit("/dashboard").headers.get("location")).toBeNull();
+    expect((await visit("/dashboard")).headers.get("location")).toBeNull();
   });
 
   it("covers every product route", () => {

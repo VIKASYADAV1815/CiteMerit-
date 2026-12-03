@@ -1,27 +1,30 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { readSession } from "@/lib/supabase/middleware";
 
 /*
- * Product lock: the app pages stay closed while CiteMerit is waitlist-only.
- * Every visit to them goes to the home page with the waitlist popup open.
- * Open locally (npm run dev) so the product can be built, and anywhere
- * PRODUCT_ACCESS=open is set. Once login exists, this check moves to
- * "signed in and on the invite list".
+ * Product lock: the app pages open only for signed-in people. Accounts exist only for emails
+ * on the invite list (public sign-ups are off in Supabase and the server creates users after
+ * checking the list), so signed in means invited. Everyone else goes to the home page with
+ * the waitlist popup open.
+ * Open without sign-in only in local development (npm run dev) or with PRODUCT_ACCESS=open.
  */
 function productIsOpen() {
-  return (
-    process.env.NODE_ENV !== "production" ||
-    process.env.PRODUCT_ACCESS === "open"
-  );
+  return process.env.NODE_ENV !== "production" || process.env.PRODUCT_ACCESS === "open";
 }
 
-export function middleware(request: NextRequest) {
-  if (productIsOpen()) return NextResponse.next();
-
+function toWaitlist(request: NextRequest) {
   const url = request.nextUrl.clone();
   url.pathname = "/";
   url.search = "?waitlist=1";
   url.hash = "";
   return NextResponse.redirect(url, 307);
+}
+
+export async function middleware(request: NextRequest) {
+  if (productIsOpen()) return NextResponse.next();
+
+  const { user, response } = await readSession(request);
+  return user ? response : toWaitlist(request);
 }
 
 export const config = {
