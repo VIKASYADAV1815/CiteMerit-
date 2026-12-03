@@ -1,4 +1,5 @@
 import "./footer-glow.css";
+import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
 
 const COLUMNS = [
@@ -35,13 +36,13 @@ export function Footer() {
       <div className="dh-footer-container">
         <div className="dh-footer-sky-grid">
           <div className="dh-footer-brand-block">
-            <a
+            <Link
               href="/"
               className="inline-flex items-center gap-2 text-[15.5px] font-medium tracking-[-0.02em] text-[#141416] no-underline"
             >
               <BrandMark className="h-[27px] w-[27px]" />
               <span translate="no">CiteMerit</span>
-            </a>
+            </Link>
             <p>
               AEO for founders: see where AI leaves you out,
               and what to do next.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   OpenAiIcon,
   PerplexityIcon,
@@ -368,7 +368,6 @@ export function AppHub() {
   const [copiedDraft, setCopiedDraft] = useState(false);
 
   const currentEvent = INTERCEPT_EVENTS[eventIdx];
-  const nextEvent = INTERCEPT_EVENTS[(eventIdx + 1) % INTERCEPT_EVENTS.length];
 
   const handleSelectEvent = (idx: number) => {
     setEventIdx(idx);

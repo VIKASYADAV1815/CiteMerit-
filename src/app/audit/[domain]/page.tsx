@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { generateAuditReport } from "@/lib/audit/generateAuditReport";
 import { AuditReportClient } from "@/components/audit/AuditReportClient";
 
@@ -34,7 +35,7 @@ export default async function AuditDomainPage({
           Demo preview, not a real scan.
         </strong>{" "}
         Every score, competitor, source and draft here is made-up example data.
-        CiteMerit is still being built. <a href="/" className="underline">Back to home</a>
+        CiteMerit is still being built. <Link href="/" className="underline">Back to home</Link>
       </div>
     </>
   );

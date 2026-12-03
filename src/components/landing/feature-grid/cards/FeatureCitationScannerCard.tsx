@@ -134,7 +134,7 @@ export function FeatureCitationScannerCard() {
         </h3>
         <p className="mt-1 text-[12px] font-light leading-[1.5] text-black/45">
           Find the threads, lists and comparison pages cited by ChatGPT,
-          Perplexity and Gemini where rivals appear and you don't.
+          Perplexity and Gemini where rivals appear and you don&apos;t.
         </p>
       </div>
     </article>
