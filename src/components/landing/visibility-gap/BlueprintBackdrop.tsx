@@ -4,17 +4,17 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const LEFT_TYPEWRITER_LOGS = [
-  "scan -> sources found",
-  "gap -> page missing",
-  "rivals -> 2 named",
-  "draft -> ready",
+  "Sources checked",
+  "Missing page found",
+  "2 rivals named",
+  "Draft ready to review",
 ];
 
 const RIGHT_TYPEWRITER_LOGS = [
-  "reply: founder disclosed",
-  "schema: FAQPage JSON-LD draft",
-  "weekly_email -> example",
-  "post -> waiting for you",
+  "Founder role disclosed",
+  "FAQ schema drafted",
+  "Weekly email summary",
+  "Waiting for your approval",
 ];
 
 function useSmoothTypewriter(phrases: string[], speed = 48, hold = 1800) {
@@ -148,7 +148,7 @@ function InteractiveProfileMetallicBox() {
               </div>
             </div>
             <span className="mt-1 font-mono text-[6.5px] font-medium tracking-[0.02em] text-black/60">
-              vikas · op
+              Founder
             </span>
           </div>
 
@@ -156,7 +156,7 @@ function InteractiveProfileMetallicBox() {
             <span className="font-mono text-[6.5px] text-black/40">SOURCES</span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-black/65 tabular-nums">
-                Web·Reddit
+                AI-cited
               </div>
               <div className="mt-1 h-[2px] w-full bg-black/[0.08]">
                 <div className="h-full w-[72%] bg-[#E85D26]/65" />
@@ -170,7 +170,7 @@ function InteractiveProfileMetallicBox() {
             </span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-black/65 tabular-nums">
-                JSON-LD
+                Ready
               </div>
               <div className="mt-1 h-[2px] w-full bg-black/[0.08]">
                 <div className="h-full w-[80%] bg-black/35" />
@@ -180,14 +180,14 @@ function InteractiveProfileMetallicBox() {
 
           <div className="flex h-[66px] flex-col justify-between rounded-[6px] border border-black/[0.07] bg-white/75 p-2">
             <span className="font-mono text-[6.5px] text-black/40">
-              YOU REVIEW
+              APPROVAL
             </span>
             <div>
               <div className="font-mono text-[9.5px] font-medium text-[#146c32] tabular-nums">
-                Always
+                Manual
               </div>
               <div className="mt-0.5 font-mono text-[6.5px] text-black/40">
-                you post
+                you post it
               </div>
             </div>
           </div>
@@ -246,10 +246,10 @@ export function BlueprintBackdrop() {
             </div>
             <p className="mt-2.5 font-mono text-[8px] leading-[1.45] tracking-[0.06em] text-black/40">
               AI VISIBILITY
-              <br />+ SOURCE GAPS.
+              <br />&amp; SOURCE GAPS
             </p>
             <div className="mt-2 h-[22px] overflow-hidden border-t border-black/[0.05] pt-1.5 font-mono text-[8px] leading-[1.35] text-black/40">
-              <span>&gt; {leftLog}</span>
+              <span>{leftLog}</span>
               <span className="ml-0.5 inline-block h-2 w-[1px] animate-pulse bg-black/30 align-middle" />
             </div>
           </div>
@@ -300,7 +300,7 @@ export function BlueprintBackdrop() {
             <MiniScrews />
             <span className="h-1.5 w-1.5 rounded-full bg-[#19bd55]/70" />
             <span className="font-mono text-[8.5px] tracking-[0.04em] text-black/55">
-              SCHEMA · DRAFT
+              SCHEMA DRAFT
             </span>
           </div>
 
@@ -319,10 +319,10 @@ export function BlueprintBackdrop() {
               <br />
               SOURCES &amp;
               <br />
-              NEXT STEPS.
+              NEXT STEPS
             </p>
             <div className="mt-2 h-[22px] overflow-hidden border-t border-black/[0.05] pt-1.5 font-mono text-[8px] leading-[1.35] text-black/40">
-              <span>&gt; {rightLog}</span>
+              <span>{rightLog}</span>
               <span className="ml-0.5 inline-block h-2 w-[1px] animate-pulse bg-black/30 align-middle" />
             </div>
             <div className="mt-2 flex gap-[2.5px] opacity-35">
