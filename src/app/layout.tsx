@@ -2,10 +2,27 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { WaitlistModal } from "@/components/waitlist/WaitlistModal";
 
+const TITLE = "CiteMerit: AEO tool to get found by AI";
+const DESCRIPTION =
+  "CiteMerit is an early-stage Answer Engine Optimization (AEO) tool for founders: see who AI recommends instead of you, and what to fix every week.";
+
+/* The share image comes from opengraph-image.jpg in this folder */
 export const metadata: Metadata = {
-  title: "CiteMerit: AEO tool to get found by AI",
-  description:
-    "CiteMerit is an early-stage Answer Engine Optimization (AEO) tool for founders: see who AI recommends instead of you, and what to fix every week.",
+  metadataBase: new URL("https://www.citemerit.com"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "CiteMerit",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
