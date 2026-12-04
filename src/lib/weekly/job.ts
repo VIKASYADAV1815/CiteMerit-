@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { weekOf } from "@/lib/actions/plan";
+import { checkScan, loadWorkspaceUsage } from "@/lib/billing/limits";
 import { ensureWeeklyActions } from "@/lib/actions/weekly";
 import { loadBrandReport } from "@/lib/analysis/loadReport";
 import { sendEmail } from "@/lib/email/send";
@@ -41,6 +42,13 @@ export async function startWeeklyScans(admin: SupabaseClient, now = new Date()) 
       .limit(1)
       .maybeSingle();
     if (already) {
+      result.skipped++;
+      continue;
+    }
+    /* Only paying workspaces get the automatic weekly scan; others can still run one from the dashboard
+       if their plan allows it, and see a clear "pick a plan" message there. */
+    const usage = await loadWorkspaceUsage(admin, brand.workspace_id, now);
+    if (!checkScan(usage).ok) {
       result.skipped++;
       continue;
     }

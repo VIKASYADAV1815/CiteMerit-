@@ -273,3 +273,40 @@ describe("weekly digest settings", () => {
     await db.query(`insert into public.reports (workspace_id, brand_id, kind, week_of) values ($1, $2, 'weekly', '2026-12-07')`, [WS_A, BRAND_A]);
   });
 });
+
+describe("billing", () => {
+  /* WS_B was deleted in "data rules" above, so billing tests use a fresh workspace */
+  const WS_C = "10000000-0000-4000-8000-00000000000c";
+  const C = "00000000-0000-4000-8000-00000000000d";
+
+  beforeAll(async () => {
+    await db.exec(`
+      insert into auth.users values ('${C}', 'c@x.test');
+      insert into public.workspaces (id, name, owner_id) values ('${WS_C}', 'C', '${C}');
+      insert into public.workspace_members (workspace_id, user_id, role) values ('${WS_C}', '${C}', 'owner');
+    `);
+  });
+
+  it("lets members read their own subscription and nobody else's", async () => {
+    await db.exec(`
+      insert into public.subscriptions (workspace_id, subscription_id, plan, status)
+      values ('${WS_A}', 'sub_a', 'starter', 'active'), ('${WS_C}', 'sub_c', 'pro', 'active');
+    `);
+    expect(await as(MEMBER, "select subscription_id from public.subscriptions")).toEqual([{ subscription_id: "sub_a" }]);
+    expect(await as(C, "select subscription_id from public.subscriptions")).toEqual([{ subscription_id: "sub_c" }]);
+    expect(await as(null, "select subscription_id from public.subscriptions").catch(() => [])).toEqual([]);
+  });
+
+  it("never lets a user write billing data or change their own plan", async () => {
+    await fails(A, `update public.subscriptions set plan = 'pro' where workspace_id = '${WS_A}'`);
+    await fails(A, `insert into public.subscriptions (workspace_id, status) values ('${WS_A}', 'active')`);
+    await fails(A, `update public.workspaces set plan = 'pro' where id = '${WS_A}'`);
+    await fails(A, "select * from public.billing_events");
+    await fails(A, "insert into public.billing_events (id, type) values ('x', 'y')");
+  });
+
+  it("accepts 'none' as a plan and rejects unknown ones", async () => {
+    await db.exec(`update public.workspaces set plan = 'none' where id = '${WS_C}'`);
+    await expect(db.exec(`update public.workspaces set plan = 'gold' where id = '${WS_C}'`)).rejects.toThrow();
+  });
+});

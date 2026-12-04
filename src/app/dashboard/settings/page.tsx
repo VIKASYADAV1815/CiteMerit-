@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { withBrand } from "@/components/dashboard/Gate";
-import { ApiButton } from "@/components/dashboard/Interactive";
+import { ApiButton, BillingButton } from "@/components/dashboard/Interactive";
 import { Card, CardTitle, formatDate, Pill } from "@/components/dashboard/ui";
-import { loadReadiness, loadSetup, loadWeeklyEmail } from "@/lib/dashboard/data";
+import { PLANS } from "@/lib/billing/plans";
+import { loadBilling, loadReadiness, loadSetup, loadWeeklyEmail } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
 
@@ -10,11 +11,48 @@ const TONE = { pass: "green", warn: "amber", fail: "red", unknown: "neutral" } a
 
 export default function SettingsPage() {
   return withBrand(async (brand, email) => {
-    const [setup, readiness, weeklyEmail] = await Promise.all([loadSetup(brand.id), loadReadiness(brand.id), loadWeeklyEmail(brand.workspaceId)]);
+    const [setup, readiness, weeklyEmail, billing] = await Promise.all([
+      loadSetup(brand.id),
+      loadReadiness(brand.id),
+      loadWeeklyEmail(brand.workspaceId),
+      loadBilling(brand.workspaceId),
+    ]);
     const editHref = `/onboarding?domain=${encodeURIComponent(brand.domain)}`;
 
     return (
       <div className="space-y-4">
+        <Card>
+          <CardTitle
+            title="Billing"
+            hint={
+              billing.plan === "starter" || billing.plan === "pro"
+                ? `${PLANS[billing.plan].name} plan, $${PLANS[billing.plan].priceUsd}/month${billing.nextBillingDate ? ` · ${billing.cancelAtPeriodEnd ? "ends" : "renews"} ${formatDate(billing.nextBillingDate)}` : ""}`
+                : "No plan yet: scans and new websites are off. Pick a plan to start."
+            }
+          />
+          <dl className="m-0 mb-3 grid grid-cols-[150px_1fr] gap-x-3 gap-y-2 text-[12.5px]">
+            <dt className="text-black/45">Websites</dt>
+            <dd className="m-0 text-[#141416]">Up to {billing.limits.brands}</dd>
+            <dt className="text-black/45">Buyer questions</dt>
+            <dd className="m-0 text-[#141416]">Up to {billing.limits.prompts}</dd>
+            <dt className="text-black/45">Scans per month</dt>
+            <dd className="m-0 text-[#141416]">{billing.limits.scansPerMonth || "None on this plan"}</dd>
+          </dl>
+          <div className="flex flex-wrap gap-2">
+            {Object.values(PLANS).map((p) => (
+              <BillingButton
+                key={p.id}
+                url="/api/billing/checkout"
+                body={{ plan: p.id }}
+                label={billing.plan === p.id ? `Current: ${p.name}` : `${billing.plan && billing.plan !== "none" ? "Switch to" : "Pick"} ${p.name} ($${p.priceUsd}/mo)`}
+                busyLabel="Opening checkout"
+                primary={billing.plan !== p.id}
+              />
+            ))}
+            {billing.hasCustomer && <BillingButton url="/api/billing/portal" label="Manage billing" busyLabel="Opening" />}
+          </div>
+        </Card>
+
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <CardTitle
@@ -41,8 +79,6 @@ export default function SettingsPage() {
             <dl className="m-0 grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-[12.5px]">
               <dt className="text-black/45">Signed in as</dt>
               <dd className="m-0 text-[#141416]">{email}</dd>
-              <dt className="text-black/45">Plan</dt>
-              <dd className="m-0 text-[#141416]">Early access, invite only</dd>
               <dt className="text-black/45">Weekly email</dt>
               <dd className="m-0 flex flex-wrap items-center gap-2 text-[#141416]">
                 <span>{weeklyEmail ? "On, every Monday after the weekly scan" : "Off"}</span>

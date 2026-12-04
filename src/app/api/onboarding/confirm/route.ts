@@ -1,4 +1,5 @@
 import { after, type NextRequest } from "next/server";
+import { loadWorkspaceUsage, checkNewBrand, checkPromptCount } from "@/lib/billing/limits";
 import { validateSetup } from "@/lib/onboarding/setup";
 import { runAndSaveReadiness } from "@/lib/readiness/save";
 import { enabledEngines } from "@/lib/scan/engines";
@@ -42,6 +43,14 @@ export async function POST(request: NextRequest) {
       .eq("workspace_id", workspaceId)
       .eq("domain", setup.domain)
       .maybeSingle();
+
+    const usage = await loadWorkspaceUsage(db, workspaceId);
+    if (!existing) {
+      const brandCheck = checkNewBrand(usage);
+      if (!brandCheck.ok) return Response.json({ error: brandCheck.reason }, { status: 402 });
+    }
+    const promptCheck = checkPromptCount(usage, setup.prompts.length);
+    if (!promptCheck.ok) return Response.json({ error: promptCheck.reason }, { status: 402 });
 
     let brandId: string;
     if (existing) {

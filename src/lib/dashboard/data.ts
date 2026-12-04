@@ -4,6 +4,7 @@ import { loadBrandReport, type BrandReport } from "@/lib/analysis/loadReport";
 import type { ReadinessItem } from "@/lib/readiness/check";
 import { createAdminClient, createAuthClient } from "@/lib/supabase/server";
 import { buildTrend, type Trend } from "@/lib/weekly/trend";
+import { limitsForPlan, type Plan } from "@/lib/billing/plans";
 
 /*
  * Everything the dashboard pages read. All reads use the signed-in user's client, so Row Level
@@ -158,6 +159,29 @@ export async function loadTrend(brandId: string): Promise<Trend | null> {
     .gte("done_at", oldest)
     .order("done_at");
   return buildTrend(counted, (done ?? []).map((a) => ({ title: a.title, doneAt: a.done_at })));
+}
+
+export interface BillingInfo {
+  plan: string | null;
+  limits: Plan["limits"];
+  nextBillingDate: string | null;
+  cancelAtPeriodEnd: boolean;
+  hasCustomer: boolean;
+}
+
+export async function loadBilling(workspaceId: string): Promise<BillingInfo> {
+  const db = await createAuthClient();
+  const [{ data: workspace }, { data: sub }] = await Promise.all([
+    db.from("workspaces").select("plan").eq("id", workspaceId).maybeSingle(),
+    db.from("subscriptions").select("customer_id, next_billing_date, cancel_at_period_end").eq("workspace_id", workspaceId).maybeSingle(),
+  ]);
+  return {
+    plan: workspace?.plan ?? null,
+    limits: limitsForPlan(workspace?.plan),
+    nextBillingDate: sub?.next_billing_date ?? null,
+    cancelAtPeriodEnd: sub?.cancel_at_period_end ?? false,
+    hasCustomer: !!sub?.customer_id,
+  };
 }
 
 /* Whether the Monday email is on for this workspace (on by default) */

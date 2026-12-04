@@ -186,3 +186,44 @@ export function NewComparisonDraft({ brandId, rivals }: { brandId: string; rival
     </span>
   );
 }
+
+/* Starts a Dodo checkout or opens the billing portal, then sends the browser to the URL it returns. */
+export function BillingButton({
+  url,
+  body,
+  label,
+  busyLabel,
+  primary = false,
+}: {
+  url: string;
+  body?: unknown;
+  label: string;
+  busyLabel?: string;
+  primary?: boolean;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          setError("");
+          const result = await send(url, "POST", body);
+          if (!result.ok || typeof result.data?.url !== "string") {
+            setBusy(false);
+            setError(String(result.data?.error ?? "Something went wrong."));
+            return;
+          }
+          window.location.href = result.data.url;
+        }}
+        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee]"}`}
+      >
+        {busy ? busyLabel ?? "Working" : label}
+      </button>
+      {error && <span className="text-[11.5px] text-[#b8430f]">{error}</span>}
+    </span>
+  );
+}

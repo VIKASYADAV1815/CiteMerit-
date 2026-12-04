@@ -1,4 +1,5 @@
 import { after, type NextRequest } from "next/server";
+import { checkScan, loadWorkspaceUsage } from "@/lib/billing/limits";
 import { enabledEngines } from "@/lib/scan/engines";
 import { ScanError, startScan } from "@/lib/scan/runner";
 import { supabaseScanRepo } from "@/lib/scan/supabaseRepo";
@@ -27,8 +28,12 @@ export async function POST(request: NextRequest) {
     if (!userData.user) return Response.json({ error: "Sign in first." }, { status: 401 });
 
     /* RLS answers "is this the user's brand?": a brand from another workspace is simply not found */
-    const { data: brand } = await auth.from("brands").select("id").eq("id", brandId).maybeSingle();
+    const { data: brand } = await auth.from("brands").select("id, workspace_id").eq("id", brandId).maybeSingle();
     if (!brand) return Response.json({ error: "Brand not found." }, { status: 404 });
+
+    const usage = await loadWorkspaceUsage(auth, brand.workspace_id);
+    const scanCheck = checkScan(usage);
+    if (!scanCheck.ok) return Response.json({ error: scanCheck.reason }, { status: 402 });
 
     const result = await startScan(
       supabaseScanRepo(createAdminClient()),
