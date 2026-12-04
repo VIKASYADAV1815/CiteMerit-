@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { sendEmail } from "@/lib/email/send";
 import { waitlistWelcome } from "@/lib/email/templates";
+import { waitlistAlert } from "@/lib/weekly/digest";
 import { getWaitlistCount } from "@/lib/waitlist/getWaitlistCount";
 import { handleWaitlist } from "@/lib/waitlist/handleWaitlist";
 
@@ -27,7 +28,15 @@ export async function POST(request: Request) {
      A repeat signup gets no email, so the form cannot be used to flood someone's inbox. */
   const joined = result.joined;
   if (joined) {
-    after(() => sendEmail(joined.email, waitlistWelcome(joined.productUrl)).then(() => undefined));
+    after(async () => {
+      await sendEmail(joined.email, waitlistWelcome(joined.productUrl));
+      /* Tells the founder about each new signup, with the live count */
+      const alertTo = process.env.WAITLIST_ALERT_TO;
+      if (alertTo) {
+        const total = await getWaitlistCount(config()).catch(() => null);
+        await sendEmail(alertTo, waitlistAlert({ ...joined, total }));
+      }
+    });
   }
 
   return Response.json(result.body, { status: result.status });

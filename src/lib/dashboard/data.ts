@@ -126,6 +126,13 @@ export async function loadReadiness(brandId: string): Promise<ReadinessSnapshot 
   };
 }
 
+/* Whether the Monday email is on for this workspace (on by default) */
+export async function loadWeeklyEmail(workspaceId: string): Promise<boolean> {
+  const db = await createAuthClient();
+  const { data } = await db.from("workspaces").select("weekly_email").eq("id", workspaceId).maybeSingle();
+  return data?.weekly_email !== false;
+}
+
 export async function loadWeeklyActions(brand: DashboardBrand): Promise<ActionRow[]> {
   try {
     return await ensureWeeklyActions(createAdminClient(), { id: brand.id, workspaceId: brand.workspaceId, name: brand.name });

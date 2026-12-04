@@ -27,9 +27,13 @@ export interface EmailContent {
   heading: string;
   /* Plain text paragraphs; they are escaped here */
   paragraphs: string[];
+  /* Short titled lists, e.g. "What changed" or "This week's actions" */
+  sections?: { heading: string; items: string[] }[];
   button?: { label: string; href: string };
   /* Small grey line under the button */
   note?: string;
+  /* Extra footer link, e.g. unsubscribe */
+  footerLink?: { label: string; href: string };
 }
 
 export interface EmailOptions {
@@ -42,6 +46,20 @@ export function renderEmail(content: EmailContent, { assetBase = `${SITE}/email`
     .map(
       (text) =>
         `<p style="margin:0 0 14px;font-family:${FONT};font-size:15px;line-height:1.6;color:${MUTED};">${escapeHtml(text)}</p>`
+    )
+    .join("\n");
+
+  const sections = (content.sections ?? [])
+    .filter((section) => section.items.length > 0)
+    .map(
+      (section) => `<p style="margin:22px 0 8px;font-family:${FONT};font-size:12px;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:#8d8d94;">${escapeHtml(section.heading)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${section.items
+  .map(
+    (item) => `  <tr><td style="padding:9px 0;border-top:1px solid rgba(0,0,0,0.07);font-family:${FONT};font-size:14px;line-height:1.55;color:${INK};">${escapeHtml(item)}</td></tr>`
+  )
+  .join("\n")}
+</table>`
     )
     .join("\n");
 
@@ -87,12 +105,15 @@ a{color:${INK};}
   <tr><td class="cm-pad" style="padding:30px 40px 0;">
     <h1 class="cm-h1" style="margin:0 0 14px;font-family:${FONT};font-size:28px;font-weight:500;line-height:1.18;letter-spacing:-0.025em;color:${INK};">${escapeHtml(content.heading)}</h1>
     ${paragraphs}
+    ${sections}
     ${button}
     ${note}
   </td></tr>
   <tr><td class="cm-pad" style="padding:40px 40px 44px;">
     <div style="height:1px;line-height:1px;background-color:rgba(0,0,0,0.08);">&nbsp;</div>
-    <p style="margin:18px 0 0;font-family:${FONT};font-size:12px;line-height:1.6;color:#8d8d94;">CiteMerit: see who AI recommends instead of you, and what to fix.<br>Questions? Reply to this email or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:#8d8d94;">${SUPPORT_EMAIL}</a>.</p>
+    <p style="margin:18px 0 0;font-family:${FONT};font-size:12px;line-height:1.6;color:#8d8d94;">CiteMerit: see who AI recommends instead of you, and what to fix.<br>Questions? Reply to this email or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:#8d8d94;">${SUPPORT_EMAIL}</a>.${
+      content.footerLink ? `<br><a href="${escapeHtml(content.footerLink.href)}" style="color:#8d8d94;">${escapeHtml(content.footerLink.label)}</a>` : ""
+    }</p>
   </td></tr>
 </table>
 </td></tr>
@@ -107,9 +128,11 @@ export function renderText(content: EmailContent): string {
     content.heading,
     "",
     ...content.paragraphs.flatMap((p) => [p, ""]),
+    ...(content.sections ?? []).filter((x) => x.items.length).flatMap((x) => [x.heading.toUpperCase(), ...x.items.map((i) => `- ${i}`), ""]),
     ...(content.button ? [`${content.button.label}: ${content.button.href}`, ""] : []),
     ...(content.note ? [content.note, ""] : []),
     "--",
     `CiteMerit. Questions? Write to ${SUPPORT_EMAIL}.`,
+    ...(content.footerLink ? [`${content.footerLink.label}: ${content.footerLink.href}`] : []),
   ].join("\n");
 }

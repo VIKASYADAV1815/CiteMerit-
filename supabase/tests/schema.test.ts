@@ -256,3 +256,20 @@ describe("data rules", () => {
     }
   });
 });
+
+describe("weekly digest settings", () => {
+  it("lets the owner switch the weekly email off, but not a plain member", async () => {
+    await as(MEMBER, `update public.workspaces set weekly_email = false where id = $1`, [WS_A]);
+    expect((await db.query("select weekly_email from public.workspaces where id = $1", [WS_A])).rows).toEqual([{ weekly_email: true }]);
+    await as(A, `update public.workspaces set weekly_email = false where id = $1`, [WS_A]);
+    expect((await db.query("select weekly_email from public.workspaces where id = $1", [WS_A])).rows).toEqual([{ weekly_email: false }]);
+  });
+
+  it("keeps one weekly report per brand and week", async () => {
+    await db.query(`insert into public.reports (workspace_id, brand_id, kind, week_of) values ($1, $2, 'weekly', '2026-11-30')`, [WS_A, BRAND_A]);
+    await expect(
+      db.query(`insert into public.reports (workspace_id, brand_id, kind, week_of) values ($1, $2, 'weekly', '2026-11-30')`, [WS_A, BRAND_A])
+    ).rejects.toThrow();
+    await db.query(`insert into public.reports (workspace_id, brand_id, kind, week_of) values ($1, $2, 'weekly', '2026-12-07')`, [WS_A, BRAND_A]);
+  });
+});

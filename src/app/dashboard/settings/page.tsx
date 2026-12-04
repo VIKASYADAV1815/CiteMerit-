@@ -2,7 +2,7 @@ import Link from "next/link";
 import { withBrand } from "@/components/dashboard/Gate";
 import { ApiButton } from "@/components/dashboard/Interactive";
 import { Card, CardTitle, formatDate, Pill } from "@/components/dashboard/ui";
-import { loadReadiness, loadSetup } from "@/lib/dashboard/data";
+import { loadReadiness, loadSetup, loadWeeklyEmail } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ const TONE = { pass: "green", warn: "amber", fail: "red", unknown: "neutral" } a
 
 export default function SettingsPage() {
   return withBrand(async (brand, email) => {
-    const [setup, readiness] = await Promise.all([loadSetup(brand.id), loadReadiness(brand.id)]);
+    const [setup, readiness, weeklyEmail] = await Promise.all([loadSetup(brand.id), loadReadiness(brand.id), loadWeeklyEmail(brand.workspaceId)]);
     const editHref = `/onboarding?domain=${encodeURIComponent(brand.domain)}`;
 
     return (
@@ -43,8 +43,11 @@ export default function SettingsPage() {
               <dd className="m-0 text-[#141416]">{email}</dd>
               <dt className="text-black/45">Plan</dt>
               <dd className="m-0 text-[#141416]">Early access, invite only</dd>
-              <dt className="text-black/45">Alerts</dt>
-              <dd className="m-0 text-[#141416]">Weekly email is coming next. Slack and Telegram later.</dd>
+              <dt className="text-black/45">Weekly email</dt>
+              <dd className="m-0 flex flex-wrap items-center gap-2 text-[#141416]">
+                <span>{weeklyEmail ? "On, every Monday after the weekly scan" : "Off"}</span>
+                <ApiButton url="/api/workspace/weekly-email" method="PATCH" body={{ on: !weeklyEmail }} label={weeklyEmail ? "Turn off" : "Turn on"} busyLabel="Saving" />
+              </dd>
             </dl>
             <form action="/auth/signout" method="post" className="mt-4">
               <button type="submit" className="rounded-[9px] bg-[#f2f3f6] px-2.5 py-1.5 text-[11.5px] font-medium text-[#141416] hover:bg-[#e8e9ee]">

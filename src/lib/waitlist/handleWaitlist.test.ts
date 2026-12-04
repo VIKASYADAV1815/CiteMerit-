@@ -13,7 +13,7 @@ describe("handleWaitlist", () => {
     expect(result).toEqual({
       status: 200,
       body: { ok: true },
-      joined: { email: "founder@startup.io", productUrl: "startup.io" },
+      joined: { email: "founder@startup.io", productUrl: "startup.io", problem: "" },
     });
     const [url, init] = send.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://db.example.com/rest/v1/waitlist");

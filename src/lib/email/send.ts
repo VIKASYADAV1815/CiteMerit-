@@ -8,7 +8,11 @@ export const FROM = "CiteMerit <hello@citemerit.com>";
 export async function sendEmail(
   to: string,
   email: RenderedEmail,
-  { key = process.env.RESEND_API_KEY, send = fetch }: { key?: string; send?: typeof fetch } = {}
+  {
+    key = process.env.RESEND_API_KEY,
+    send = fetch,
+    headers,
+  }: { key?: string; send?: typeof fetch; headers?: Record<string, string> } = {}
 ): Promise<boolean> {
   if (!key) {
     console.error("email not sent: RESEND_API_KEY is not set");
@@ -25,6 +29,7 @@ export async function sendEmail(
         subject: email.subject,
         html: email.html,
         text: email.text,
+        ...(headers ? { headers } : {}),
       }),
     });
     if (!response.ok) {
