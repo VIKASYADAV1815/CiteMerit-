@@ -1,5 +1,6 @@
 import { after, type NextRequest } from "next/server";
 import { validateSetup } from "@/lib/onboarding/setup";
+import { runAndSaveReadiness } from "@/lib/readiness/save";
 import { enabledEngines } from "@/lib/scan/engines";
 import { ScanError, startScan } from "@/lib/scan/runner";
 import { supabaseScanRepo } from "@/lib/scan/supabaseRepo";
@@ -71,6 +72,14 @@ export async function POST(request: NextRequest) {
       setup.prompts.map((p) => ({ workspace_id: workspaceId, brand_id: brandId, text: p.text, intent: p.intent }))
     );
     if (promptError) throw new Error(`save questions: ${promptError.message}`);
+
+    /* The AI-readiness check reads the live site, so it runs after the reply */
+    after(() =>
+      runAndSaveReadiness(createAdminClient(), { id: brandId, workspaceId, domain: setup.domain }).then(
+        () => undefined,
+        (error) => console.error("readiness after onboarding failed", error instanceof Error ? error.message : error)
+      )
+    );
 
     let scan: { scanId: string; tasks: number } | null = null;
     let note = "";

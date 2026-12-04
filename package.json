@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p .",
     "audit": "tsx scripts/audit.ts",
-    "email:preview": "tsx scripts/email-preview.ts"
+    "email:preview": "tsx scripts/email-preview.ts",
+    "readiness": "tsx scripts/readiness.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.0",

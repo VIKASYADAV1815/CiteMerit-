@@ -55,7 +55,7 @@ export interface FetchDeps {
 }
 
 /* GET with manual redirects so every hop is checked. Returns null for 404/410. */
-export async function safeGet(url: string, { send = fetch, resolve = defaultResolve }: FetchDeps = {}): Promise<{ url: string; status: number; type: string; body: string } | null> {
+export async function safeGet(url: string, { send = fetch, resolve = defaultResolve }: FetchDeps = {}): Promise<{ url: string; status: number; type: string; body: string; headers: Headers } | null> {
   let current = new URL(url);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
     if (current.protocol !== "https:" && current.protocol !== "http:") throw new Error("Only web pages can be read.");
@@ -75,7 +75,7 @@ export async function safeGet(url: string, { send = fetch, resolve = defaultReso
     if (!response.ok) throw new Error(`${current.hostname} answered ${response.status}.`);
     const type = response.headers.get("content-type") ?? "";
     const body = await readCapped(response);
-    return { url: current.toString(), status: response.status, type, body };
+    return { url: current.toString(), status: response.status, type, body, headers: response.headers };
   }
   throw new Error("Too many redirects.");
 }
