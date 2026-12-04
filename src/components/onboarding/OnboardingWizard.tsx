@@ -25,10 +25,7 @@ import {
   ChannelIconBadge,
   EngineIconBadge,
 } from "@/components/audit/AuditChannelBadge";
-import {
-  generateAuditReport,
-  normalizeDomainInput,
-} from "@/lib/audit/generateAuditReport";
+import { normalizeDomainInput } from "@/lib/audit/generateAuditReport";
 import type { SourceChannelId } from "@/lib/audit/types";
 
 const STEP_LABELS = [
@@ -86,29 +83,31 @@ export function OnboardingWizard({
   initialDomain?: string;
 }) {
   const initialClean = initialDomain ? normalizeDomainInput(initialDomain) : "";
-  const seedReport = generateAuditReport(initialClean || "postiz.com");
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [domainInput, setDomainInput] = useState(initialClean);
   const [isExtracting, setIsExtracting] = useState(false);
   const [extractProgress, setExtractProgress] = useState(20);
 
-  const [brandName, setBrandName] = useState(seedReport.brandName);
-  const [category, setCategory] = useState(seedReport.category);
-  const [competitors, setCompetitors] = useState<string[]>(
-    seedReport.competitors.filter((c) => !c.isTarget).map((c) => c.name)
-  );
+  const [brandName, setBrandName] = useState("");
+  const [category, setCategory] = useState("");
+  const [summary, setSummary] = useState("");
+  const [audience, setAudience] = useState("");
+  const [competitors, setCompetitors] = useState<string[]>([]);
+  const [competitorDomains, setCompetitorDomains] = useState<Record<string, string>>({});
   const [newCompetitor, setNewCompetitor] = useState("");
 
   const [prompts, setPrompts] = useState<
-    { id: string; text: string; enabled: boolean }[]
-  >(
-    seedReport.prompts.map((p) => ({
-      id: p.id,
-      text: p.query,
-      enabled: true,
-    }))
-  );
+    { id: string; text: string; enabled: boolean; intent?: string }[]
+  >([]);
+  const [error, setError] = useState("");
+  const [note, setNote] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [result, setResult] = useState<{
+    scan: { scanId: string; tasks: number } | null;
+    note: string;
+    engines: string[];
+  } | null>(null);
   const [newPrompt, setNewPrompt] = useState("");
 
   const [channels, setChannels] = useState<SourceChannelId[]>([
@@ -118,51 +117,118 @@ export function OnboardingWizard({
     "hn",
   ]);
 
+  /* Only the weekly email is planned for the first version; Slack and Telegram come later */
   const [alerts, setAlerts] = useState({
-    slack: true,
+    slack: false,
     slackTarget: "#ai-growth-alerts",
-    telegram: true,
+    telegram: false,
     telegramTarget: "@founder_radar",
     email: true,
-    emailTarget: initialClean ? `founder@${initialClean}` : "founder@startup.com",
+    emailTarget: "",
   });
 
   const [launched, setLaunched] = useState(false);
 
-  const activeDomain = normalizeDomainInput(domainInput || "postiz.com");
+  const activeDomain = normalizeDomainInput(domainInput || "");
 
-  const handleAnalyzeDomain = (e: FormEvent) => {
+  /* Reads the real site and asks for suggestions; the founder edits everything on the next step */
+  const handleAnalyzeDomain = async (e: FormEvent) => {
     e.preventDefault();
-    const cleaned = normalizeDomainInput(domainInput || "postiz.com");
+    const cleaned = normalizeDomainInput(domainInput);
+    if (!cleaned) return;
     setDomainInput(cleaned);
+    setError("");
+    setNote("");
     setIsExtracting(true);
-    setExtractProgress(28);
+    setExtractProgress(18);
+    const ticker = setInterval(
+      () => setExtractProgress((p) => (p < 90 ? p + 4 : p)),
+      700
+    );
 
-    const nextReport = generateAuditReport(cleaned);
-
-    setTimeout(() => setExtractProgress(68), 420);
-    setTimeout(() => setExtractProgress(95), 880);
-    setTimeout(() => {
-      setBrandName(nextReport.brandName);
-      setCategory(nextReport.category);
-      setCompetitors(
-        nextReport.competitors.filter((c) => !c.isTarget).map((c) => c.name)
+    try {
+      const response = await fetch("/api/onboarding/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain: cleaned }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) {
+        setError(data?.error ?? "Could not read that site. Check the address and try again.");
+        return;
+      }
+      const s = data.suggestion as {
+        name: string;
+        summary: string;
+        category: string;
+        audience: string;
+        competitors: { name: string; domain: string }[];
+        prompts: { text: string; intent: string }[];
+      } | null;
+      setDomainInput(data.domain);
+      setBrandName(s?.name || data.title?.split(/[|\-–—:]/)[0]?.trim() || data.domain.split(".")[0]);
+      setCategory(s?.category ?? "");
+      setSummary(s?.summary ?? "");
+      setAudience(s?.audience ?? "");
+      setCompetitors((s?.competitors ?? []).map((c) => c.name));
+      setCompetitorDomains(
+        Object.fromEntries((s?.competitors ?? []).map((c) => [c.name, c.domain]))
       );
       setPrompts(
-        nextReport.prompts.map((p) => ({
-          id: p.id,
-          text: p.query,
+        (s?.prompts ?? []).map((p, i) => ({
+          id: `suggested-${i}`,
+          text: p.text,
+          intent: p.intent,
           enabled: true,
         }))
       );
-      setAlerts((prev) => ({
-        ...prev,
-        emailTarget: `founder@${cleaned}`,
-      }));
+      const skippedNote = (data.skipped as { url: string; reason: string }[])
+        .filter((x) => x.reason !== "not found")
+        .map((x) => `${x.url}: ${x.reason}`)
+        .join(". ");
+      setNote([data.note, skippedNote].filter(Boolean).join(" "));
       setExtractProgress(100);
-      setIsExtracting(false);
       setStep(2);
-    }, 1250);
+    } catch {
+      setError("Could not connect. Check your internet and try again.");
+    } finally {
+      clearInterval(ticker);
+      setIsExtracting(false);
+    }
+  };
+
+  /* Saves the setup to the workspace and starts the first real scan */
+  const handleLaunch = async () => {
+    setSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/onboarding/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          domain: activeDomain,
+          name: brandName,
+          summary,
+          category,
+          audience,
+          competitors: competitors.map((name) => ({ name, domain: competitorDomains[name] ?? "" })),
+          prompts: prompts
+            .filter((p) => p.enabled)
+            .map((p) => ({ text: p.text, intent: p.intent })),
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) {
+        setError(data?.error ?? "Could not save your setup. Please try again.");
+        return;
+      }
+      setResult({ scan: data.scan, note: data.note, engines: data.engines ?? [] });
+      setLaunched(true);
+    } catch {
+      setError("Could not connect. Check your internet and try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleAddCompetitor = () => {
@@ -259,14 +325,19 @@ export function OnboardingWizard({
         )}
 
         <Link
-          href={`/audit/${encodeURIComponent(activeDomain)}?instant=1`}
+          href="/dashboard"
           className="text-[12px] font-normal text-black/45 no-underline transition-colors hover:text-[#141416]"
         >
-          View audit →
+          Dashboard →
         </Link>
       </header>
 
       <main className="mx-auto max-w-[660px] px-5 pb-20 pt-6 sm:px-8">
+        {step === 2 && !launched && error && (
+          <p role="alert" className="mb-4 mt-0 rounded-[10px] bg-[#fff1eb] px-3 py-2 text-[12.5px] text-[#b8430f]">
+            {error}
+          </p>
+        )}
         <AnimatePresence mode="wait">
           {launched ? (
             <motion.div
@@ -281,37 +352,47 @@ export function OnboardingWizard({
                   <Check className="h-6 w-6" />
                 </div>
                 <span className="mt-4 inline-block rounded-full bg-[#E85D26]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#E85D26]">
-                  Workspace Active
+                  Setup saved
                 </span>
                 <h1 className="mt-2.5 text-[24px] font-medium tracking-[-0.028em] text-[#141416]">
-                  {brandName} Growth Radar is live
+                  {brandName} is set up
                 </h1>
                 <p className="mx-auto mt-1.5 max-w-[420px] text-[13px] font-light leading-[1.55] text-black/50">
-                  Tracking{" "}
                   <strong className="font-medium text-[#141416]">
-                    {enabledPromptsCount} buyer prompts
-                  </strong>{" "}
-                  across 5 AI engines and{" "}
-                  <strong className="font-medium text-[#141416]">
-                    {channels.length} live channels
-                  </strong>{" "}
-                  against {competitors.join(", ")}.
+                    {enabledPromptsCount} buyer questions
+                  </strong>
+                  {competitors.length > 0 && <> against {competitors.join(", ")}</>}.{" "}
+                  {result?.scan ? (
+                    <>
+                      Your first scan is running:{" "}
+                      <strong className="font-medium text-[#141416]">
+                        {result.scan.tasks} answers
+                      </strong>{" "}
+                      from {result.engines.join(", ")}. It can take a few minutes.
+                    </>
+                  ) : (
+                    <>The first scan has not started: {result?.note || "no AI engine is set up yet."}</>
+                  )}
                 </p>
 
                 <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
                   <Link href="/dashboard" className="no-underline">
-                    <RimButton withArrow>Open Command Center</RimButton>
+                    <RimButton withArrow>Open dashboard</RimButton>
                   </Link>
-                  <Link
-                    href={`/audit/${encodeURIComponent(activeDomain)}?instant=1`}
-                    className="rounded-[10px] bg-[#f5f6f8] px-4 py-2.5 text-[12.5px] font-medium text-[#141416] no-underline transition-colors hover:bg-[#eceef3]"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLaunched(false);
+                      setStep(2);
+                    }}
+                    className="rounded-[10px] bg-[#f5f6f8] px-4 py-2.5 text-[12.5px] font-medium text-[#141416] transition-colors hover:bg-[#eceef3]"
                   >
-                    View public audit
-                  </Link>
+                    Edit setup
+                  </button>
                 </div>
 
                 <p className="mt-4 text-[11.5px] font-light text-black/40">
-                  Weekly AI visibility tracker &amp; 24/7 alerts are active.
+                  Results show up in your dashboard as the answers come in.
                 </p>
               </div>
             </motion.div>
@@ -326,14 +407,14 @@ export function OnboardingWizard({
               <div className="mb-6 text-center">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-black/50">
                   <Radar className="h-3 w-3 text-[#E85D26]" />
-                  30-Second Smart Setup
+                  Setup
                 </span>
                 <h1 className="mt-3 text-[26px] font-medium tracking-[-0.03em] text-[#141416] sm:text-[30px]">
                   Which product are we growing?
                 </h1>
                 <p className="mt-1.5 text-[13.5px] font-light text-black/45">
-                  Drop your URL — we&apos;ll auto-extract your ICP, top
-                  competitors, and buyer prompts.
+                  Enter your site. We read your home and pricing pages and
+                  suggest competitors and buyer questions for you to check.
                 </p>
               </div>
 
@@ -350,7 +431,7 @@ export function OnboardingWizard({
                         <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E85D26]" />
                       </span>
                       <span className="font-mono text-[10.5px] uppercase tracking-[0.07em] text-black/55">
-                        Extracting Brand DNA
+                        Reading your site
                       </span>
                     </div>
                     <span className="font-mono text-[12px] font-medium tabular-nums text-[#E85D26]">
@@ -368,9 +449,7 @@ export function OnboardingWizard({
                           [
                             "chatgpt",
                             "perplexity",
-                            "claude",
                             "gemini",
-                            "grok",
                           ] as const
                         ).map((e) => (
                           <EngineIconBadge key={e} engine={e} size="xs" />
@@ -428,7 +507,7 @@ export function OnboardingWizard({
                     {/* Quick Test Presets */}
                     <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11.5px]">
                       <span className="text-black/40">Try:</span>
-                      {["postiz.com", "60frames.com", "rankprompt.com"].map(
+                      {["snapicon.dev", "60frames.studio", "citemerit.com"].map(
                         (ex) => (
                           <button
                             key={ex}
@@ -445,23 +524,22 @@ export function OnboardingWizard({
                     <div className="mt-6 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-1.5">
                         {(
-                          [
-                            "chatgpt",
-                            "perplexity",
-                            "claude",
-                            "gemini",
-                            "grok",
-                          ] as const
+                          ["chatgpt", "perplexity", "gemini"] as const
                         ).map((e) => (
                           <EngineIconBadge key={e} engine={e} size="xs" />
                         ))}
                       </div>
                       <div className="text-[13px]">
                         <RimButton type="submit" withArrow>
-                          Extract AI profile
+                          Read my site
                         </RimButton>
                       </div>
                     </div>
+                    {error && (
+                      <p role="alert" className="mb-0 mt-4 rounded-[10px] bg-[#fff1eb] px-3 py-2 text-[12.5px] text-[#b8430f]">
+                        {error}
+                      </p>
+                    )}
                   </form>
                 </div>
               )}
@@ -478,15 +556,58 @@ export function OnboardingWizard({
               <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <h1 className="m-0 text-[23px] font-medium tracking-[-0.028em] text-[#141416]">
-                    Review {brandName}&apos;s tracking strategy
+                    Check {brandName || "your product"}&apos;s setup
                   </h1>
                   <p className="mt-1 text-[12.5px] font-light text-black/45">
-                    Auto-detected for{" "}
+                    Suggested for{" "}
                     <span className="font-normal text-[#141416]">
                       {activeDomain}
-                    </span>{" "}
-                    ({category}). Tweak anything below.
+                    </span>
+                    {category ? ` (${category})` : ""}. Suggestions can be wrong, so edit anything below.
                   </p>
+                </div>
+              </div>
+
+              {note && (
+                <p className="m-0 rounded-[12px] bg-white px-4 py-3 text-[12.5px] leading-[1.5] text-black/55">
+                  {note}
+                </p>
+              )}
+
+              {/* Card 0: Product basics */}
+              <div className="rounded-[20px] bg-[#e4e5e9] p-1">
+                <div className="grid gap-3 rounded-[16px] bg-white p-5 sm:grid-cols-2">
+                  <label className="block text-[12px] font-medium text-black/60">
+                    Product name
+                    <input
+                      type="text"
+                      value={brandName}
+                      maxLength={80}
+                      onChange={(e) => setBrandName(e.target.value)}
+                      className="mt-1.5 w-full rounded-[9px] bg-[#f5f6f8] px-3 py-2 text-[13px] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
+                    />
+                  </label>
+                  <label className="block text-[12px] font-medium text-black/60">
+                    Category
+                    <input
+                      type="text"
+                      value={category}
+                      maxLength={120}
+                      placeholder="e.g. animated icon library"
+                      onChange={(e) => setCategory(e.target.value)}
+                      className="mt-1.5 w-full rounded-[9px] bg-[#f5f6f8] px-3 py-2 text-[13px] text-[#141416] placeholder:text-black/30 focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
+                    />
+                  </label>
+                  <label className="block text-[12px] font-medium text-black/60 sm:col-span-2">
+                    What it does
+                    <textarea
+                      value={summary}
+                      rows={2}
+                      maxLength={600}
+                      onChange={(e) => setSummary(e.target.value)}
+                      className="mt-1.5 w-full resize-none rounded-[9px] bg-[#f5f6f8] px-3 py-2 text-[13px] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
+                    />
+                  </label>
                 </div>
               </div>
 
@@ -495,7 +616,7 @@ export function OnboardingWizard({
                 <div className="rounded-[16px] bg-white p-5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-[14.5px] font-medium text-[#141416]">
-                      Top Competitors to Benchmark
+                      Competitors to compare with
                     </h2>
                     <span className="font-mono text-[11px] text-black/40">
                       {competitors.length} tracked
@@ -556,7 +677,7 @@ export function OnboardingWizard({
                 <div className="rounded-[16px] bg-white p-5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-[14.5px] font-medium text-[#141416]">
-                      High-Intent Buyer Prompts
+                      Buyer questions to ask AI
                     </h2>
                     <span className="font-mono text-[11px] text-emerald-700">
                       {enabledPromptsCount} active
@@ -608,7 +729,7 @@ export function OnboardingWizard({
                           handleAddPrompt();
                         }
                       }}
-                      placeholder="Add a custom buyer prompt (e.g. Best CRM for lean agencies)..."
+                      placeholder="Add a question a buyer would ask (e.g. Best CRM for small agencies?)"
                       className="w-full min-w-0 bg-transparent text-[12.5px] text-[#141416] placeholder:text-black/35 focus:outline-none"
                     />
                     <button
@@ -627,10 +748,10 @@ export function OnboardingWizard({
                 <div className="rounded-[16px] bg-white p-5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-[14.5px] font-medium text-[#141416]">
-                      24/7 Citation &amp; Buyer Channels
+                      Community channels
                     </h2>
                     <span className="font-mono text-[11px] text-black/40">
-                      {channels.length}/4 active
+                      Coming later, not saved yet
                     </span>
                   </div>
 
@@ -686,8 +807,16 @@ export function OnboardingWizard({
                   Back
                 </button>
                 <div className="text-[13px]">
-                  <RimButton withArrow onClick={() => setStep(3)}>
-                    Configure alerts
+                  <RimButton
+                    withArrow
+                    onClick={() => {
+                      if (!brandName.trim()) return setError("Enter your product's name.");
+                      if (!prompts.some((p) => p.enabled)) return setError("Keep at least one buyer question.");
+                      setError("");
+                      setStep(3);
+                    }}
+                  >
+                    Next
                   </RimButton>
                 </div>
               </div>
@@ -703,11 +832,10 @@ export function OnboardingWizard({
             >
               <div className="mb-2">
                 <h1 className="m-0 text-[23px] font-medium tracking-[-0.028em] text-[#141416]">
-                  Where should 24/7 agents ping you?
+                  How should we keep you posted?
                 </h1>
                 <p className="mt-1 text-[12.5px] font-light text-black/45">
-                  Instant alerts with ready-to-post drafts whenever buyer intent
-                  scores above 80%.
+                  The weekly email comes first. Slack and Telegram come later.
                 </p>
               </div>
 
@@ -723,18 +851,16 @@ export function OnboardingWizard({
                         </span>
                         <div>
                           <div className="text-[13.5px] font-medium text-[#141416]">
-                            Slack Channel Alerts
+                            Slack alerts
                           </div>
                           <div className="text-[11.5px] font-light text-black/45">
-                            15-min live buyer &amp; competitor churn pings
+                            Coming later
                           </div>
                         </div>
                       </div>
                       <IosToggle
-                        checked={alerts.slack}
-                        onChange={() =>
-                          setAlerts((a) => ({ ...a, slack: !a.slack }))
-                        }
+                        checked={false}
+                        onChange={() => {}}
                       />
                     </div>
                     {alerts.slack && (
@@ -763,18 +889,16 @@ export function OnboardingWizard({
                         </span>
                         <div>
                           <div className="text-[13.5px] font-medium text-[#141416]">
-                            Telegram Instant Bot
+                            Telegram alerts
                           </div>
                           <div className="text-[11.5px] font-light text-black/45">
-                            1-tap copy reply directly on your phone
+                            Coming later
                           </div>
                         </div>
                       </div>
                       <IosToggle
-                        checked={alerts.telegram}
-                        onChange={() =>
-                          setAlerts((a) => ({ ...a, telegram: !a.telegram }))
-                        }
+                        checked={false}
+                        onChange={() => {}}
                       />
                     </div>
                     {alerts.telegram && (
@@ -803,10 +927,10 @@ export function OnboardingWizard({
                         </span>
                         <div>
                           <div className="text-[13.5px] font-medium text-[#141416]">
-                            Daily Founder Digest
+                            Weekly email
                           </div>
                           <div className="text-[11.5px] font-light text-black/45">
-                            Morning visibility delta + top 5 threads to capture
+                            What changed and your top 3 actions, to your sign-in email
                           </div>
                         </div>
                       </div>
@@ -817,21 +941,7 @@ export function OnboardingWizard({
                         }
                       />
                     </div>
-                    {alerts.email && (
-                      <div className="mt-3 pl-12">
-                        <input
-                          type="email"
-                          value={alerts.emailTarget}
-                          onChange={(e) =>
-                            setAlerts((a) => ({
-                              ...a,
-                              emailTarget: e.target.value,
-                            }))
-                          }
-                          className="w-full rounded-[9px] bg-[#f5f6f8] px-3 py-2 font-mono text-[12px] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
-                        />
-                      </div>
-                    )}
+
                   </div>
                 </div>
               </div>
@@ -845,11 +955,11 @@ export function OnboardingWizard({
                     <strong className="font-medium text-[#141416]">
                       {activeDomain}
                     </strong>{" "}
-                    across 5 AI engines &amp; {channels.length} channels
+                    with {enabledPromptsCount} buyer questions
                   </span>
                 </span>
                 <span className="font-mono text-[11px] text-emerald-700">
-                  15m cadence
+                  Weekly scan
                 </span>
               </div>
 
@@ -864,11 +974,16 @@ export function OnboardingWizard({
                   Back
                 </button>
                 <div className="text-[13px]">
-                  <RimButton withArrow onClick={() => setLaunched(true)}>
-                    Launch Growth Radar
+                  <RimButton withArrow onClick={handleLaunch}>
+                    {saving ? "Saving..." : "Save and run first scan"}
                   </RimButton>
                 </div>
               </div>
+              {error && (
+                <p role="alert" className="m-0 rounded-[10px] bg-[#fff1eb] px-3 py-2 text-[12.5px] text-[#b8430f]">
+                  {error}
+                </p>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

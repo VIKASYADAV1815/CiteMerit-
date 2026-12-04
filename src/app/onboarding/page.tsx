@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
-import { DemoBanner } from "@/components/DemoBanner";
 
 export const metadata: Metadata = {
-  title: "Setup preview | CiteMerit",
-  description: "A preview of CiteMerit setup using example data.",
+  title: "Set up | CiteMerit",
+  description: "Set up CiteMerit for your product.",
   robots: { index: false, follow: false },
 };
 
@@ -15,9 +14,6 @@ export default async function OnboardingPage({
 }) {
   const { domain } = await searchParams;
   return (
-    <>
-      <OnboardingWizard initialDomain={domain} />
-      <DemoBanner />
-    </>
+    <OnboardingWizard initialDomain={domain} />
   );
 }

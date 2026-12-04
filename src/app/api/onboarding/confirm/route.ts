@@ -1,0 +1,95 @@
+import { after, type NextRequest } from "next/server";
+import { validateSetup } from "@/lib/onboarding/setup";
+import { enabledEngines } from "@/lib/scan/engines";
+import { ScanError, startScan } from "@/lib/scan/runner";
+import { supabaseScanRepo } from "@/lib/scan/supabaseRepo";
+import { kickWorker } from "@/lib/scan/worker";
+import { createAdminClient, createAuthClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+/*
+ * Saves the confirmed setup to the user's workspace and starts the first scan.
+ * Writes go through the signed-in user's client, so Row Level Security decides what is allowed.
+ * Running it again for the same domain updates the brand and replaces its competitors and questions.
+ */
+export async function POST(request: NextRequest) {
+  const checked = validateSetup(await request.json().catch(() => null));
+  if (!checked.ok) return Response.json({ error: checked.error }, { status: 400 });
+  const setup = checked.value;
+
+  try {
+    const db = await createAuthClient();
+    const { data: userData } = await db.auth.getUser();
+    const user = userData.user;
+    if (!user) return Response.json({ error: "Sign in first." }, { status: 401 });
+
+    const { data: member } = await db
+      .from("workspace_members")
+      .select("workspace_id")
+      .eq("user_id", user.id)
+      .order("created_at")
+      .limit(1)
+      .maybeSingle();
+    if (!member) return Response.json({ error: "No workspace found. Sign out and sign in again." }, { status: 409 });
+    const workspaceId = member.workspace_id as string;
+
+    const fields = { name: setup.name, summary: setup.summary || null, category: setup.category || null, audience: setup.audience || null };
+    const { data: existing } = await db
+      .from("brands")
+      .select("id")
+      .eq("workspace_id", workspaceId)
+      .eq("domain", setup.domain)
+      .maybeSingle();
+
+    let brandId: string;
+    if (existing) {
+      brandId = existing.id;
+      const { error } = await db.from("brands").update(fields).eq("id", brandId);
+      if (error) throw new Error(`update brand: ${error.message}`);
+      for (const table of ["competitors", "prompts"] as const) {
+        const { error: clearError } = await db.from(table).delete().eq("brand_id", brandId);
+        if (clearError) throw new Error(`clear ${table}: ${clearError.message}`);
+      }
+    } else {
+      const { data: created, error } = await db
+        .from("brands")
+        .insert({ workspace_id: workspaceId, domain: setup.domain, ...fields })
+        .select("id")
+        .single();
+      if (error || !created) throw new Error(`create brand: ${error?.message}`);
+      brandId = created.id;
+    }
+
+    if (setup.competitors.length) {
+      const { error } = await db.from("competitors").insert(
+        setup.competitors.map((c) => ({ workspace_id: workspaceId, brand_id: brandId, name: c.name, domain: c.domain || null }))
+      );
+      if (error) throw new Error(`save competitors: ${error.message}`);
+    }
+    const { error: promptError } = await db.from("prompts").insert(
+      setup.prompts.map((p) => ({ workspace_id: workspaceId, brand_id: brandId, text: p.text, intent: p.intent }))
+    );
+    if (promptError) throw new Error(`save questions: ${promptError.message}`);
+
+    let scan: { scanId: string; tasks: number } | null = null;
+    let note = "";
+    try {
+      scan = await startScan(
+        supabaseScanRepo(createAdminClient()),
+        { brandId, trigger: "onboarding" },
+        enabledEngines(),
+        { monthlyLimit: Number(process.env.SCAN_MONTHLY_ANSWER_LIMIT) || 300 }
+      );
+      after(() => kickWorker(request.nextUrl.origin));
+    } catch (error) {
+      if (!(error instanceof ScanError)) throw error;
+      note = error.message;
+    }
+
+    return Response.json({ brandId, scan, note, engines: enabledEngines().map((e) => e.label) });
+  } catch (error) {
+    console.error("onboarding confirm failed", error instanceof Error ? error.message : error);
+    return Response.json({ error: "Could not save your setup. Please try again." }, { status: 500 });
+  }
+}
