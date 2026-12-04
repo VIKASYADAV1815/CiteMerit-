@@ -1,0 +1,199 @@
+import "server-only";
+import { ensureWeeklyActions, type ActionRow } from "@/lib/actions/weekly";
+import { loadBrandReport, type BrandReport } from "@/lib/analysis/loadReport";
+import type { ReadinessItem } from "@/lib/readiness/check";
+import { createAdminClient, createAuthClient } from "@/lib/supabase/server";
+
+/*
+ * Everything the dashboard pages read. All reads use the signed-in user's client, so Row Level
+ * Security keeps them to their own workspace. Only the weekly plan is created with the server
+ * client, the same way the actions API does it.
+ */
+
+export interface DashboardBrand {
+  id: string;
+  workspaceId: string;
+  name: string;
+  domain: string;
+  summary: string | null;
+  category: string | null;
+  audience: string | null;
+}
+
+export type DashboardContext =
+  | { state: "not_configured" }
+  | { state: "signed_out" }
+  | { state: "ready"; email: string; workspaceName: string | null; brand: DashboardBrand | null };
+
+export async function getDashboardContext(): Promise<DashboardContext> {
+  let db;
+  try {
+    db = await createAuthClient();
+  } catch {
+    return { state: "not_configured" };
+  }
+  const { data } = await db.auth.getUser();
+  if (!data.user) return { state: "signed_out" };
+
+  const { data: member } = await db
+    .from("workspace_members")
+    .select("workspace_id, workspaces(name)")
+    .eq("user_id", data.user.id)
+    .order("created_at")
+    .limit(1)
+    .maybeSingle();
+  const workspaceName = (member?.workspaces as { name?: string } | null)?.name ?? null;
+
+  const { data: brand } = member
+    ? await db
+        .from("brands")
+        .select("id, workspace_id, name, domain, summary, category, audience")
+        .eq("workspace_id", member.workspace_id)
+        .order("created_at")
+        .limit(1)
+        .maybeSingle()
+    : { data: null };
+
+  return {
+    state: "ready",
+    email: data.user.email ?? "",
+    workspaceName,
+    brand: brand
+      ? {
+          id: brand.id,
+          workspaceId: brand.workspace_id,
+          name: brand.name,
+          domain: brand.domain,
+          summary: brand.summary,
+          category: brand.category,
+          audience: brand.audience,
+        }
+      : null,
+  };
+}
+
+export interface ScanStatus {
+  id: string;
+  status: string;
+  createdAt: string;
+  finishedAt: string | null;
+  error: string | null;
+  tasks: { queued: number; running: number; done: number; failed: number };
+}
+
+export async function loadLatestScan(brandId: string): Promise<ScanStatus | null> {
+  const db = await createAuthClient();
+  const { data: scan } = await db
+    .from("scans")
+    .select("id, status, created_at, finished_at, error")
+    .eq("brand_id", brandId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!scan) return null;
+  const { data: tasks } = await db.from("scan_tasks").select("status").eq("scan_id", scan.id);
+  const counts = { queued: 0, running: 0, done: 0, failed: 0 };
+  for (const t of tasks ?? []) counts[t.status as keyof typeof counts] += 1;
+  return { id: scan.id, status: scan.status, createdAt: scan.created_at, finishedAt: scan.finished_at, error: scan.error, tasks: counts };
+}
+
+export async function loadReport(brandId: string): Promise<BrandReport | null> {
+  return loadBrandReport(await createAuthClient(), brandId);
+}
+
+export interface ReadinessSnapshot {
+  score: number | null;
+  previousScore: number | null;
+  checkedAt: string;
+  items: ReadinessItem[];
+}
+
+export async function loadReadiness(brandId: string): Promise<ReadinessSnapshot | null> {
+  const db = await createAuthClient();
+  const { data } = await db
+    .from("readiness_checks")
+    .select("score, results, checked_at")
+    .eq("brand_id", brandId)
+    .order("checked_at", { ascending: false })
+    .limit(2);
+  const [latest, previous] = data ?? [];
+  if (!latest) return null;
+  return {
+    score: latest.score,
+    previousScore: previous?.score ?? null,
+    checkedAt: latest.checked_at,
+    items: ((latest.results as { items?: ReadinessItem[] } | null)?.items ?? []) as ReadinessItem[],
+  };
+}
+
+export async function loadWeeklyActions(brand: DashboardBrand): Promise<ActionRow[]> {
+  try {
+    return await ensureWeeklyActions(createAdminClient(), { id: brand.id, workspaceId: brand.workspaceId, name: brand.name });
+  } catch (error) {
+    console.error("weekly actions failed", error instanceof Error ? error.message : error);
+    return [];
+  }
+}
+
+export interface AnswerView {
+  id: string;
+  engine: string;
+  model: string | null;
+  prompt: string;
+  runIndex: number;
+  named: boolean;
+  position: number | null;
+  text: string;
+}
+
+export async function loadAnswers(scanId: string): Promise<AnswerView[]> {
+  const db = await createAuthClient();
+  const { data } = await db
+    .from("answers")
+    .select("id, engine, model, prompt_text, run_index, brand_named, brand_position, answer_text")
+    .eq("scan_id", scanId)
+    .order("prompt_text")
+    .order("engine")
+    .order("run_index")
+    .limit(200);
+  return (data ?? []).map((a) => ({
+    id: a.id,
+    engine: a.engine,
+    model: a.model,
+    prompt: a.prompt_text,
+    runIndex: a.run_index,
+    named: a.brand_named,
+    position: a.brand_position,
+    text: a.answer_text,
+  }));
+}
+
+export interface DraftView {
+  id: string;
+  kind: string;
+  title: string;
+  body: string;
+  status: string;
+  updatedAt: string;
+}
+
+export async function loadDrafts(brandId: string): Promise<DraftView[]> {
+  const db = await createAuthClient();
+  const { data } = await db
+    .from("drafts")
+    .select("id, kind, title, body, status, updated_at")
+    .eq("brand_id", brandId)
+    .neq("status", "discarded")
+    .order("updated_at", { ascending: false })
+    .limit(100);
+  return (data ?? []).map((d) => ({ id: d.id, kind: d.kind, title: d.title, body: d.body, status: d.status, updatedAt: d.updated_at }));
+}
+
+export async function loadSetup(brandId: string) {
+  const db = await createAuthClient();
+  const [competitors, prompts] = await Promise.all([
+    db.from("competitors").select("id, name, domain").eq("brand_id", brandId).order("created_at"),
+    db.from("prompts").select("id, text, intent, active").eq("brand_id", brandId).order("created_at"),
+  ]);
+  return { competitors: competitors.data ?? [], prompts: prompts.data ?? [] };
+}
