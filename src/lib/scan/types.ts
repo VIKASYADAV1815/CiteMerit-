@@ -51,3 +51,28 @@ export interface Analysis {
   sources: SourceCount[];
   rows: AnswerRow[];
 }
+
+/* ---- Live scan engine ---- */
+
+export type EngineId = "openai" | "gemini" | "perplexity";
+
+export interface CitedSource {
+  url: string;
+  title?: string;
+}
+
+/* What one engine returned for one question */
+export interface EngineAnswer {
+  engine: EngineId;
+  model: string;
+  answer: string;
+  sources: CitedSource[];
+  usage: Usage;
+}
+
+export interface AskOptions {
+  key: string;
+  model: string;
+  send?: typeof fetch;
+  signal?: AbortSignal;
+}

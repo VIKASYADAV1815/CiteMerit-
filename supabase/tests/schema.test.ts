@@ -193,6 +193,44 @@ describe("waitlist", () => {
   });
 });
 
+describe("scan task queue", () => {
+  it("hands each queued task to only one worker, oldest first", async () => {
+    const scan = await db.query<{ id: string }>(
+      `insert into public.scans (workspace_id, brand_id) values ($1, $2) returning id`,
+      [WS_A, BRAND_A]
+    );
+    const scanId = scan.rows[0].id;
+    for (const [i, engine] of ["openai", "gemini", "perplexity"].entries()) {
+      await db.query(
+        `insert into public.scan_tasks (workspace_id, scan_id, prompt_text, engine, created_at)
+         values ($1, $2, 'best icons?', $3, now() - ($4 || ' seconds')::interval)`,
+        [WS_A, scanId, engine, String(30 - i)]
+      );
+    }
+    const first = await db.query<{ engine: string; status: string; attempts: number }>(
+      "select engine, status, attempts from public.claim_scan_tasks(2)"
+    );
+    expect(first.rows.map((r) => r.engine)).toEqual(["openai", "gemini"]);
+    expect(first.rows.every((r) => r.status === "running" && r.attempts === 1)).toBe(true);
+    const second = await db.query<{ engine: string }>("select engine from public.claim_scan_tasks(5)");
+    expect(second.rows.map((r) => r.engine)).toEqual(["perplexity"]);
+    expect((await db.query("select * from public.claim_scan_tasks(5)")).rows).toEqual([]);
+  });
+
+  it("picks up a task that a crashed worker left running", async () => {
+    await db.query(`update public.scan_tasks set locked_at = now() - interval '10 minutes' where engine = 'openai'`);
+    const again = await db.query<{ engine: string; attempts: number }>("select engine, attempts from public.claim_scan_tasks(5)");
+    expect(again.rows).toEqual([{ engine: "openai", attempts: 2 }]);
+  });
+
+  it("lets members watch progress but not claim or change tasks", async () => {
+    expect((await as(A, "select engine from public.scan_tasks")).length).toBe(3);
+    expect(await as(B, "select engine from public.scan_tasks")).toEqual([]);
+    await fails(A, "select * from public.claim_scan_tasks(1)");
+    await fails(A, "update public.scan_tasks set status = 'done'");
+  });
+});
+
 describe("data rules", () => {
   it("rejects values outside the allowed lists", async () => {
     await expect(
