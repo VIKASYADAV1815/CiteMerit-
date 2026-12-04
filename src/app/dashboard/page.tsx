@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { ActionCard } from "@/components/dashboard/ActionCard";
+import { TrendChart } from "@/components/dashboard/TrendChart";
 import { withBrand } from "@/components/dashboard/Gate";
 import { Card, CardTitle, EmptyState, formatDate, Pill, Stat } from "@/components/dashboard/ui";
-import { loadLatestScan, loadReadiness, loadReport, loadWeeklyActions } from "@/lib/dashboard/data";
+import { loadLatestScan, loadReadiness, loadReport, loadTrend, loadWeeklyActions } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
 
 export default function OverviewPage() {
   return withBrand(async (brand) => {
-    const [report, readiness, scan, actions] = await Promise.all([
+    const [report, readiness, scan, actions, trend] = await Promise.all([
       loadReport(brand.id),
       loadReadiness(brand.id),
       loadLatestScan(brand.id),
       loadWeeklyActions(brand),
+      loadTrend(brand.id),
     ]);
     const s = report?.summary ?? null;
     const scanning = scan && (scan.status === "queued" || scan.status === "running");
@@ -59,6 +61,16 @@ export default function OverviewPage() {
               From the scan of {formatDate(report?.scan?.finishedAt ?? report?.scan?.createdAt)}. AI answers change between runs, so read these as a starting picture.
             </p>
           </>
+        )}
+
+        {trend && (
+          <Card>
+            <CardTitle
+              title="Named in AI answers over time"
+              hint="Each dot is one scan. Numbered lines are days you marked an action done. They sit side by side here; that does not prove one caused the other."
+            />
+            <TrendChart trend={trend} />
+          </Card>
         )}
 
         <Card>

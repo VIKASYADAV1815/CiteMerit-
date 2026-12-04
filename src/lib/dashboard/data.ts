@@ -3,6 +3,7 @@ import { ensureWeeklyActions, type ActionRow } from "@/lib/actions/weekly";
 import { loadBrandReport, type BrandReport } from "@/lib/analysis/loadReport";
 import type { ReadinessItem } from "@/lib/readiness/check";
 import { createAdminClient, createAuthClient } from "@/lib/supabase/server";
+import { buildTrend, type Trend } from "@/lib/weekly/trend";
 
 /*
  * Everything the dashboard pages read. All reads use the signed-in user's client, so Row Level
@@ -124,6 +125,39 @@ export async function loadReadiness(brandId: string): Promise<ReadinessSnapshot 
     checkedAt: latest.checked_at,
     items: ((latest.results as { items?: ReadinessItem[] } | null)?.items ?? []) as ReadinessItem[],
   };
+}
+
+/* The last 12 finished scans and the actions marked done since, for the trend chart.
+   Counts per scan use head requests, so no answer rows are downloaded. */
+export async function loadTrend(brandId: string): Promise<Trend | null> {
+  const db = await createAuthClient();
+  const { data: scans } = await db
+    .from("scans")
+    .select("id, created_at, finished_at")
+    .eq("brand_id", brandId)
+    .eq("status", "done")
+    .order("created_at", { ascending: false })
+    .limit(12);
+  if (!scans?.length) return null;
+
+  const counted = await Promise.all(
+    scans.map(async (scan) => {
+      const [all, named] = await Promise.all([
+        db.from("answers").select("id", { count: "exact", head: true }).eq("scan_id", scan.id),
+        db.from("answers").select("id", { count: "exact", head: true }).eq("scan_id", scan.id).eq("brand_named", true),
+      ]);
+      return { id: scan.id, at: scan.finished_at ?? scan.created_at, answers: all.count ?? 0, named: named.count ?? 0 };
+    })
+  );
+  const oldest = scans[scans.length - 1].created_at;
+  const { data: done } = await db
+    .from("actions")
+    .select("title, done_at")
+    .eq("brand_id", brandId)
+    .eq("status", "done")
+    .gte("done_at", oldest)
+    .order("done_at");
+  return buildTrend(counted, (done ?? []).map((a) => ({ title: a.title, doneAt: a.done_at })));
 }
 
 /* Whether the Monday email is on for this workspace (on by default) */
