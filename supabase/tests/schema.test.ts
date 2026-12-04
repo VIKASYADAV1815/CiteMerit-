@@ -231,6 +231,16 @@ describe("scan task queue", () => {
   });
 });
 
+describe("source check queue", () => {
+  it("claims pages never checked, skips ones being checked, and lets only the server claim", async () => {
+    await db.query(`update public.sources set last_checked_at = now() where url like '%${WS_B}'`);
+    const first = await db.query<{ url: string }>("select url from public.claim_sources(5)");
+    expect(first.rows.map((r) => r.url)).toEqual([`https://list.test/${WS_A}`]);
+    expect((await db.query("select * from public.claim_sources(5)")).rows).toEqual([]);
+    await fails(A, "select * from public.claim_sources(1)");
+  });
+});
+
 describe("data rules", () => {
   it("rejects values outside the allowed lists", async () => {
     await expect(

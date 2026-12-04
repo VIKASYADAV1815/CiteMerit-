@@ -1,5 +1,7 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
+import { checkPendingSources } from "@/lib/analysis/checkSources";
+import { supabaseSourceRepo } from "@/lib/analysis/supabaseSourceRepo";
 import { createAdminClient } from "@/lib/supabase/server";
 import { enabledEngines } from "./engines";
 import { processQueue } from "./runner";
@@ -15,8 +17,15 @@ export function isWorkerRequest(header: string | null, secret = process.env.CRON
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
+/* Scan tasks first; leftover time goes to opening cited pages for the source gap check.
+   moreWork tells the caller to start another run. */
 export async function runWorkerPass(budgetMs: number) {
-  return processQueue(supabaseScanRepo(createAdminClient()), enabledEngines(), { budgetMs });
+  const started = Date.now();
+  const db = createAdminClient();
+  const scans = await processQueue(supabaseScanRepo(db), enabledEngines(), { budgetMs });
+  const left = budgetMs - (Date.now() - started);
+  const sources = left > 5_000 ? await checkPendingSources(supabaseSourceRepo(db), { budgetMs: left - 3_000 }) : { checked: 0 };
+  return { ...scans, sourcesChecked: sources.checked, moreWork: scans.queued > 0 || sources.checked > 0 };
 }
 
 /* Starts another worker run. It waits only until the request is sent, not for the run. */

@@ -4,7 +4,7 @@ import { isWorkerRequest, kickWorker, runWorkerPass } from "@/lib/scan/worker";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-/* Processes queued scan tasks for up to ~40 seconds, then hands over to a fresh run if work is left.
+/* Processes queued scan tasks, then checks cited pages, for up to ~40 seconds, and hands over to a fresh run while work is left.
    Called by Vercel Cron (GET, daily safety net) and by the app itself (POST). */
 async function handle(request: NextRequest) {
   if (!isWorkerRequest(request.headers.get("authorization"))) {
@@ -12,7 +12,7 @@ async function handle(request: NextRequest) {
   }
   try {
     const result = await runWorkerPass(40_000);
-    if (result.queued > 0) after(() => kickWorker(request.nextUrl.origin));
+    if (result.moreWork) after(() => kickWorker(request.nextUrl.origin));
     return Response.json(result);
   } catch (error) {
     console.error("scan worker failed", error instanceof Error ? error.message : error);
