@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p .",
     "audit": "tsx scripts/audit.ts",
     "email:preview": "tsx scripts/email-preview.ts",
-    "readiness": "tsx scripts/readiness.ts"
+    "readiness": "tsx scripts/readiness.ts",
+    "check-config": "tsx scripts/check-config.ts"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.23.0",
