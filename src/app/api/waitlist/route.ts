@@ -1,7 +1,9 @@
-import { after } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { sendEmail } from "@/lib/email/send";
 import { waitlistWelcome } from "@/lib/email/templates";
+import { clientIp, RATE_LIMITS, withinRateLimit } from "@/lib/ratelimit/check";
 import { waitlistAlert } from "@/lib/weekly/digest";
+import { createAdminClient } from "@/lib/supabase/server";
 import { getWaitlistCount } from "@/lib/waitlist/getWaitlistCount";
 import { handleWaitlist } from "@/lib/waitlist/handleWaitlist";
 
@@ -20,7 +22,12 @@ export async function GET() {
   );
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  /* The secret key may not be configured yet; the waitlist must keep working either way,
+     so a missing key (or any rate-limit problem) is treated the same as "allowed". */
+  const allowed = await withinRateLimit(createAdminClient, "waitlist", clientIp(request.headers), RATE_LIMITS.waitlistByIp);
+  if (!allowed) return Response.json({ ok: false, error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
+
   const input = await request.json().catch(() => null);
   const result = await handleWaitlist(input, config());
 

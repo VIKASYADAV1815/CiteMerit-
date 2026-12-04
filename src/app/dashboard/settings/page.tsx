@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { withBrand } from "@/components/dashboard/Gate";
-import { ApiButton, BillingButton } from "@/components/dashboard/Interactive";
+import { ApiButton, BillingButton, DeleteAccountButton } from "@/components/dashboard/Interactive";
 import { Card, CardTitle, formatDate, Pill } from "@/components/dashboard/ui";
 import { PLANS } from "@/lib/billing/plans";
 import { loadBilling, loadReadiness, loadSetup, loadWeeklyEmail } from "@/lib/dashboard/data";
@@ -136,6 +136,11 @@ export default function SettingsPage() {
               ))}
             </ul>
           )}
+        </Card>
+
+        <Card>
+          <CardTitle title="Delete account" hint="Removes your website, scans, actions, drafts and sign-in for good. This cannot be undone." />
+          <DeleteAccountButton confirmWith={brand.domain} />
         </Card>
       </div>
     );

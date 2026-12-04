@@ -310,3 +310,32 @@ describe("billing", () => {
     await expect(db.exec(`update public.workspaces set plan = 'gold' where id = '${WS_C}'`)).rejects.toThrow();
   });
 });
+
+describe("rate limiting", () => {
+  it("allows up to the limit, then blocks within the same window", async () => {
+    const call = () => db.query<{ check_rate_limit: boolean }>("select public.check_rate_limit('test', 'k1', 2, 60) as check_rate_limit");
+    expect((await call()).rows[0].check_rate_limit).toBe(true);
+    expect((await call()).rows[0].check_rate_limit).toBe(true);
+    expect((await call()).rows[0].check_rate_limit).toBe(false);
+  });
+
+  it("keeps each key's count separate", async () => {
+    const call = (key: string) => db.query<{ check_rate_limit: boolean }>(`select public.check_rate_limit('test', '${key}', 1, 60) as check_rate_limit`);
+    expect((await call("a")).rows[0].check_rate_limit).toBe(true);
+    expect((await call("b")).rows[0].check_rate_limit).toBe(true);
+    expect((await call("a")).rows[0].check_rate_limit).toBe(false);
+  });
+
+  it("starts a fresh window once the old one has elapsed", async () => {
+    await db.query("select public.check_rate_limit('test', 'k2', 1, 60)");
+    expect((await db.query<{ check_rate_limit: boolean }>("select public.check_rate_limit('test', 'k2', 1, 60) as check_rate_limit")).rows[0].check_rate_limit).toBe(false);
+    await db.query("update public.rate_limits set window_start = now() - interval '2 minutes' where bucket = 'test' and key = 'k2'");
+    expect((await db.query<{ check_rate_limit: boolean }>("select public.check_rate_limit('test', 'k2', 1, 60) as check_rate_limit")).rows[0].check_rate_limit).toBe(true);
+  });
+
+  it("is off limits to signed-in users and anonymous requests", async () => {
+    await fails(A, "select public.check_rate_limit('test', 'k3', 1, 60)");
+    await fails(A, "select * from public.rate_limits");
+    await fails(null, "select public.check_rate_limit('test', 'k3', 1, 60)");
+  });
+});

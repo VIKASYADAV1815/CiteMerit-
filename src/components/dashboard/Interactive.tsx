@@ -227,3 +227,45 @@ export function BillingButton({
     </span>
   );
 }
+
+/* Permanently deletes the signed-in person's workspace. Needs the exact confirmation phrase
+   typed first, so the delete button is only enabled once that matches. */
+export function DeleteAccountButton({ confirmWith }: { confirmWith: string }) {
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const ready = typed.trim().toLowerCase() === confirmWith.trim().toLowerCase();
+
+  return (
+    <div className="space-y-2">
+      <label className="block text-[12px] text-black/55">
+        Type <span className="font-mono font-medium text-[#141416]">{confirmWith}</span> to confirm
+        <input
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          className="mt-1.5 block w-full max-w-[280px] rounded-[9px] border border-black/[0.1] bg-[#f7f8fb] px-2.5 py-1.5 text-[12.5px] focus:border-[#b8430f] focus:bg-white focus:outline-none"
+          autoComplete="off"
+        />
+      </label>
+      <button
+        type="button"
+        disabled={!ready || busy}
+        onClick={async () => {
+          setBusy(true);
+          setError("");
+          const result = await send("/api/account/delete", "POST", { confirmDomain: typed });
+          if (!result.ok) {
+            setBusy(false);
+            setError(String(result.data?.error ?? "Something went wrong."));
+            return;
+          }
+          window.location.href = "/";
+        }}
+        className="rounded-[9px] bg-[#b8430f] px-2.5 py-1.5 text-[11.5px] font-medium text-white transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {busy ? "Deleting" : "Permanently delete my account"}
+      </button>
+      {error && <p className="m-0 text-[11.5px] text-[#b8430f]">{error}</p>}
+    </div>
+  );
+}

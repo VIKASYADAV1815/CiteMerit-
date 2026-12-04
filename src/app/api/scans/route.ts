@@ -1,5 +1,6 @@
 import { after, type NextRequest } from "next/server";
 import { checkScan, loadWorkspaceUsage } from "@/lib/billing/limits";
+import { RATE_LIMITS, withinRateLimit } from "@/lib/ratelimit/check";
 import { enabledEngines } from "@/lib/scan/engines";
 import { ScanError, startScan } from "@/lib/scan/runner";
 import { supabaseScanRepo } from "@/lib/scan/supabaseRepo";
@@ -35,8 +36,12 @@ export async function POST(request: NextRequest) {
     const scanCheck = checkScan(usage);
     if (!scanCheck.ok) return Response.json({ error: scanCheck.reason }, { status: 402 });
 
+    const admin = createAdminClient();
+    const notTooFast = await withinRateLimit(admin, "scan", brand.workspace_id, RATE_LIMITS.scanByWorkspace);
+    if (!notTooFast) return Response.json({ error: "Too many scans started at once. Please wait a bit." }, { status: 429 });
+
     const result = await startScan(
-      supabaseScanRepo(createAdminClient()),
+      supabaseScanRepo(admin),
       { brandId, trigger: "manual", runsPerPrompt: typeof body?.runsPerPrompt === "number" ? body.runsPerPrompt : undefined },
       enabledEngines(),
       { monthlyLimit: Number(process.env.SCAN_MONTHLY_ANSWER_LIMIT) || 300 }

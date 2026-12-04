@@ -8,5 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    { url: "https://www.citemerit.com/privacy", changeFrequency: "yearly", priority: 0.3 },
+    { url: "https://www.citemerit.com/terms", changeFrequency: "yearly", priority: 0.3 },
   ];
 }

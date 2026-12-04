@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail } from "@/lib/admin/isAdmin";
 import { readSession } from "@/lib/supabase/middleware";
 
 /*
@@ -20,11 +21,24 @@ function toWaitlist(request: NextRequest) {
   return NextResponse.redirect(url, 307);
 }
 
+function toHome(request: NextRequest) {
+  const url = request.nextUrl.clone();
+  url.pathname = "/";
+  url.search = "";
+  url.hash = "";
+  return NextResponse.redirect(url, 307);
+}
+
 export async function middleware(request: NextRequest) {
   if (productIsOpen()) return NextResponse.next();
 
   const { user, response } = await readSession(request);
-  return user ? response : toWaitlist(request);
+  if (!user) return toWaitlist(request);
+
+  /* /admin needs an admin email specifically, not just any invited, signed-in person */
+  if (request.nextUrl.pathname.startsWith("/admin") && !isAdminEmail(user.email)) return toHome(request);
+
+  return response;
 }
 
 export const config = {
@@ -35,5 +49,7 @@ export const config = {
     "/onboarding/:path*",
     "/audit",
     "/audit/:path*",
+    "/admin",
+    "/admin/:path*",
   ],
 };

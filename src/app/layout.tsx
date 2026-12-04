@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { WaitlistModal } from "@/components/waitlist/WaitlistModal";
@@ -45,6 +46,7 @@ export default function RootLayout({
         </a>
         {children}
         <WaitlistModal />
+        <Analytics />
       </body>
     </html>
   );
