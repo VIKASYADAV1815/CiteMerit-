@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Lightbulb } from "lucide-react";
 import { ActionCard } from "@/components/dashboard/ActionCard";
-import { MiniWorkflow } from "@/components/dashboard/MiniWorkflow";
 import { TrendChart } from "@/components/dashboard/TrendChart";
 import { withBrand } from "@/components/dashboard/Gate";
 import { Card, CardTitle, CompetitorLogo, EmptyState, formatDate, Pill, Stat } from "@/components/dashboard/ui";
@@ -42,7 +41,6 @@ export default function OverviewPage() {
                   : "Run your first scan to see where AI leaves you out."}
             </p>
           </div>
-          <MiniWorkflow />
           <Link
             href="/dashboard/actions"
             className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-[9px] bg-[#E85D26] px-3.5 text-[12px] font-medium text-white no-underline transition-opacity hover:opacity-85"

@@ -145,7 +145,7 @@ function SidebarContent({ pathname, brand, email, scan, onNavigate }: Omit<Shell
           <div className="min-w-0 flex-1 truncate text-[11.5px] font-light text-black/55 dark:text-white/55">{email ?? "Not signed in"}</div>
           {email && (
             <form action="/auth/signout" method="post" className="shrink-0">
-              <button type="submit" className="rounded-[7px] px-2 py-1 text-[10.5px] font-medium text-black/45 dark:text-white/45 transition-colors hover:bg-black/[0.05] hover:text-[#141416] dark:hover:bg-white/10 dark:hover:text-white">
+              <button type="submit" className="rounded-[7px] bg-rose-500/10 px-2 py-1 text-[10.5px] font-medium text-rose-600 transition-colors hover:bg-rose-500/15 dark:bg-rose-500/15 dark:text-rose-400 dark:hover:bg-rose-500/20">
                 Sign out
               </button>
             </form>
