@@ -1,9 +1,33 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
 import { openWaitlist } from "@/components/waitlist/WaitlistModal";
+import {
+  ClaudeIcon,
+  GeminiIcon,
+  OpenAiIcon,
+  PerplexityIcon,
+  RedditIcon,
+  XIcon,
+} from "@/components/landing/hero/AiEngineIcons";
+
+type BrandIconId =
+  | "chatgpt"
+  | "gemini"
+  | "perplexity"
+  | "claude"
+  | "x"
+  | "reddit";
+
+/* Concise bullet points for the info popover, plus brand icons (never text names) below */
+interface InfoSpec {
+  title?: string;
+  points: string[];
+  icons?: BrandIconId[];
+  iconsLabel?: string;
+}
 
 interface PlanSpec {
   id: string;
@@ -15,8 +39,19 @@ interface PlanSpec {
   popular?: boolean;
   ctaLabel: string;
   limitsSummary: string;
-  features: { label: string; detail?: string }[];
+  /* Explains the limitsSummary's numbers, e.g. the scans x answers-per-scan math */
+  limitsInfo?: InfoSpec;
+  features: { label: string; detail?: string; info?: InfoSpec }[];
 }
+
+const BRAND_ICON_LABELS: Record<BrandIconId, string> = {
+  chatgpt: "ChatGPT",
+  gemini: "Gemini",
+  perplexity: "Perplexity",
+  claude: "Claude",
+  x: "X",
+  reddit: "Reddit",
+};
 
 const PLANS: PlanSpec[] = [
   {
@@ -28,12 +63,68 @@ const PLANS: PlanSpec[] = [
     yearlyTotal: "",
     ctaLabel: "Join waitlist",
     limitsSummary: "1 domain · 3 prompts · no scans yet",
+    limitsInfo: {
+      points: [
+        "1 product with up to 3 buyer questions",
+        "Every dashboard screen stays visible",
+        "Running live scans needs a paid plan",
+      ],
+    },
     features: [
-      { label: "Set up your product and buyer questions" },
-      { label: "See every dashboard screen" },
-      { label: "AI-readiness check" },
-      { label: "Weekly AI visibility scan", detail: "Needs a paid plan" },
-      { label: "Source gaps & actions", detail: "Needs a paid plan" },
+      {
+        label: "Set up your product and buyer questions",
+        info: {
+          points: [
+            "Enter your product domain",
+            "We read your homepage and pricing page",
+            "Suggests rivals and prompts to review",
+          ],
+        },
+      },
+      {
+        label: "See every dashboard screen",
+        info: {
+          points: [
+            "Overview, Visibility, Source Gaps, Actions, Content & Settings",
+            "Explore the full workspace layout",
+            "Live scan data unlocks on a paid plan",
+          ],
+        },
+      },
+      {
+        label: "AI-readiness check",
+        info: {
+          points: [
+            "Free 0–100 technical crawlability score",
+            "Checks robots.txt, sitemap, and page text",
+            "Confirms AI crawlers can read your site",
+          ],
+        },
+      },
+      {
+        label: "Weekly AI visibility scan",
+        detail: "Needs a paid plan",
+        info: {
+          points: [
+            "Runs your buyer questions every week",
+            "Tracks whether your brand gets named",
+            "Not included on Free",
+          ],
+          icons: ["chatgpt", "gemini"],
+          iconsLabel: "AI engines",
+        },
+      },
+      {
+        label: "Source gaps & actions",
+        detail: "Needs a paid plan",
+        info: {
+          points: [
+            "Finds cited pages that leave you out",
+            "Builds your weekly 3-action plan",
+            "Requires at least one live scan",
+          ],
+        },
+      },
     ],
   },
   {
@@ -45,15 +136,100 @@ const PLANS: PlanSpec[] = [
     yearlyTotal: "$372 yearly · planned",
     ctaLabel: "Join waitlist",
     limitsSummary: "1 domain · 10 prompts · up to 480 AI answers checked a month",
+    limitsInfo: {
+      title: "Monthly scan math",
+      points: [
+        "4 scans/month × up to 120 answers each",
+        "Up to 480 AI answers checked monthly",
+        "Combined across tracked engines",
+      ],
+      icons: ["chatgpt", "gemini"],
+      iconsLabel: "AI engines",
+    },
     features: [
-      { label: "Weekly AI visibility scan" },
-      { label: "Source gaps & AI-readiness check" },
-      { label: "Top 3 actions every week" },
-      { label: "Launch Kit & Replies", detail: "Soon" },
-      { label: "Comparison page drafts" },
-      { label: "50 reply drafts / month", detail: "Soon" },
-      { label: "300 X posts / month", detail: "Soon" },
-      { label: "Weekly email with what changed" },
+      {
+        label: "Weekly AI visibility scan",
+        info: {
+          points: [
+            "Runs automatically every Monday",
+            "Checks who gets named for buyer questions",
+            "Counts toward your 4 scans/month",
+          ],
+          icons: ["chatgpt", "gemini"],
+          iconsLabel: "AI engines",
+        },
+      },
+      {
+        label: "Source gaps & AI-readiness check",
+        info: {
+          points: [
+            "Checks every cited page for your brand, prioritized",
+            "Includes the 0–100 AI crawler readiness score",
+            "Re-check technical readiness anytime",
+          ],
+        },
+      },
+      {
+        label: "Top 3 actions every week",
+        info: {
+          points: [
+            "Picked from biggest gaps & rival wins",
+            "Flags blockers in your readiness score",
+            "Shows why it matters, effort & a ready draft",
+          ],
+        },
+      },
+      {
+        label: "Launch Kit & Replies",
+        detail: "Soon",
+        info: {
+          points: [
+            "Planned for V1.5 — not built yet",
+            "Not charged now or part of today's plan",
+          ],
+        },
+      },
+      {
+        label: "Comparison page drafts",
+        info: {
+          points: [
+            "Honest side-by-side draft from real scan data",
+            "Includes a facts checklist to verify",
+            "You review & publish — never auto-posted",
+          ],
+        },
+      },
+      {
+        label: "50 reply drafts / month",
+        detail: "Soon",
+        info: {
+          points: [
+            "Planned for V1.5 once reply drafting ships",
+            "Not available yet",
+          ],
+          icons: ["x", "reddit"],
+          iconsLabel: "Channels",
+        },
+      },
+      {
+        label: "300 X posts / month",
+        detail: "Soon",
+        info: {
+          points: ["Planned for V1.5 — not available yet"],
+          icons: ["x"],
+          iconsLabel: "Channel",
+        },
+      },
+      {
+        label: "Weekly email with what changed",
+        info: {
+          points: [
+            "Sent every Monday after your scan finishes",
+            "Shows named-rate shift since last week",
+            "Delivers your top 3 actions in one brief",
+          ],
+        },
+      },
     ],
   },
   {
@@ -66,15 +242,112 @@ const PLANS: PlanSpec[] = [
     popular: true,
     ctaLabel: "Join waitlist",
     limitsSummary: "3 domains · 15 prompts · up to 2,400 AI answers checked a month",
+    limitsInfo: {
+      title: "Monthly scan math",
+      points: [
+        "20 scans/month × up to 120 answers each",
+        "Up to 2,400 AI answers checked monthly",
+        "Share across 3 products or scan more often",
+      ],
+      icons: ["chatgpt", "gemini"],
+      iconsLabel: "AI engines",
+    },
     features: [
-      { label: "Weekly AI visibility scan + limited extra scans" },
-      { label: "Source gaps & AI-readiness check" },
-      { label: "Top 3 actions every week" },
-      { label: "Launch Kit & Replies", detail: "Soon" },
-      { label: "Comparison page drafts" },
-      { label: "200 reply drafts / month", detail: "Soon" },
-      { label: "1,000 X posts / month", detail: "Soon" },
-      { label: "Weekly email with what changed" },
+      {
+        label: "Weekly AI visibility scan + limited extra scans",
+        info: {
+          points: [
+            "Automatic Monday scan, plus manual reruns",
+            "Up to 20 total scans per month",
+            "Recheck fast right after shipping fixes",
+          ],
+          icons: ["chatgpt", "gemini"],
+          iconsLabel: "AI engines",
+        },
+      },
+      {
+        label: "Source gaps & AI-readiness check",
+        info: {
+          points: [
+            "Checks every cited page for your brand, prioritized",
+            "Includes the 0–100 AI crawler readiness score",
+            "Re-check technical readiness anytime",
+          ],
+        },
+      },
+      {
+        label: "Top 3 actions every week",
+        info: {
+          points: [
+            "Picked from biggest gaps & rival wins",
+            "Flags blockers in your readiness score",
+            "Shows why it matters, effort & a ready draft",
+          ],
+        },
+      },
+      {
+        label: "Launch Kit & Replies",
+        detail: "Soon",
+        info: {
+          points: [
+            "Planned for V1.5 — not built yet",
+            "Not charged now or part of today's plan",
+          ],
+        },
+      },
+      {
+        label: "Comparison page drafts",
+        info: {
+          points: [
+            "Honest side-by-side draft from real scan data",
+            "Includes a facts checklist to verify",
+            "You review & publish — never auto-posted",
+          ],
+        },
+      },
+      {
+        label: "Copy as agent prompt",
+        info: {
+          points: [
+            "Pro-only: turns any draft into an agent prompt",
+            "Finds the right contact or thread to finish the fix",
+            "Always pauses for your approval before posting",
+          ],
+          icons: ["claude", "chatgpt"],
+          iconsLabel: "Works with",
+        },
+      },
+      {
+        label: "200 reply drafts / month",
+        detail: "Soon",
+        info: {
+          points: [
+            "Planned for V1.5 once reply drafting ships",
+            "Not available yet",
+          ],
+          icons: ["x", "reddit"],
+          iconsLabel: "Channels",
+        },
+      },
+      {
+        label: "1,000 X posts / month",
+        detail: "Soon",
+        info: {
+          points: ["Planned for V1.5 — not available yet"],
+          icons: ["x"],
+          iconsLabel: "Channel",
+        },
+      },
+      {
+        label: "Weekly email with what changed",
+        info: {
+          points: [
+            "Sent every Monday after your scan finishes",
+            "Shows named-rate shift since last week",
+            "Delivers your top 3 actions in one brief",
+          ],
+        },
+      },
     ],
   },
   {
@@ -86,10 +359,41 @@ const PLANS: PlanSpec[] = [
     yearlyTotal: "",
     ctaLabel: "Coming soon",
     limitsSummary: "Planned for a later version",
+    limitsInfo: {
+      points: [
+        "Planned for a future release (V3)",
+        "Limits will be finalized once scoped",
+      ],
+    },
     features: [
-      { label: "Client workspaces & team seats" },
-      { label: "White-label reports" },
-      { label: "PDF exports" },
+      {
+        label: "Client workspaces & team seats",
+        info: {
+          points: [
+            "Planned for V3 — not built yet",
+            "Separate workspace per client brand",
+            "Invite team members onto each brand",
+          ],
+        },
+      },
+      {
+        label: "White-label reports",
+        info: {
+          points: [
+            "Planned for V3 — not built yet",
+            "Weekly digest styled with your agency branding",
+          ],
+        },
+      },
+      {
+        label: "PDF exports",
+        info: {
+          points: [
+            "Planned for V3 — not built yet",
+            "Export client-ready PDF visibility reports",
+          ],
+        },
+      },
     ],
   },
 ];
@@ -100,6 +404,132 @@ const POPULAR_TRAY_STYLE: CSSProperties = {
     "linear-gradient(155deg, #eceef3 0%, #dfe2ea 52%, #d6dae4 100%)",
   boxShadow: "inset 0 0 0 1px rgba(232, 93, 38, 0.28)",
 };
+
+function BrandBadgeIcon({ id }: { id: BrandIconId }) {
+  const icon =
+    id === "chatgpt" ? (
+      <OpenAiIcon className="h-3.5 w-3.5 text-white" />
+    ) : id === "gemini" ? (
+      <GeminiIcon className="h-3.5 w-3.5" />
+    ) : id === "perplexity" ? (
+      <PerplexityIcon className="h-3.5 w-3.5 text-white" />
+    ) : id === "claude" ? (
+      <ClaudeIcon className="h-3.5 w-3.5" />
+    ) : id === "reddit" ? (
+      <RedditIcon className="h-3.5 w-3.5 rounded-[3px]" />
+    ) : (
+      <XIcon className="h-3 w-3 text-white" />
+    );
+
+  return (
+    <span
+      title={BRAND_ICON_LABELS[id]}
+      aria-label={BRAND_ICON_LABELS[id]}
+      className="grid h-6 w-6 place-items-center rounded-[7px] bg-white/[0.08] ring-1 ring-white/[0.09]"
+    >
+      {icon}
+    </span>
+  );
+}
+
+/* Crisp bullet-pointed info popover with brand icons and automatic viewport-edge clamping. */
+function InfoTooltip({
+  info,
+  label,
+}: {
+  info: InfoSpec;
+  label: string;
+}) {
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [shiftX, setShiftX] = useState(0);
+
+  const clampToViewport = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const tooltipWidth = 264;
+    const margin = 12;
+    const center = rect.left + rect.width / 2;
+    const leftEdge = center - tooltipWidth / 2;
+    const rightEdge = center + tooltipWidth / 2;
+
+    if (leftEdge < margin) {
+      setShiftX(Math.round(margin - leftEdge));
+    } else if (rightEdge > window.innerWidth - margin) {
+      setShiftX(Math.round(window.innerWidth - margin - rightEdge));
+    } else {
+      setShiftX(0);
+    }
+  }, []);
+
+  return (
+    <span
+      className="group/tip relative inline-flex shrink-0"
+      onMouseEnter={clampToViewport}
+      onFocus={clampToViewport}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={`More details about ${label}`}
+        className="grid h-[16px] w-[16px] place-items-center rounded-full bg-black/[0.06] font-mono text-[9.5px] font-medium leading-none text-black/45 ring-1 ring-black/[0.05] transition-colors duration-150 hover:bg-[#141416] hover:text-white hover:ring-[#141416] focus-visible:bg-[#141416] focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D26] focus-visible:ring-offset-1"
+      >
+        i
+      </button>
+
+      <div
+        role="tooltip"
+        style={{
+          transform: `translateX(calc(-50% + ${shiftX}px))`,
+        }}
+        className="pointer-events-none invisible absolute bottom-full left-1/2 z-50 mb-2.5 w-[264px] rounded-[13px] border border-white/[0.1] bg-[#141416] p-3.5 text-left font-sans opacity-0 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45),0_4px_12px_-2px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.08)] transition-[opacity,visibility] duration-150 ease-out group-hover/tip:visible group-hover/tip:opacity-100 group-focus-within/tip:visible group-focus-within/tip:opacity-100"
+      >
+        {info.title && (
+          <div className="mb-2 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-white/45">
+            {info.title}
+          </div>
+        )}
+
+        <ul className="m-0 list-none space-y-2 p-0">
+          {info.points.map((point) => (
+            <li
+              key={point}
+              className="flex items-start gap-2 text-[11.5px] font-normal leading-[1.46] tracking-[-0.005em] text-white/85"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-[6px] h-[4px] w-[4px] shrink-0 rounded-full bg-[#f06a35]"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        {info.icons && info.icons.length > 0 && (
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
+            <span className="font-mono text-[9.5px] uppercase tracking-[0.05em] text-white/40">
+              {info.iconsLabel ?? "AI engines"}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {info.icons.map((id) => (
+                <BrandBadgeIcon key={id} id={id} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Bottom pointer caret stays locked to the trigger button */}
+        <span
+          aria-hidden="true"
+          style={{
+            transform: `translateX(calc(-50% - ${shiftX}px)) rotate(45deg)`,
+          }}
+          className="pointer-events-none absolute -bottom-[4.5px] left-1/2 h-[9px] w-[9px] border-b border-r border-white/[0.1] bg-[#141416]"
+        />
+      </div>
+    </span>
+  );
+}
 
 function CheckMark({ accent }: { accent?: boolean }) {
   return (
@@ -254,8 +684,16 @@ export function PricingSection() {
                     </div>
 
                     {/* Limits Summary Strip */}
-                    <div className="mt-4 rounded-[9px] bg-[#f4f5f8] px-3 py-2 font-mono text-[10.5px] font-medium text-[#141416]/75">
-                      {plan.limitsSummary}
+                    <div className="mt-4 flex items-start justify-between gap-2 rounded-[10px] bg-[#f4f5f8] px-3 py-2.5 font-mono text-[10.5px] font-medium leading-[1.45] text-[#141416]/75">
+                      <span>{plan.limitsSummary}</span>
+                      {plan.limitsInfo && (
+                        <span className="mt-[1px] shrink-0">
+                          <InfoTooltip
+                            info={plan.limitsInfo}
+                            label={`${plan.name} plan limits`}
+                          />
+                        </span>
+                      )}
                     </div>
 
                     {/* CTA Button (Signature Brushed-Metal RimButton) */}
@@ -286,21 +724,29 @@ export function PricingSection() {
                       <div className="font-mono text-[9.5px] uppercase tracking-[0.06em] text-black/35">
                         What’s included
                       </div>
-                      <ul className="mt-3 space-y-2.5">
+                      <ul className="mt-3.5 space-y-3">
                         {plan.features.map((feat) => (
                           <li
                             key={feat.label}
-                            className="flex items-start gap-2.5 text-[12.8px] leading-[1.42] text-[#141416]/85"
+                            className="flex items-start gap-2.5 text-[12.6px] leading-[1.45] text-[#141416]/85"
                           >
                             <CheckMark accent={plan.popular} />
-                            <div className="min-w-0 flex-1">
+                            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 gap-y-1">
                               <span>{feat.label}</span>
                               {feat.detail && (
-                                <span className="ml-1.5 rounded-[4px] bg-[#f3f4f7] px-1.5 py-[1px] font-mono text-[9.5px] text-black/45">
+                                <span className="inline-block rounded-[4px] bg-[#f3f4f7] px-1.5 py-[1px] font-mono text-[9.5px] text-black/45">
                                   {feat.detail}
                                 </span>
                               )}
                             </div>
+                            {feat.info && (
+                              <span className="mt-[2px] shrink-0">
+                                <InfoTooltip
+                                  info={feat.info}
+                                  label={feat.label}
+                                />
+                              </span>
+                            )}
                           </li>
                         ))}
                       </ul>
