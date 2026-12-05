@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>CiteMerit — V3 Zero-Box Kinetic Launch Film (1920×1080 @ 60fps)</title>
+<link rel="stylesheet" href="./fonts.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F6F6F5;
+  --surface: #FFFFFF;
+  --stone: #EEEEEB;
+  --hairline: rgba(20, 20, 22, 0.09);
+  --hairline-strong: rgba(20, 20, 22, 0.16);
+  --ink: #141416;
+  --ink-soft: #26272B;
+  --slate: #5E626E;
+  --muted: #8B909D;
+  --accent: #E85D26;
+  --accent-deep: #C94012;
+  --accent-soft: #FFF1EB;
+  --accent-ink: #C94012;
+  --green-bg: #E7F7EE;
+  --green-ink: #13733E;
+  --green-dot: #19BD55;
+  --amber-bg: #FEF3E2;
+  --amber-ink: #9A4E08;
+  --red-bg: #FDECEB;
+  --red-ink: #C42B1C;
+  --google-blue: #1A0DAB;
+  --google-green: #188038;
+  --font-sans: "Open Runde", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Slow Chunky Pixelated Ordered-Bayer WebGL Dither Layer (STRICTLY TEXT-FREE!) */
+#dither-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.mono { font-family: var(--font-mono); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Directional Right-to-Left Kinetic Headline Words */
+.ed-h {
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: var(--ink);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 15px;
+}
+.ed-h .w {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Clean Flat Hairline Pills & Buttons (ZERO heavy drop shadows!) */
+.cm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cm-pill--neutral { background: #EFEFED; color: var(--ink); border: 1px solid var(--hairline); }
+.cm-pill--orange  { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid rgba(232,93,38,0.22); }
+.cm-pill--green   { background: var(--green-bg); color: var(--green-ink); border: 1px solid rgba(25,189,85,0.24); }
+.cm-pill--amber   { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid rgba(154,78,8,0.22); }
+.cm-pill--red     { background: var(--red-bg); color: var(--red-ink); border: 1px solid rgba(196,43,28,0.22); }
+.cm-pill--dark    { background: var(--ink); color: #FFFFFF; }
+
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--accent);
+  border: 1px solid #D34B16;
+  white-space: nowrap;
+}
+.cm-btn--sm { height: 40px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
+.cm-btn--ghost {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+}
+
+/* Authentic Machined Plate (KEPT ONLY on S03, S04, S09 — ZERO drop shadow!) */
+.cm-housing {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(20, 20, 22, 0.11);
+  background: rgba(255, 255, 255, 0.55);
+}
+.cm-ch { position: absolute; width: 10px; height: 10px; pointer-events: none; }
+.cm-ch.tl { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.cm-ch.tr { top: -1px; right: -1px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.cm-ch.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.cm-ch.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+
+.cm-metal-plate {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(20, 20, 22, 0.12);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 1px, transparent 1px, transparent 3px),
+    linear-gradient(160deg, #FBFBFB 0%, #ECEEEF 54%, #E3E5E9 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.cm-screw {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF, #B8BDC8 72%, #8F95A3);
+  border: 0.75px solid rgba(20, 20, 22, 0.22);
+}
+.cm-screw.tl { top: 8px; left: 8px; }
+.cm-screw.tr { top: 8px; right: 8px; }
+.cm-screw.bl { bottom: 8px; left: 8px; }
+.cm-screw.br { bottom: 8px; right: 8px; }
+
+/* Reusable Crisp Pointer Cursor + Vermilion Click Ring */
+.ui-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0;
+  transform-origin: 4px 3px;
+  will-change: transform, opacity;
+}
+.ui-cursor-ring {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.05em;
+  background: var(--accent);
+  vertical-align: -0.14em;
+  margin-left: 2px;
+  border-radius: 1px;
+}
+
+.ic-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S01: 4 FULL-SCREEN CINEMATIC BEATS (NO BOXES, NO DROP SHADOWS!)
+   1A: Real Google Search UI (3D macro pan)
+   1B: Real ChatGPT UI (3D macro pan + real brand icons)
+   1C: Monumental 230px Kinetic "0 / 17" Dark Intercut
+   1D: Full-Screen Edge-to-Edge Group Chat (1920x1080, Orange + Matte Gray)
+═══════════════════════════════════════════════════════════════════════════ */
+.s01-beat {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+/* Beat 1A: Authentic Full-Screen Google Search UI */
+#s01-google {
+  background: #FFFFFF;
+}
+#s01-google-cam {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 34% 38%;
+  will-change: transform;
+}
+.g-topbar {
+  height: 112px;
+  padding: 26px 0 0 110px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  border-bottom: 1px solid #EBEBEB;
+}
+.g-wordmark {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+}
+.g-search-pill {
+  width: 820px;
+  height: 58px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid #DFE1E5;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21px;
+  color: #202124;
+}
+.g-tabs {
+  padding: 0 0 0 296px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  border-bottom: 1px solid #EBEBEB;
+  font-size: 17px;
+  color: #5F6368;
+}
+.g-tab--active {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  color: #1A73E8;
+  font-weight: 600;
+  border-bottom: 3px solid #1A73E8;
+}
+.g-results {
+  padding: 32px 0 0 296px;
+  width: 1180px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.g-res-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.g-res-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.g-fav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #F1F3F4;
+  border: 1px solid #E2E4E8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.g-res-title {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--google-blue);
+  letter-spacing: -0.015em;
+}
+.g-res-desc {
+  font-size: 19px;
+  line-height: 1.52;
+  color: #4D5156;
+  max-width: 780px;
+}
+.g-rank-highlight {
+  padding: 24px 28px;
+  margin-left: -28px;
+  border-radius: 18px;
+  background: #F6FBF8;
+  border: 1.5px solid rgba(25, 189, 85, 0.34);
+}
+
+/* Beat 1B: Authentic Full-Screen ChatGPT UI */
+#s01-chatgpt {
+  background: #FFFFFF;
+}
+#s01-cgpt-cam {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  transform-origin: 55% 44%;
+  will-change: transform;
+}
+.cg-sidebar {
+  background: #F9F9F9;
+  border-right: 1px solid #EAEAEA;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cg-nav-item {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #44474F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cg-nav-item--active {
+  background: #ECECEC;
+  color: var(--ink);
+  font-weight: 600;
+}
+.cg-main {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 120px 0 120px;
+  background: #FFFFFF;
+}
+.cg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #F0F0F0;
+}
+.cg-thread {
+  padding: 40px 100px 0 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.cg-user-msg {
+  align-self: flex-end;
+  background: #F4F4F4;
+  padding: 18px 28px;
+  border-radius: 26px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 780px;
+}
+.cg-ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.cg-ai-av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #E5E5E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cg-ai-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+.cg-rival-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #FAFAFA;
+  border: 1px solid #ECECEC;
+}
+.cg-cite-chip {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #EFEFED;
+  color: #4B4F5A;
+}
+
+/* Beat 1C: Monumental 230px Kinetic "0 / 17" Dark Editorial Flash */
+#s01-zero-flash {
+  background: #141416;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+.s01-zero-huge {
+  font-size: 240px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+}
+.s01-zero-sub {
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.88);
+}
+.s01-zero-icons {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-top: 12px;
+  padding: 16px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Beat 1D: FULL-SCREEN EDGE-TO-EDGE GROUP CHAT (1920x1080 — ZERO BOX, ZERO SHADOW!) */
+#s01-fullchat {
+  background: #F3F3F1;
+  display: flex;
+  flex-direction: column;
+}
+#s01-fc-cam {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+.fc-topbar {
+  height: 92px;
+  padding: 0 72px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.fc-av-stack {
+  display: flex;
+  align-items: center;
+}
+.fc-av-stack img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #FFFFFF;
+  margin-left: -10px;
+}
+.fc-feed {
+  flex: 1;
+  padding: 54px 200px 44px 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+.fc-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  will-change: transform, opacity;
+}
+.fc-turn--right { align-items: flex-end; }
+.fc-turn--left  { align-items: flex-start; }
+.fc-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--slate);
+  padding: 0 84px;
+}
+.fc-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  max-width: 1120px;
+}
+.fc-av {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #FFFFFF;
+}
+.fc-av--founder {
+  border: 3px solid var(--accent);
+}
+.fc-bub {
+  padding: 24px 34px;
+  border-radius: 30px;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+}
+.fc-bub--maya {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-bottom-right-radius: 8px;
+}
+.fc-bub--liam {
+  background: #E4E4E1;
+  color: var(--ink);
+  border-bottom-left-radius: 8px;
+}
+.fc-bub--vikas {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-bottom-left-radius: 8px;
+}
+.fc-composer {
+  height: 82px;
+  padding: 0 200px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S02: SLOW PIXELATED TOP DITHER (0..260px TEXT-FREE!) + CLEAN HERO BELOW
+═══════════════════════════════════════════════════════════════════════════ */
+#s02-lower-stage {
+  position: absolute;
+  top: 310px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  padding-bottom: 40px;
+}
+#s02-brand-row {
+  position: relative;
+  height: 148px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#s02-mark-wrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#s02-wordmark-clip {
+  position: absolute;
+  overflow: hidden;
+  padding: 6px 4px;
+}
+#s02-wordmark {
+  font-size: 130px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.s02-k-line {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 68px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+#s02-drum-viewport {
+  position: relative;
+  width: 440px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+.s02-eng-slot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -42px;
+  height: 84px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+#s02-url-bar {
+  width: 720px;
+  height: 74px;
+  padding: 8px 8px 8px 28px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--hairline-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S03: 30-SECOND SMART ONBOARDING (KEPT & ELEVATED — ZERO DROP SHADOWS!)
+═══════════════════════════════════════════════════════════════════════════ */
+#s03-cam {
+  width: 1520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  will-change: transform;
+}
+#s03-steps-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--stone);
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+}
+#s03-step-thumb {
+  position: absolute;
+  top: 5px; left: 5px;
+  height: 44px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+}
+.s03-step-item {
+  position: relative; z-index: 2;
+  width: 192px; height: 44px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 16.5px; font-weight: 500; color: var(--slate);
+}
+#s03-plate-wrap { width: 1120px; }
+.s03-plate-inner { padding: 34px 40px; display: flex; flex-direction: column; gap: 22px; }
+.s03-led-box {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 22px 26px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.s03-led-row { display: grid; grid-template-columns: repeat(18, 1fr); gap: 8px; }
+.s03-led { height: 14px; border-radius: 3px; background: rgba(20,20,22,0.09); }
+/* Flat single architectural strip with 1px vertical hairlines (NO 3 shadowed boxes!) */
+#s03-spec-strip {
+  width: 1120px;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+}
+.s03-spec-cell {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid var(--hairline);
+}
+.s03-spec-cell:last-child { border-right: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S04: CITATION WORKFLOW (SLOW BOTTOM DITHER 24% CLEAR! CARD FIRST -> PATH SECOND)
+═══════════════════════════════════════════════════════════════════════════ */
+#s04-blueprint {
+  position: absolute; inset: 0; pointer-events: none;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.s04-bp-col { border-right: 1px solid rgba(20, 20, 22, 0.045); }
+#s04-cam {
+  position: relative;
+  width: 1680px;
+  height: 820px;
+  margin-top: -160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+#s04-stage { position: relative; width: 1520px; height: 700px; margin-top: 12px; }
+#s04-node1 { position: absolute; left: 620px; top: 8px; width: 280px; }
+#s04-trace1 { position: absolute; left: 732px; top: 88px; }
+#s04-node2 { position: absolute; left: 480px; top: 156px; width: 560px; }
+#s04-trace2 { position: absolute; left: 732px; top: 360px; }
+#s04-node3 {
+  position: absolute; left: 535px; top: 458px; width: 450px; height: 56px;
+  border-radius: 12px; background: #FFFFFF;
+  border: 1.5px solid var(--hairline-strong);
+  display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 22px;
+}
+#s04-branch { position: absolute; left: 985px; top: 465px; }
+#s04-node4 {
+  position: absolute; left: 1116px; top: 432px; width: 388px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--hairline-strong);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+#s04-left-meta {
+  position: absolute; left: 42px; top: 186px; width: 340px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.s04-draft-line { display: flex; align-items: baseline; gap: 11px; font-size: 14px; line-height: 1.66; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S05: FULL-BLEED PERPLEXITY/GEMINI AUDIT & HAIRLINE LEDGER (ZERO BOXES!)
+═══════════════════════════════════════════════════════════════════════════ */
+#scene-s05_visibility_gaps {
+  background: #FFFFFF;
+}
+#s05-cam {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.s05-topbar {
+  height: 118px;
+  padding: 0 80px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.s05-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 880px 1fr;
+}
+.s05-left {
+  padding: 46px 72px 46px 80px;
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.s05-engine-strip {
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #F8F8F7;
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s05-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.s05-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.s05-bar-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s05-brand-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.s05-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #EFEFED;
+  overflow: hidden;
+}
+.s05-fill { height: 100%; border-radius: 999px; }
+
+.s05-right {
+  padding: 46px 80px 46px 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.s05-ledger-row {
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  border-radius: 12px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S06: FULL-SCREEN REAL CITEMERIT DASHBOARD SHELL (ZERO FLOATING SHADOW BOXES!)
+═══════════════════════════════════════════════════════════════════════════ */
+#scene-s06_readiness_plan {
+  background: #FFFFFF;
+}
+#s06-cam {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+  grid-template-columns: 268px 1fr;
+  transform-origin: 48% 50%;
+  will-change: transform;
+}
+.cm-app-sidebar {
+  background: #F7F7F5;
+  border-right: 1px solid var(--hairline);
+  padding: 34px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.cm-app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cm-nav-row {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--slate);
+}
+.cm-nav-row--active {
+  background: #FFFFFF;
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid var(--hairline);
+}
+.s06-main {
+  display: flex;
+  flex-direction: column;
+}
+.s06-topbar {
+  height: 112px;
+  padding: 0 64px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.s06-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 540px 1fr;
+}
+.s06-left-audit {
+  padding: 48px 54px;
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.s06-check-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.s06-check-row {
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16.5px;
+  font-weight: 500;
+}
+.s06-right-plan {
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s06-plan-row {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s06-seg {
+  position: relative;
+  display: inline-flex;
+  background: var(--stone);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+}
+#s06-seg-thumb {
+  position: absolute;
+  top: 4px; left: 4px;
+  width: 78px; height: 34px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+}
+.s06-seg-opt {
+  position: relative; z-index: 2;
+  width: 78px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14.5px; font-weight: 600; color: var(--slate);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S07: SLOW PIXELATED TOP DITHER (0..220px TEXT-FREE!) + CLEAN STUDIO BELOW
+═══════════════════════════════════════════════════════════════════════════ */
+#s07-lower-stage {
+  position: absolute;
+  top: 265px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--hairline);
+  padding: 44px 140px 44px 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+#s07-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: #F3F3F1;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+}
+#s07-dock-pill {
+  position: absolute;
+  top: 6px; left: 6px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.s07-dock-tab {
+  position: relative; z-index: 2;
+  height: 46px; padding: 0 26px;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 17px; font-weight: 600; color: var(--slate);
+  white-space: nowrap;
+}
+/* Full-width flat editorial editor (NO shadowed card!) */
+#s07-editor {
+  position: relative;
+  width: 100%;
+  max-width: 1520px;
+  flex: 1;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  overflow: hidden;
+}
+.s07-panel-view {
+  position: absolute;
+  inset: 30px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity, filter;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S08: FULL-BLEED PROOF CURVE + HAIRLINE MONDAY DIGEST PANE (ZERO SHADOW BOX!)
+═══════════════════════════════════════════════════════════════════════════ */
+#scene-s08_proof_digest {
+  background: #FFFFFF;
+}
+#s08-layout {
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+}
+.s08-topbar {
+  height: 124px;
+  padding: 0 80px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.s08-body {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+#s08-chart-zone {
+  flex: 1;
+  padding: 46px 64px 44px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-origin: 0% 50%;
+  will-change: transform;
+}
+#s08-digest-pane {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 590px;
+  background: #F8F8F6;
+  border-left: 1px solid var(--hairline-strong);
+  padding: 58px 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S09: KEPT APPHUB ROUTER + FLAT V1-V3 STRIP (BOTTOM DITHER 20% TEXT-FREE!)
+═══════════════════════════════════════════════════════════════════════════ */
+#s09-upper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 840px;
+  padding: 44px 120px 26px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+#s09-router-stage {
+  position: relative;
+  width: 1580px;
+  height: 356px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid var(--hairline-strong);
+  overflow: hidden;
+}
+.s09-dot-bg {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(20,20,22,0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 76% 74% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 42%, #000 35%, transparent 100%);
+}
+.s09-node {
+  position: absolute; top: 136px;
+  width: 78px; height: 78px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: -39px; margin-top: -39px;
+}
+.s09-node--core {
+  width: 106px; height: 106px; border-radius: 22px;
+  margin-left: -53px; margin-top: -53px;
+}
+.s09-deck {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  width: 680px; height: 54px; border-radius: 12px;
+  background: #F6F6F5; border: 1px solid var(--hairline);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+}
+/* Flat 4-Column Hairline Architectural Roadmap Strip (NO 4 shadowed boxes!) */
+#s09-roadmap-strip {
+  width: 1580px;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+}
+.s09-rm-col {
+  padding: 24px 26px;
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 224px;
+}
+.s09-rm-col:last-child { border-right: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   S10: SLOW PIXELATED TOP DITHER (0..240px TEXT-FREE!) + HERO CLOSING BELOW
+═══════════════════════════════════════════════════════════════════════════ */
+#s10-lower {
+  position: absolute;
+  top: 270px;
+  left: 0;
+  right: 0;
+  bottom: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#s10-phase-a {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+#s10-wm-a {
+  font-size: 138px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ink);
+}
+#s10-phase-b {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+#s10-domain {
+  font-size: 114px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--ink);
+}
+#s10-eclipse {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
+  pointer-events: none; z-index: 4;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Slow Chunky Pixelated Ordered-Bayer WebGL Dither Layer -->
+  <canvas id="dither-canvas" width="1920" height="1080"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S01: 4 FULL-SCREEN CINEMATIC BEATS (Google -> ChatGPT -> 0/17 -> Full Chat)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s01_problem" class="scene">
+    <!-- BEAT 1A: REAL FULL-SCREEN GOOGLE SEARCH UI (3D PANNED CAMERA!) -->
+    <div id="s01-google" class="s01-beat">
+      <div id="s01-google-cam">
+        <div class="g-topbar">
+          <div class="g-wordmark">
+            <span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span>
+          </div>
+          <div class="g-search-pill">
+            <span>animated icon library react</span>
+            <span style="display:inline-flex;align-items:center;gap:16px;color:#5F6368;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span style="width:1px;height:24px;background:#DFE1E5;"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#4285F4" stroke-width="2.2"/><path d="M20 20L16.2 16.2" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="g-tabs">
+          <span class="g-tab--active">All</span>
+          <span>Images</span>
+          <span>Videos</span>
+          <span>News</span>
+          <span>Shopping</span>
+        </div>
+        <div class="g-results">
+          <div style="font-size:15.5px;color:#70757A;margin-bottom:-14px;">About 1,420,000 results (0.31 seconds)</div>
+
+          <div class="g-res-item g-rank-highlight">
+            <div class="g-res-top">
+              <span class="g-fav" style="background:var(--accent-soft);border-color:rgba(232,93,38,0.3);font-weight:700;color:var(--accent);font-size:15px;">S</span>
+              <div>
+                <div style="font-size:16.5px;font-weight:600;color:#202124;">Snapicon</div>
+                <div class="mono" style="font-size:14px;color:#4D5156;">https://snapicon.dev › animated-icons</div>
+              </div>
+              <span class="cm-pill cm-pill--green mono" style="margin-left:auto;font-weight:700;">#1 Organic Rank on Google</span>
+            </div>
+            <div class="g-res-title">Snapicon — Animated Icon Library for React &amp; Next.js</div>
+            <div class="g-res-desc">Production-ready SVG motion icons built for React, Next.js, and Tailwind. Zero runtime bloat, crisp micro-interactions, one-time founder license.</div>
+          </div>
+
+          <div class="g-res-item" style="opacity:0.65;">
+            <div class="g-res-top">
+              <span class="g-fav"><span class="ic-wrap" data-icon="lucide" data-size="18" data-pfx="g01lc"></span></span>
+              <div>
+                <div style="font-size:16px;font-weight:600;color:#202124;">lucide-animated</div>
+                <div class="mono" style="font-size:13.5px;color:#4D5156;">https://lucide-animated.com</div>
+              </div>
+            </div>
+            <div class="g-res-title">lucide-animated — Open source animated icons</div>
+            <div class="g-res-desc">Copy-paste animated React icon components built on Lucide and Framer Motion.</div>
+          </div>
+
+          <div class="g-res-item" style="opacity:0.55;">
+            <div class="g-res-top">
+              <span class="g-fav"><span class="ic-wrap" data-icon="lordicon" data-size="18" data-pfx="g01ld"></span></span>
+              <div>
+                <div style="font-size:16px;font-weight:600;color:#202124;">Lordicon</div>
+                <div class="mono" style="font-size:13.5px;color:#4D5156;">https://lordicon.com</div>
+              </div>
+            </div>
+            <div class="g-res-title">Lordicon — Animated Icons Library</div>
+            <div class="g-res-desc">Explore thousands of animated vector icons for web apps and presentations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 1B: REAL FULL-SCREEN CHATGPT UI (3D MACRO PAN + REAL BRAND ICONS!) -->
+    <div id="s01-chatgpt" class="s01-beat" style="opacity:0;">
+      <div id="s01-cgpt-cam">
+        <div class="cg-sidebar">
+          <div style="display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;">
+            <span class="ic-wrap" data-icon="openai" data-size="24" data-pfx="cg01sb"></span>
+            <span>ChatGPT</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="mono" style="font-size:12px;color:var(--muted);padding:0 14px 4px;">Today</div>
+            <div class="cg-nav-item cg-nav-item--active">Animated icon library Next.js</div>
+            <div class="cg-nav-item">Compare React UI motion kits</div>
+            <div class="cg-nav-item">Best SVG icons for SaaS</div>
+          </div>
+        </div>
+
+        <div class="cg-main">
+          <div class="cg-header">
+            <div style="display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;">
+              <span>ChatGPT 4o</span>
+              <span class="cm-pill cm-pill--neutral" style="font-size:13px;"><span class="ic-wrap" data-icon="perplexity" data-size="14" data-pfx="cg01px"></span>Web Search On</span>
+            </div>
+            <span class="mono" style="font-size:14px;color:var(--slate);">Live Buyer Query</span>
+          </div>
+
+          <div class="cg-thread">
+            <div class="cg-user-msg">What is the best animated icon library for a Next.js app?</div>
+
+            <div class="cg-ai-row">
+              <div class="cg-ai-av"><span class="ic-wrap" data-icon="openai" data-size="22" data-pfx="cg01ai"></span></div>
+              <div class="cg-ai-body">
+                <div style="font-size:22px;line-height:1.5;color:#1F2024;">Here are the top animated icon libraries developers recommend most for React &amp; Next.js:</div>
+
+                <div id="s01-cg-r0" class="cg-rival-row">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <span class="ic-wrap" data-icon="lordicon" data-size="30" data-pfx="cg01r0"></span>
+                    <div>
+                      <div style="font-size:21px;font-weight:700;">1. Lordicon</div>
+                      <div style="font-size:16px;color:var(--slate);">Largest curated animated icon catalog with Lottie &amp; React triggers.</div>
+                    </div>
+                  </div>
+                  <span class="cg-cite-chip">uithings.com</span>
+                </div>
+
+                <div id="s01-cg-r1" class="cg-rival-row">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <span class="ic-wrap" data-icon="lucide" data-size="30" data-pfx="cg01r1"></span>
+                    <div>
+                      <div style="font-size:21px;font-weight:700;">2. lucide-animated</div>
+                      <div style="font-size:16px;color:var(--slate);">Lightweight copy-paste motion icons discussed widely in Next.js threads.</div>
+                    </div>
+                  </div>
+                  <span class="cg-cite-chip" style="display:inline-flex;align-items:center;gap:6px;"><span class="ic-wrap" data-icon="reddit" data-size="14" data-pfx="cg01rd"></span>r/reactjs</span>
+                </div>
+
+                <div id="s01-cg-r2" class="cg-rival-row">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <span class="ic-wrap" data-icon="lottie" data-size="30" data-pfx="cg01r2"></span>
+                    <div>
+                      <div style="font-size:21px;font-weight:700;">3. LottieFiles</div>
+                      <div style="font-size:16px;color:var(--slate);">Cross-platform JSON motion assets with tiny web player bundles.</div>
+                    </div>
+                  </div>
+                  <span class="cg-cite-chip">unicornicons.com</span>
+                </div>
+
+                <div id="s01-cg-r3" class="cg-rival-row">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <span class="ic-wrap" data-icon="rive" data-size="30" data-pfx="cg01r3"></span>
+                    <div>
+                      <div style="font-size:21px;font-weight:700;">4. Rive</div>
+                      <div style="font-size:16px;color:var(--slate);">State-machine interactive vector animations for web &amp; mobile.</div>
+                    </div>
+                  </div>
+                  <span class="cg-cite-chip">dev.to</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 1C: MONUMENTAL 240px KINETIC "0 / 17" BIG-FONT INTERCUT -->
+    <div id="s01-zero-flash" class="s01-beat" style="opacity:0;">
+      <div id="s01-zf-num" class="s01-zero-huge mono tabular">
+        <span style="color:var(--accent);">0</span>
+        <span style="color:rgba(255,255,255,0.28);font-weight:400;">/</span>
+        <span>17</span>
+      </div>
+      <div id="s01-zf-sub" class="s01-zero-sub">AI answers named your product</div>
+      <div id="s01-zf-icons" class="s01-zero-icons">
+        <span class="ic-wrap" style="color:#FFFFFF;" data-icon="openai" data-size="38" data-pfx="zf01oa"></span>
+        <span class="ic-wrap" data-icon="perplexity" data-size="38" data-pfx="zf01px"></span>
+        <span class="ic-wrap" data-icon="gemini" data-size="38" data-pfx="zf01gm"></span>
+        <span class="ic-wrap" data-icon="claude" data-size="38" data-pfx="zf01cl"></span>
+      </div>
+    </div>
+
+    <!-- BEAT 1D: FULL-SCREEN EDGE-TO-EDGE GROUP CHAT (1920x1080 — ZERO BOX, ZERO SHADOW!) -->
+    <div id="s01-fullchat" class="s01-beat" style="opacity:0;">
+      <div id="s01-fc-cam">
+        <div class="fc-topbar">
+          <div style="display:flex;align-items:center;gap:20px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 18L5 12L11 6" stroke="#141416" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <div style="font-size:26px;font-weight:700;letter-spacing:-0.025em;">Founders Growth</div>
+              <div class="mono" style="font-size:13.5px;color:var(--slate);">Maya · Liam · Vikas · 3 online</div>
+            </div>
+          </div>
+          <div class="fc-av-stack">
+            <img src="./avatars/maya.jpg" alt="Maya" />
+            <img src="./avatars/liam.jpg" alt="Liam" />
+            <img src="./avatars/vikas.jpg" alt="Vikas" style="border-color:var(--accent);" />
+          </div>
+        </div>
+
+        <div class="fc-feed">
+          <div id="fc-t-maya" class="fc-turn fc-turn--right">
+            <div class="fc-meta mono"><span>10:21 AM</span><span style="font-weight:700;color:var(--ink);">@maya</span></div>
+            <div class="fc-row">
+              <div class="fc-bub fc-bub--maya">We rank top 3 on Google — yet signups dropped again this month.</div>
+              <img class="fc-av" src="./avatars/maya.jpg" alt="Maya" />
+            </div>
+          </div>
+
+          <div id="fc-t-liam" class="fc-turn fc-turn--left">
+            <div class="fc-meta mono"><span style="font-weight:700;color:var(--ink);">@liam</span><span>10:22 AM</span></div>
+            <div class="fc-row">
+              <img class="fc-av" src="./avatars/liam.jpg" alt="Liam" />
+              <div class="fc-bub fc-bub--liam" style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span>Asked</span>
+                <span class="ic-wrap" data-icon="openai" data-size="28" data-pfx="fc01oa"></span>
+                <span>&amp;</span>
+                <span class="ic-wrap" data-icon="perplexity" data-size="28" data-pfx="fc01px"></span>
+                <span>—</span>
+                <strong style="color:var(--red-ink);">0 of 17 answers</strong>
+                <span>named us.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="fc-t-vikas" class="fc-turn fc-turn--left">
+            <div class="fc-meta mono">
+              <span style="font-weight:700;color:var(--ink);">@vikas</span>
+              <span class="cm-pill cm-pill--orange" style="padding:3px 10px;font-size:12px;font-weight:600;">Founder</span>
+              <span>10:23 AM</span>
+            </div>
+            <div class="fc-row">
+              <img class="fc-av fc-av--founder" src="./avatars/vikas.jpg" alt="Vikas" />
+              <div class="fc-bub fc-bub--vikas">Buyers stopped scrolling ten blue links. AI only cites what it trusts.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-composer">
+          <span>Message Founders Growth…</span>
+          <span class="cm-pill cm-pill--orange mono" style="font-size:13.5px;font-weight:600;">Introducing CiteMerit →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S02: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + CLEAN WHITE BRAND HERO BELOW
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s02_brand_hero" class="scene">
+    <div id="s02-lower-stage">
+      <div id="s02-brand-row">
+        <div id="s02-mark-wrap">
+          <svg width="154" height="72" viewBox="0 0 222 102" fill="none">
+            <path id="s02-brand-stroke" d="" stroke="#E85D26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path id="s02-brand-fill" d="" fill="#E85D26" opacity="0" />
+          </svg>
+        </div>
+        <div id="s02-wordmark-clip">
+          <div id="s02-wordmark">CiteMerit</div>
+        </div>
+      </div>
+
+      <div id="s02-k-row" class="s02-k-line">
+        <span>Get recommended first in</span>
+        <div id="s02-drum-viewport">
+          <div id="s02-es-0" class="s02-eng-slot"><span class="ic-wrap" data-icon="openai" data-size="38" data-pfx="s02oa"></span><span>ChatGPT</span></div>
+          <div id="s02-es-1" class="s02-eng-slot"><span class="ic-wrap" data-icon="perplexity" data-size="38" data-pfx="s02px"></span><span>Perplexity</span></div>
+          <div id="s02-es-2" class="s02-eng-slot"><span class="ic-wrap" data-icon="gemini" data-size="38" data-pfx="s02gm"></span><span>Gemini</span></div>
+          <div id="s02-es-3" class="s02-eng-slot"><span class="ic-wrap" data-icon="claude" data-size="38" data-pfx="s02cl"></span><span>Claude</span></div>
+        </div>
+      </div>
+
+      <div id="s02-url-bar">
+        <div class="mono" style="font-size:21px;color:var(--ink);display:flex;align-items:center;">
+          <span style="color:var(--muted);">https://</span><span id="s02-typed-url" style="font-weight:600;"></span><span id="s02-url-caret" class="caret"></span>
+        </div>
+        <div id="s02-cta-btn" class="cm-btn" style="height:56px;padding:0 26px;">
+          <span>Get early access</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s02-cursor" class="ui-cursor">
+      <div class="ui-cursor-ring"></div>
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><path d="M5 3L23 13.5L14.5 15.8L11 24L5 3Z" fill="#141416" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S03: 30-SECOND SMART ONBOARDING (KEPT & ELEVATED — ZERO DROP SHADOWS!)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s03_onboarding" class="scene">
+    <div id="s03-cam">
+      <div id="s03-steps-bar">
+        <div id="s03-step-thumb" style="width:192px;"></div>
+        <div id="s03-st-0" class="s03-step-item"><span class="mono" style="font-size:13.5px;opacity:0.65;">01</span><span>Domain</span></div>
+        <div id="s03-st-1" class="s03-step-item"><span class="mono" style="font-size:13.5px;opacity:0.65;">02</span><span>Strategy</span></div>
+        <div id="s03-st-2" class="s03-step-item"><span class="mono" style="font-size:13.5px;opacity:0.65;">03</span><span>Alerts</span></div>
+      </div>
+
+      <div id="s03-head" class="ed-h" style="font-size:70px;"></div>
+
+      <div id="s03-plate-wrap" class="cm-housing">
+        <span class="cm-ch tl"></span><span class="cm-ch tr"></span><span class="cm-ch bl"></span><span class="cm-ch br"></span>
+        <div class="cm-metal-plate s03-plate-inner">
+          <span class="cm-screw tl"></span><span class="cm-screw tr"></span><span class="cm-screw bl"></span><span class="cm-screw br"></span>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span id="s03-dot" style="width:12px;height:12px;border-radius:50%;background:var(--accent);"></span>
+              <span id="s03-status" style="font-size:23px;font-weight:600;letter-spacing:-0.02em;"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;">
+              <span class="mono" style="font-size:16px;color:var(--slate);">snapicon.dev</span>
+              <span id="s03-pct" class="mono tabular" style="font-size:25px;font-weight:700;">0%</span>
+            </div>
+          </div>
+
+          <div class="s03-led-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="mono" style="font-size:15px;color:var(--accent-ink);font-weight:600;">Extracting ICP, rivals &amp; buyer prompts</span>
+              <div style="display:flex;gap:10px;">
+                <span class="cm-pill cm-pill--neutral"><span class="ic-wrap" data-icon="openai" data-size="16" data-pfx="s03oa"></span>OpenAI</span>
+                <span class="cm-pill cm-pill--neutral"><span class="ic-wrap" data-icon="perplexity" data-size="16" data-pfx="s03px"></span>Perplexity</span>
+                <span class="cm-pill cm-pill--neutral"><span class="ic-wrap" data-icon="gemini" data-size="16" data-pfx="s03gm"></span>Gemini</span>
+              </div>
+            </div>
+            <div id="s03-leds" class="s03-led-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s03-spec-strip">
+        <div id="s03-ex-0" class="s03-spec-cell">
+          <span class="mono" style="font-size:12.5px;color:var(--slate);">PRODUCT &amp; ICP</span>
+          <div style="font-size:21px;font-weight:600;">Animated React Icon Library</div>
+          <div style="font-size:15px;color:var(--slate);">Home &amp; /pricing parsed automatically</div>
+        </div>
+        <div id="s03-ex-1" class="s03-spec-cell">
+          <span class="mono" style="font-size:12.5px;color:var(--slate);">COMPETITORS MAPPED</span>
+          <div style="display:flex;align-items:center;gap:14px;padding-top:4px;">
+            <span class="ic-wrap" data-icon="lordicon" data-size="28" data-pfx="s03ld"></span>
+            <span class="ic-wrap" data-icon="lucide" data-size="28" data-pfx="s03lc"></span>
+            <span class="ic-wrap" data-icon="lottie" data-size="28" data-pfx="s03lt"></span>
+            <span class="ic-wrap" data-icon="rive" data-size="28" data-pfx="s03rv"></span>
+            <span class="mono" style="font-size:14px;color:var(--slate);">+3 rivals</span>
+          </div>
+          <div style="font-size:15px;color:var(--slate);">Auto-detected from live AI citations</div>
+        </div>
+        <div id="s03-ex-2" class="s03-spec-cell">
+          <span class="mono" style="font-size:12.5px;color:var(--slate);">BUYER QUESTIONS READY</span>
+          <div style="font-size:21px;font-weight:600;">10 high-intent prompts</div>
+          <div style="font-size:15px;color:var(--slate);">30 live answers queued · Weekly cadence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S04: CITATION WORKFLOW (CARD FIRST -> PATH SECOND; BOTTOM DITHER CLEAR!)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s04_flowchart" class="scene">
+    <div id="s04-blueprint">
+      <div class="s04-bp-col"></div><div class="s04-bp-col"></div><div class="s04-bp-col"></div><div class="s04-bp-col"></div><div></div>
+    </div>
+
+    <div id="s04-cam">
+      <div id="s04-title" class="ed-h" style="font-size:56px;"></div>
+
+      <div id="s04-stage">
+        <div id="s04-left-meta">
+          <div style="padding:18px 20px;background:#FFFFFF;border:1px solid var(--hairline-strong);border-radius:14px;display:flex;flex-direction:column;gap:10px;">
+            <span class="mono" style="font-size:12px;color:var(--slate);">AI CITATION ENGINE</span>
+            <div id="s04-live-lbl" style="font-size:17px;font-weight:600;">Sources checked · 30 URLs</div>
+            <div style="display:flex;align-items:center;gap:12px;padding-top:2px;">
+              <span class="ic-wrap" data-icon="openai" data-size="22" data-pfx="s04mo"></span>
+              <span class="ic-wrap" data-icon="perplexity" data-size="22" data-pfx="s04mp"></span>
+              <span class="ic-wrap" data-icon="gemini" data-size="22" data-pfx="s04mg"></span>
+              <span class="ic-wrap" data-icon="reddit" data-size="22" data-pfx="s04mr"></span>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#FFFFFF;border:1px solid var(--hairline-strong);border-radius:14px;display:flex;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:12.5px;color:var(--slate);">HUMAN REVIEW</span>
+            <span class="cm-pill cm-pill--green" style="font-size:13px;">You post it</span>
+          </div>
+        </div>
+
+        <!-- Node 1 -->
+        <div id="s04-node1" class="cm-housing" style="padding:7px;">
+          <span class="cm-ch tl" style="width:7px;height:7px;"></span><span class="cm-ch tr" style="width:7px;height:7px;"></span>
+          <span class="cm-ch bl" style="width:7px;height:7px;"></span><span class="cm-ch br" style="width:7px;height:7px;"></span>
+          <div class="cm-metal-plate" style="height:60px;display:flex;align-items:center;justify-content:center;gap:12px;">
+            <span class="cm-screw tl" style="top:5px;left:5px;width:6px;height:6px;"></span>
+            <span class="cm-screw tr" style="top:5px;right:5px;width:6px;height:6px;"></span>
+            <span class="cm-screw bl" style="bottom:5px;left:5px;width:6px;height:6px;"></span>
+            <span class="cm-screw br" style="bottom:5px;right:5px;width:6px;height:6px;"></span>
+            <span id="s04-n1-ic-0" style="display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:600;"><span class="ic-wrap" data-icon="openai" data-size="22" data-pfx="s04oa"></span>ChatGPT</span>
+            <span id="s04-n1-ic-1" style="display:none;align-items:center;gap:10px;font-size:19px;font-weight:600;"><span class="ic-wrap" data-icon="perplexity" data-size="22" data-pfx="s04px"></span>Perplexity</span>
+          </div>
+        </div>
+
+        <!-- Path 1 -->
+        <svg id="s04-trace1" width="56" height="68" viewBox="0 0 56 68" fill="none" style="overflow:visible;">
+          <path id="s04-p1-l" d="M 16 0 V 20 Q 16 30 8 34 Q 2 38 2 48 V 68" stroke="rgba(20,20,22,0.16)" stroke-width="1.6" opacity="0" />
+          <path id="s04-p1-c" d="M 28 0 V 68" stroke="rgba(20,20,22,0.28)" stroke-width="2" opacity="0" />
+          <path id="s04-p1-r" d="M 40 0 V 20 Q 40 30 48 34 Q 54 38 54 48 V 68" stroke="rgba(20,20,22,0.16)" stroke-width="1.6" opacity="0" />
+          <g id="s04-beam-1c"></g><g id="s04-beam-1r"></g>
+        </svg>
+
+        <!-- Node 2 -->
+        <div id="s04-node2" class="cm-housing">
+          <span class="cm-ch tl"></span><span class="cm-ch tr"></span><span class="cm-ch bl"></span><span class="cm-ch br"></span>
+          <div class="cm-metal-plate" style="padding:22px 26px;display:flex;flex-direction:column;gap:13px;">
+            <span class="cm-screw tl"></span><span class="cm-screw tr"></span><span class="cm-screw bl"></span><span class="cm-screw br"></span>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="ic-wrap" data-icon="reddit" data-size="32" data-pfx="s04rd"></span>
+                <div>
+                  <div style="font-size:18px;font-weight:600;">r/reactjs cited thread</div>
+                  <div style="font-size:14px;color:var(--slate);">AI cites it · Rivals listed, you're missing</div>
+                </div>
+              </div>
+              <span class="cm-pill cm-pill--orange mono" style="font-size:13px;font-weight:600;">GAP FOUND</span>
+            </div>
+            <div style="background:#FFFFFF;border:1px solid var(--hairline);border-radius:10px;padding:12px 15px;font-size:16px;font-weight:500;">
+              “What is the best animated icon library for a Next.js app?”
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:14px;">
+              <span style="display:inline-flex;align-items:center;gap:10px;">
+                <span class="mono" style="color:var(--slate);">Rivals cited:</span>
+                <span class="ic-wrap" data-icon="lordicon" data-size="18" data-pfx="s04ld"></span>
+                <span class="ic-wrap" data-icon="lucide" data-size="18" data-pfx="s04lc"></span>
+                <span class="ic-wrap" data-icon="rive" data-size="18" data-pfx="s04rv"></span>
+              </span>
+              <span style="font-weight:600;color:var(--accent);">Next → Honest reply</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Path 2 -->
+        <svg id="s04-trace2" width="56" height="100" viewBox="0 0 56 100" fill="none" style="overflow:visible;">
+          <path id="s04-p2-l" d="M 16 0 V 32 Q 16 44 8 50 Q 2 56 2 68 V 100" stroke="rgba(20,20,22,0.16)" stroke-width="1.6" opacity="0" />
+          <path id="s04-p2-c" d="M 28 0 V 100" stroke="rgba(20,20,22,0.28)" stroke-width="2" opacity="0" />
+          <path id="s04-p2-r" d="M 40 0 V 32 Q 40 44 48 50 Q 54 56 54 68 V 100" stroke="rgba(20,20,22,0.16)" stroke-width="1.6" opacity="0" />
+          <g id="s04-beam-2c"></g><g id="s04-beam-2l"></g>
+        </svg>
+
+        <!-- Node 3 -->
+        <div id="s04-node3">
+          <span class="cm-pill cm-pill--green" style="padding:5px 10px;font-size:13.5px;">✓ Verified</span>
+          <span class="mono" style="font-size:15px;font-weight:500;">Check subreddit rules first</span>
+        </div>
+
+        <!-- Path 3 S-Curve -->
+        <svg id="s04-branch" width="131" height="86" viewBox="0 0 131 86" fill="none" style="overflow:visible;">
+          <path id="s04-p3-g" d="M 0 26 H 44 Q 62 26 67 44 L 72 56 Q 78 72 96 72 H 131" stroke="rgba(20,20,22,0.12)" stroke-width="1.5" opacity="0" />
+          <path id="s04-p3-b" d="M 0 19 H 48 Q 66 19 71 37 L 76 49 Q 82 65 100 65 H 131" stroke="rgba(20,20,22,0.28)" stroke-width="2.1" opacity="0" />
+          <g id="s04-beam-3b"></g>
+        </svg>
+
+        <!-- Node 4 (Flat Hairline — ZERO Drop Shadow!) -->
+        <div id="s04-node4">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div id="s04-dl-0" class="s04-draft-line mono"><span style="color:var(--muted);">1</span><span style="color:var(--accent);font-weight:600;">your reply: ready to edit</span></div>
+            <div id="s04-dl-1" class="s04-draft-line mono"><span style="color:var(--muted);">2</span><span style="color:var(--ink);">Founder here, so I'm biased.</span></div>
+            <div id="s04-dl-2" class="s04-draft-line mono"><span style="color:var(--muted);">3</span><span>Built <span style="background:var(--accent-soft);color:var(--accent-ink);padding:1px 6px;border-radius:4px;font-weight:600;">Snapicon</span> for React.</span></div>
+            <div id="s04-dl-3" class="s04-draft-line mono"><span style="color:var(--muted);">4</span><span style="color:var(--green-ink);">Honest disclosure · zero spam</span></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--hairline);">
+            <span style="font-size:14px;color:var(--slate);">You review &amp; post</span>
+            <div id="s04-copy-btn" class="cm-btn cm-btn--sm">
+              <span id="s04-copy-lbl">Copy draft</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s04-cursor" class="ui-cursor">
+      <div class="ui-cursor-ring"></div>
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><path d="M5 3L23 13.5L14.5 15.8L11 24L5 3Z" fill="#141416" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S05: FULL-BLEED PERPLEXITY/GEMINI AUDIT + BRAND ICONS + HAIRLINE LEDGER
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s05_visibility_gaps" class="scene">
+    <div id="s05-cam">
+      <div class="s05-topbar">
+        <div id="s05-head" class="ed-h" style="font-size:48px;"></div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="cm-pill cm-pill--neutral" style="padding:9px 16px;font-size:15px;"><span class="ic-wrap" data-icon="openai" data-size="18" data-pfx="s05to"></span><span class="mono">0/5</span></span>
+          <span class="cm-pill cm-pill--neutral" style="padding:9px 16px;font-size:15px;"><span class="ic-wrap" data-icon="perplexity" data-size="18" data-pfx="s05tp"></span><span class="mono">0/6</span></span>
+          <span class="cm-pill cm-pill--neutral" style="padding:9px 16px;font-size:15px;"><span class="ic-wrap" data-icon="gemini" data-size="18" data-pfx="s05tg"></span><span class="mono">0/6</span></span>
+          <span class="cm-pill cm-pill--orange mono" style="padding:9px 16px;font-size:15px;font-weight:600;">30 cited · 0 list you</span>
+        </div>
+      </div>
+
+      <div class="s05-body">
+        <div class="s05-left">
+          <!-- Authentic Live Gemini + Perplexity Answer Snippet -->
+          <div class="s05-engine-strip">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="ic-wrap" data-icon="gemini" data-size="22" data-pfx="s05gm"></span>
+                <span style="font-size:17px;font-weight:600;">Gemini &amp;</span>
+                <span class="ic-wrap" data-icon="perplexity" data-size="20" data-pfx="s05px"></span>
+                <span style="font-size:17px;font-weight:600;">Perplexity live answers</span>
+              </div>
+              <span class="mono" style="font-size:13px;color:var(--slate);">17 buyer prompts</span>
+            </div>
+            <div style="font-size:16.5px;color:var(--slate);line-height:1.45;">
+              “For Next.js animated icons, top cited picks are <strong>Lordicon</strong>, <strong>lucide-animated</strong>, <strong>LottieFiles</strong>, and <strong>Rive</strong> based on community &amp; roundup sources.”
+            </div>
+          </div>
+
+          <!-- Frameless Share-of-Voice Leaderboard with REAL BRAND ICONS -->
+          <div class="s05-bars-list">
+            <div class="mono" style="font-size:13px;color:var(--slate);letter-spacing:0.06em;">SHARE OF VOICE · WHO AI NAMES INSTEAD</div>
+
+            <div id="s05-bi-0" class="s05-bar-row">
+              <div class="s05-bar-hdr">
+                <span class="s05-brand-cell"><span class="ic-wrap" data-icon="lordicon" data-size="28" data-pfx="s05b0"></span>Lordicon</span>
+                <span id="s05-bv-0" class="mono tabular" style="font-size:22px;font-weight:700;color:var(--accent);">0%</span>
+              </div>
+              <div class="s05-track"><div id="s05-bar-0" class="s05-fill" style="width:0%;background:var(--accent);"></div></div>
+            </div>
+
+            <div id="s05-bi-1" class="s05-bar-row">
+              <div class="s05-bar-hdr">
+                <span class="s05-brand-cell"><span class="ic-wrap" data-icon="lucide" data-size="28" data-pfx="s05b1"></span>lucide-animated</span>
+                <span id="s05-bv-1" class="mono tabular" style="font-size:22px;font-weight:600;color:var(--slate);">0%</span>
+              </div>
+              <div class="s05-track"><div id="s05-bar-1" class="s05-fill" style="width:0%;background:var(--ink);"></div></div>
+            </div>
+
+            <div id="s05-bi-2" class="s05-bar-row">
+              <div class="s05-bar-hdr">
+                <span class="s05-brand-cell"><span class="ic-wrap" data-icon="lottie" data-size="28" data-pfx="s05b2"></span>LottieFiles</span>
+                <span id="s05-bv-2" class="mono tabular" style="font-size:22px;font-weight:600;color:var(--slate);">0%</span>
+              </div>
+              <div class="s05-track"><div id="s05-bar-2" class="s05-fill" style="width:0%;background:var(--ink);"></div></div>
+            </div>
+
+            <div id="s05-bi-3" class="s05-bar-row">
+              <div class="s05-bar-hdr">
+                <span class="s05-brand-cell"><span class="ic-wrap" data-icon="rive" data-size="28" data-pfx="s05b3"></span>Rive</span>
+                <span id="s05-bv-3" class="mono tabular" style="font-size:22px;font-weight:600;color:var(--slate);">0%</span>
+              </div>
+              <div class="s05-track"><div id="s05-bar-3" class="s05-fill" style="width:0%;background:var(--ink);"></div></div>
+            </div>
+
+            <div id="s05-bi-4" class="s05-bar-row">
+              <div class="s05-bar-hdr">
+                <span class="s05-brand-cell" style="color:var(--red-ink);"><span style="width:28px;height:28px;border-radius:8px;background:var(--red-bg);border:1px solid rgba(196,43,28,0.25);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;">S</span>Your Brand (Baseline)</span>
+                <span class="mono tabular" style="font-size:22px;font-weight:700;color:var(--red-ink);">0%</span>
+              </div>
+              <div class="s05-track"><div class="s05-fill" style="width:2.5%;background:var(--red-ink);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Half: Full-Bleed Hairline Source Gaps Ledger (ZERO Shadowed Boxes!) -->
+        <div class="s05-right">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:0 24px 16px;border-bottom:1px solid var(--hairline);">
+            <span class="mono" style="font-size:13.5px;font-weight:600;color:var(--slate);letter-spacing:0.06em;">HIGHEST-IMPACT SOURCE GAPS</span>
+            <span class="mono" style="font-size:13.5px;color:var(--slate);">RANKED BY CITATION WEIGHT</span>
+          </div>
+
+          <div id="s05-lr-0" class="s05-ledger-row" style="background:#FFF8F5;">
+            <span class="mono" style="font-size:22px;font-weight:700;color:var(--accent);">01</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;">uithings.com/animated-icon-libraries</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:15px;color:var(--slate);">
+                <span class="ic-wrap" data-icon="openai" data-size="16" data-pfx="s05l0o"></span>
+                <span class="ic-wrap" data-icon="perplexity" data-size="16" data-pfx="s05l0p"></span>
+                <span class="ic-wrap" data-icon="gemini" data-size="16" data-pfx="s05l0g"></span>
+                <span>Cited 5× · Lists 4 rivals, misses you</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="mono tabular" style="font-size:18px;font-weight:700;color:var(--ink);">98</span>
+              <span class="cm-btn cm-btn--sm">Draft email →</span>
+            </div>
+          </div>
+
+          <div id="s05-lr-1" class="s05-ledger-row">
+            <span class="mono" style="font-size:22px;font-weight:700;color:var(--ink);">02</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;">r/reactjs · Animated icons for Next.js</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:15px;color:var(--slate);">
+                <span class="ic-wrap" data-icon="reddit" data-size="16" data-pfx="s05l1r"></span>
+                <span class="ic-wrap" data-icon="openai" data-size="16" data-pfx="s05l1o"></span>
+                <span class="ic-wrap" data-icon="perplexity" data-size="16" data-pfx="s05l1p"></span>
+                <span>Cited 4× · Open buyer thread</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="mono tabular" style="font-size:18px;font-weight:700;color:var(--slate);">94</span>
+              <span class="cm-btn cm-btn--ghost cm-btn--sm">Draft reply →</span>
+            </div>
+          </div>
+
+          <div id="s05-lr-2" class="s05-ledger-row">
+            <span class="mono" style="font-size:22px;font-weight:700;color:var(--ink);">03</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;">unicornicons.com/best-animated-icons</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:15px;color:var(--slate);">
+                <span class="ic-wrap" data-icon="perplexity" data-size="16" data-pfx="s05l2p"></span>
+                <span class="ic-wrap" data-icon="gemini" data-size="16" data-pfx="s05l2g"></span>
+                <span>Cited 4× · Editorial roundup</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="mono tabular" style="font-size:18px;font-weight:700;color:var(--slate);">91</span>
+              <span class="cm-btn cm-btn--ghost cm-btn--sm">Draft email →</span>
+            </div>
+          </div>
+
+          <div id="s05-lr-3" class="s05-ledger-row" style="border-bottom:none;">
+            <span class="mono" style="font-size:22px;font-weight:700;color:var(--slate);">04</span>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em;">dev.to/react-motion-libraries-2026</div>
+              <div style="display:flex;align-items:center;gap:14px;font-size:15px;color:var(--slate);">
+                <span class="ic-wrap" data-icon="gemini" data-size="16" data-pfx="s05l3g"></span>
+                <span class="ic-wrap" data-icon="openai" data-size="16" data-pfx="s05l3o"></span>
+                <span>Cited 3× · Developer comparison</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="mono tabular" style="font-size:18px;font-weight:700;color:var(--slate);">84</span>
+              <span class="cm-btn cm-btn--ghost cm-btn--sm">Draft page →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S06: FULL-SCREEN REAL CITEMERIT DASHBOARD SHELL (ZERO FLOATING BOXES!)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s06_readiness_plan" class="scene">
+    <div id="s06-cam">
+      <aside class="cm-app-sidebar">
+        <div style="display:flex;align-items:center;gap:11px;padding:0 8px;">
+          <svg width="34" height="16" viewBox="0 0 222 102" fill="none"><path id="s06-sb-mark" d="" fill="#E85D26"/></svg>
+          <span style="font-size:22px;font-weight:700;letter-spacing:-0.03em;">CiteMerit</span>
+        </div>
+        <div class="mono" style="padding:10px 14px;border-radius:10px;background:#FFFFFF;border:1px solid var(--hairline);font-size:14px;font-weight:600;">snapicon.dev</div>
+        <nav class="cm-app-nav">
+          <div class="cm-nav-row"><span>Overview</span></div>
+          <div class="cm-nav-row"><span>Prompts</span><span class="mono" style="font-size:13px;">17</span></div>
+          <div class="cm-nav-row"><span>Source Gaps</span><span class="mono" style="font-size:13px;">30</span></div>
+          <div class="cm-nav-row cm-nav-row--active"><span>AI-Readiness</span><span class="mono" style="color:var(--green-ink);font-size:13px;">100</span></div>
+          <div class="cm-nav-row cm-nav-row--active"><span>Action Plan</span><span class="mono" style="color:var(--accent);font-size:13px;">3</span></div>
+          <div class="cm-nav-row"><span>Content Studio</span></div>
+          <div class="cm-nav-row"><span>Weekly Proof</span></div>
+        </nav>
+      </aside>
+
+      <div class="s06-main">
+        <div class="s06-topbar">
+          <div id="s06-head" class="ed-h" style="font-size:46px;"></div>
+          <span class="cm-pill cm-pill--orange mono" style="font-size:14px;font-weight:600;">Prioritized by scan data</span>
+        </div>
+
+        <div class="s06-grid">
+          <div class="s06-left-audit">
+            <div class="mono" style="font-size:13.5px;font-weight:600;color:var(--slate);letter-spacing:0.06em;">AI-READINESS CRAWLER AUDIT</div>
+            <div style="position:relative;width:270px;height:270px;display:flex;align-items:center;justify-content:center;">
+              <svg width="270" height="270" viewBox="0 0 270 270" style="transform:rotate(-90deg);">
+                <circle cx="135" cy="135" r="112" fill="none" stroke="#EFEFED" stroke-width="16" />
+                <circle id="s06-ring" cx="135" cy="135" r="112" fill="none" stroke="#E85D26" stroke-width="16" stroke-linecap="round" stroke-dasharray="703.7" stroke-dashoffset="366" />
+              </svg>
+              <div style="position:absolute;display:flex;flex-direction:column;align-items:center;">
+                <div id="s06-score" class="mono tabular" style="font-size:74px;font-weight:700;letter-spacing:-0.05em;line-height:1;">48</div>
+                <div class="mono" style="font-size:14px;color:var(--slate);margin-top:6px;">OUT OF 100</div>
+              </div>
+            </div>
+
+            <div class="s06-check-list">
+              <div class="s06-check-row"><span>OAI-SearchBot &amp; PerplexityBot</span><span class="cm-pill cm-pill--green" style="font-size:12.5px;">Allowed</span></div>
+              <div class="s06-check-row"><span>Readable without JavaScript</span><span class="cm-pill cm-pill--green" style="font-size:12.5px;">Pass</span></div>
+              <div class="s06-check-row"><span>Pricing &amp; FAQPage JSON-LD</span><span id="s06-b3" class="cm-pill cm-pill--amber" style="font-size:12.5px;">Fixing</span></div>
+              <div class="s06-check-row" style="border-bottom:none;"><span>Canonical &amp; XML Sitemap</span><span id="s06-b4" class="cm-pill cm-pill--amber" style="font-size:12.5px;">Fixing</span></div>
+            </div>
+          </div>
+
+          <div class="s06-right-plan">
+            <div class="mono" style="font-size:13.5px;font-weight:600;color:var(--slate);letter-spacing:0.06em;padding-bottom:8px;border-bottom:1px solid var(--hairline);">THIS WEEK'S TOP 3 ACTIONS</div>
+
+            <div id="s06-a0" class="s06-plan-row">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;gap:8px;">
+                  <span class="cm-pill cm-pill--orange mono" style="font-size:13px;font-weight:600;">Priority 1</span>
+                  <span class="cm-pill cm-pill--neutral" style="font-size:13px;">small effort</span>
+                </div>
+                <div class="s06-seg">
+                  <div id="s06-seg-thumb"></div>
+                  <div id="s06-so-0" class="s06-seg-opt">To do</div>
+                  <div id="s06-so-1" class="s06-seg-opt">Doing</div>
+                  <div id="s06-so-2" class="s06-seg-opt">Done</div>
+                </div>
+              </div>
+              <div style="font-size:25px;font-weight:700;letter-spacing:-0.025em;">Fix structured JSON-LD &amp; XML sitemap</div>
+              <div style="font-size:17px;color:var(--slate);">Lifts AI-readiness score from 48 → 100 so crawlers parse pricing clearly.</div>
+            </div>
+
+            <div id="s06-a1" class="s06-plan-row">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;gap:8px;">
+                  <span class="cm-pill cm-pill--orange mono" style="font-size:13px;font-weight:600;">Priority 1</span>
+                  <span class="cm-pill cm-pill--neutral" style="font-size:13px;">small effort</span>
+                </div>
+                <span class="cm-btn cm-btn--ghost cm-btn--sm">Draft author email →</span>
+              </div>
+              <div style="font-size:25px;font-weight:700;letter-spacing:-0.025em;">Get listed on uithings.com (cited 5×)</div>
+              <div style="font-size:17px;color:var(--slate);">Cited across Perplexity &amp; Gemini answers naming Lordicon &amp; Rive.</div>
+            </div>
+
+            <div id="s06-a2" class="s06-plan-row" style="border-bottom:none;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;gap:8px;">
+                  <span class="cm-pill cm-pill--amber mono" style="font-size:13px;font-weight:600;">Priority 2</span>
+                  <span class="cm-pill cm-pill--neutral" style="font-size:13px;">large effort</span>
+                </div>
+                <span class="cm-btn cm-btn--ghost cm-btn--sm">Draft comparison →</span>
+              </div>
+              <div style="font-size:25px;font-weight:700;letter-spacing:-0.025em;">Publish Snapicon vs lucide-animated</div>
+              <div style="font-size:17px;color:var(--slate);">Honest side-by-side table + FAQPage schema for high-intent prompts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s06-cursor" class="ui-cursor">
+      <div class="ui-cursor-ring"></div>
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><path d="M5 3L23 13.5L14.5 15.8L11 24L5 3Z" fill="#141416" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S07: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + CLEAN WHITE STUDIO BELOW
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s07_content_reply" class="scene">
+    <div id="s07-lower-stage">
+      <div id="s07-head" class="ed-h" style="font-size:56px;"></div>
+
+      <div id="s07-dock">
+        <div id="s07-dock-pill"></div>
+        <div id="s07-dt-0" class="s07-dock-tab"><span class="ic-wrap" data-icon="reddit" data-size="20" data-pfx="s07d0"></span>No-link value</div>
+        <div id="s07-dt-1" class="s07-dock-tab"><span class="ic-wrap" data-icon="reddit" data-size="20" data-pfx="s07d1"></span>Founder story</div>
+        <div id="s07-dt-2" class="s07-dock-tab"><span class="ic-wrap" data-icon="x" data-size="16" data-pfx="s07d2"></span>Direct DM</div>
+        <div id="s07-dt-3" class="s07-dock-tab"><span class="ic-wrap" data-icon="openai" data-size="18" data-pfx="s07d3"></span>GEO Comparison &amp; JSON-LD</div>
+      </div>
+
+      <div id="s07-editor">
+        <!-- View 0 -->
+        <div id="s07-v-0" class="s07-panel-view">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="ic-wrap" data-icon="reddit" data-size="28" data-pfx="s07r0"></span>
+              <span style="font-size:24px;font-weight:600;">r/reactjs · “Any good animated icon sets for a Next.js app?”</span>
+            </div>
+            <span class="cm-pill cm-pill--green" style="font-size:14px;">You review &amp; post · Zero bots</span>
+          </div>
+          <div style="padding:32px 36px;background:#F8F8F6;border:1px solid var(--hairline);border-radius:14px;font-size:27px;line-height:1.55;color:#1E2026;">
+            <span id="s07-type-0"></span><span id="s07-caret-0" class="caret"></span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:15px;color:var(--slate);">Rule-checked · Zero links · Pure developer value</span>
+            <div style="display:flex;gap:10px;">
+              <div class="cm-btn cm-btn--ghost cm-btn--sm">Copy reply</div>
+              <div class="cm-btn cm-btn--sm">Copy &amp; open →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 1 -->
+        <div id="s07-v-1" class="s07-panel-view" style="opacity:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="ic-wrap" data-icon="reddit" data-size="28" data-pfx="s07r1"></span>
+              <span style="font-size:24px;font-weight:600;">r/reactjs · Founder-disclosed transparent reply</span>
+            </div>
+            <span class="cm-pill cm-pill--orange mono" style="font-size:14px;font-weight:600;">Honest Disclosure</span>
+          </div>
+          <div style="padding:32px 36px;background:#F8F8F6;border:1px solid var(--hairline);border-radius:14px;font-size:27px;line-height:1.55;color:#1E2026;">
+            <span style="background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:7px;font-weight:600;">Founder disclosure:</span> I'm building <strong>Snapicon</strong> for React &amp; Next.js, so weigh my take with that in mind. Compare spring feel and bundle weight before picking.
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:15px;color:var(--slate);">Never auto-posted · Always edited by you</span>
+            <div style="display:flex;gap:10px;">
+              <div class="cm-btn cm-btn--ghost cm-btn--sm">Copy reply</div>
+              <div class="cm-btn cm-btn--sm">Copy &amp; open →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2 -->
+        <div id="s07-v-2" class="s07-panel-view" style="opacity:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="width:34px;height:34px;border-radius:8px;background:#141416;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;"><span class="ic-wrap" data-icon="x" data-size="16" data-pfx="s07x2"></span></span>
+              <span style="font-size:24px;font-weight:600;">Direct Founder DM · Warm 1-to-1 Outreach</span>
+            </div>
+            <span class="cm-pill cm-pill--green" style="font-size:14px;">Human Reviewed</span>
+          </div>
+          <div style="padding:32px 36px;background:#F8F8F6;border:1px solid var(--hairline);border-radius:14px;font-size:27px;line-height:1.55;color:#1E2026;">
+            Hey! Saw your Next.js animated icons thread — I'm the founder of <strong>Snapicon</strong>. Happy to share how we structure tree-shakable SVG motion with zero runtime overhead.
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:15px;color:var(--slate);">Zero automation · Sent directly from your account</span>
+            <div class="cm-btn cm-btn--sm">Copy DM →</div>
+          </div>
+        </div>
+
+        <!-- View 3 -->
+        <div id="s07-v-3" class="s07-panel-view" style="opacity:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="ic-wrap" data-icon="openai" data-size="24" data-pfx="s07g3"></span>
+              <span style="font-size:24px;font-weight:600;">GEO Comparison Page &amp; Schema Studio</span>
+              <span class="mono" style="font-size:14px;color:var(--slate);">/snapicon-vs-lucide-animated.md</span>
+            </div>
+            <span id="s07-ready-pill" class="cm-pill cm-pill--green" style="font-size:15px;font-weight:600;">✓ Ready to publish</span>
+          </div>
+          <div style="padding:26px 34px;background:#F8F8F6;border:1px solid var(--hairline);border-radius:14px;display:flex;flex-direction:column;gap:8px;font-size:20px;line-height:1.6;">
+            <div class="mono"><span style="color:var(--accent);font-weight:700;"># </span><span style="font-weight:700;">Snapicon vs lucide-animated (2026)</span></div>
+            <div class="mono" style="color:var(--slate);">## Honest summary: where each rival wins</div>
+            <div class="mono" style="color:var(--green-ink);">| Metric      | Snapicon | lucide-animated |</div>
+            <div class="mono">| Pricing     | $29 once | Free MIT        |</div>
+            <div class="mono"><span style="color:#1A0DAB;font-weight:600;">"@type"</span>: <span style="color:var(--green-ink);">"FAQPage"</span>, <span style="color:#1A0DAB;font-weight:600;">"schema"</span>: <span style="color:var(--green-ink);">"SoftwareApplication"</span></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="mono" style="font-size:14.5px;color:var(--accent-ink);">Before publish: verify [bracketed facts]</span>
+            <span class="mono" style="font-size:14.5px;color:var(--green-ink);font-weight:600;">Edited &amp; verified by you</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s07-cursor" class="ui-cursor">
+      <div class="ui-cursor-ring"></div>
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><path d="M5 3L23 13.5L14.5 15.8L11 24L5 3Z" fill="#141416" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S08: FULL-BLEED PROOF CURVE + HAIRLINE MONDAY EMAIL PANE (ZERO SHADOW BOX!)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s08_proof_digest" class="scene">
+    <div id="s08-layout">
+      <div class="s08-topbar">
+        <div id="s08-head" class="ed-h" style="font-size:50px;"></div>
+        <span id="s08-delta-pill" class="cm-pill cm-pill--green mono tabular" style="font-size:19px;font-weight:700;padding:10px 20px;">0% → 44% (+44 pts)</span>
+      </div>
+
+      <div class="s08-body">
+        <div id="s08-chart-zone">
+          <div class="mono" style="font-size:14px;color:var(--slate);letter-spacing:0.06em;margin-bottom:18px;">NAMED IN AI ANSWERS · WEEKLY SCANS VS SHIPPED ACTIONS</div>
+          <svg id="s08-svg" viewBox="0 0 1280 540" width="1240" height="525" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="s08-area-g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E85D26" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#E85D26" stop-opacity="0.00" />
+              </linearGradient>
+              <clipPath id="s08-draw-clip"><rect id="s08-clip-rect" x="0" y="0" width="0" height="540" /></clipPath>
+            </defs>
+            <line x1="80" y1="74"  x2="1230" y2="74"  stroke="rgba(20,20,22,0.07)" stroke-width="1.2" />
+            <line x1="80" y1="174" x2="1230" y2="174" stroke="rgba(20,20,22,0.07)" stroke-width="1.2" />
+            <line x1="80" y1="274" x2="1230" y2="274" stroke="rgba(20,20,22,0.07)" stroke-width="1.2" />
+            <line x1="80" y1="374" x2="1230" y2="374" stroke="rgba(20,20,22,0.07)" stroke-width="1.2" />
+            <line x1="80" y1="474" x2="1230" y2="474" stroke="rgba(20,20,22,0.16)" stroke-width="1.4" />
+            <text x="64" y="80"  text-anchor="end" fill="#6b707d" font-family="Geist Mono" font-size="16">60%</text>
+            <text x="64" y="180" text-anchor="end" fill="#6b707d" font-family="Geist Mono" font-size="16">45%</text>
+            <text x="64" y="280" text-anchor="end" fill="#6b707d" font-family="Geist Mono" font-size="16">30%</text>
+            <text x="64" y="380" text-anchor="end" fill="#6b707d" font-family="Geist Mono" font-size="16">15%</text>
+            <text x="64" y="480" text-anchor="end" fill="#6b707d" font-family="Geist Mono" font-size="16">0%</text>
+
+            <g id="s08-mk-1" opacity="0">
+              <line x1="340" y1="74" x2="340" y2="474" stroke="#141416" stroke-opacity="0.28" stroke-dasharray="6 6" stroke-width="1.6" />
+              <circle cx="340" cy="74" r="16" fill="#141416" />
+              <text x="340" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Geist Mono" font-size="15" font-weight="600">1</text>
+              <text x="340" y="44" text-anchor="middle" fill="#141416" font-family="Open Runde" font-size="16" font-weight="600">Crawler &amp; JSON-LD fixed</text>
+            </g>
+            <g id="s08-mk-2" opacity="0">
+              <line x1="665" y1="74" x2="665" y2="474" stroke="#141416" stroke-opacity="0.28" stroke-dasharray="6 6" stroke-width="1.6" />
+              <circle cx="665" cy="74" r="16" fill="#141416" />
+              <text x="665" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Geist Mono" font-size="15" font-weight="600">2</text>
+              <text x="665" y="44" text-anchor="middle" fill="#141416" font-family="Open Runde" font-size="16" font-weight="600">Listed on uithings.com</text>
+            </g>
+            <g id="s08-mk-3" opacity="0">
+              <line x1="990" y1="74" x2="990" y2="474" stroke="#141416" stroke-opacity="0.28" stroke-dasharray="6 6" stroke-width="1.6" />
+              <circle cx="990" cy="74" r="16" fill="#141416" />
+              <text x="990" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Geist Mono" font-size="15" font-weight="600">3</text>
+              <text x="990" y="44" text-anchor="middle" fill="#141416" font-family="Open Runde" font-size="16" font-weight="600">Comparison published</text>
+            </g>
+
+            <g clip-path="url(#s08-draw-clip)">
+              <path d="M 110 474 C 235 466, 340 422, 465 394 C 600 362, 710 296, 840 274 C 965 252, 1080 206, 1190 180 L 1190 474 L 110 474 Z" fill="url(#s08-area-g)" />
+              <path d="M 110 474 C 235 466, 340 422, 465 394 C 600 362, 710 296, 840 274 C 965 252, 1080 206, 1190 180" stroke="#E85D26" stroke-width="5.5" stroke-linecap="round" fill="none" />
+              <circle cx="110"  cy="474" r="8" fill="#FFFFFF" stroke="#E85D26" stroke-width="4" />
+              <circle cx="465"  cy="394" r="8" fill="#FFFFFF" stroke="#E85D26" stroke-width="4" />
+              <circle cx="840"  cy="274" r="8" fill="#FFFFFF" stroke="#E85D26" stroke-width="4" />
+              <circle cx="1190" cy="180" r="10" fill="#E85D26" stroke="#FFFFFF" stroke-width="3.5" />
+            </g>
+
+            <text x="110"  y="518" text-anchor="middle" fill="#6b707d" font-family="Geist Mono" font-size="16">Week 1 · 0%</text>
+            <text x="465"  y="518" text-anchor="middle" fill="#6b707d" font-family="Geist Mono" font-size="16">Week 2 · 12%</text>
+            <text x="840"  y="518" text-anchor="middle" fill="#6b707d" font-family="Geist Mono" font-size="16">Week 3 · 29%</text>
+            <text x="1190" y="518" text-anchor="middle" fill="#141416" font-family="Geist Mono" font-size="16" font-weight="700">Week 4 · 44%</text>
+          </svg>
+        </div>
+
+        <!-- Edge-Anchored Full-Height Monday Founder Digest Email Pane (ZERO Drop Shadow!) -->
+        <aside id="s08-digest-pane">
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--hairline);">
+              <span class="cm-pill cm-pill--orange mono" style="font-size:13px;font-weight:700;">MONDAY · 9:00 AM</span>
+              <span class="cm-pill cm-pill--green" style="font-size:13px;">Auto-sent</span>
+            </div>
+            <div>
+              <div class="mono" style="font-size:13.5px;color:var(--slate);">From: digest@citemerit.com</div>
+              <div style="font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.18;margin-top:8px;">AI visibility grew +15 pts this week.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;border-top:1px solid var(--hairline);">
+              <div style="padding:18px 0;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;font-size:17px;">
+                <span style="color:var(--slate);">Cited pages listing you</span>
+                <strong class="mono" style="color:var(--green-ink);">0/14 → 4/14</strong>
+              </div>
+              <div style="padding:18px 0;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;font-size:17px;">
+                <span style="color:var(--slate);">Engines verified</span>
+                <span style="display:inline-flex;gap:10px;">
+                  <span class="ic-wrap" data-icon="openai" data-size="18" data-pfx="s08eo"></span>
+                  <span class="ic-wrap" data-icon="perplexity" data-size="18" data-pfx="s08ep"></span>
+                  <span class="ic-wrap" data-icon="gemini" data-size="18" data-pfx="s08eg"></span>
+                </span>
+              </div>
+              <div style="padding:18px 0;display:flex;justify-content:space-between;font-size:17px;">
+                <span style="color:var(--slate);">Next actions queued</span>
+                <strong class="mono">3 prioritized</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding-top:20px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:baseline;">
+            <span class="mono" style="font-size:13px;color:var(--slate);">HONEST PRICING</span>
+            <span class="mono" style="font-size:16px;font-weight:700;">Starter $39 · Pro $99/mo</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S09: KEPT APPHUB ROUTER + FLAT V1-V3 STRIP (BOTTOM DITHER CLEAR!)
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s09_ecosystem_roadmap" class="scene">
+    <div id="s09-upper">
+      <div id="s09-head" class="ed-h" style="font-size:52px;"></div>
+
+      <div id="s09-router-stage">
+        <div class="s09-dot-bg"></div>
+
+        <svg viewBox="0 0 1580 356" width="1580" height="356" fill="none" style="position:absolute;inset:0;pointer-events:none;">
+          <path id="s09-p-top"   d="M 237 16 V 136 M 1343 16 V 136" stroke="rgba(20,20,22,0.16)" stroke-width="1.7" opacity="0" />
+          <path id="s09-p-arch"  d="M 513 136 V 48 Q 513 30 531 30 H 1049 Q 1067 30 1067 48 V 136" stroke="rgba(20,20,22,0.22)" stroke-width="2.1" opacity="0" />
+          <path id="s09-p-left"  d="M 237 136 H 790" stroke="rgba(20,20,22,0.24)" stroke-width="2.2" opacity="0" />
+          <path id="s09-p-right" d="M 1343 136 H 790" stroke="rgba(20,20,22,0.24)" stroke-width="2.2" opacity="0" />
+          <path id="s09-p-sub"   d="M 513 136 V 218 Q 513 234 529 234 H 758 M 1067 136 V 218 Q 1067 234 1051 234 H 822" stroke="rgba(20,20,22,0.16)" stroke-width="1.6" opacity="0" />
+          <path id="s09-p-bus"   d="M 758 136 V 284 M 774 136 V 284 M 806 136 V 284 M 822 136 V 284" stroke="rgba(20,20,22,0.17)" stroke-width="1.6" opacity="0" />
+          <path id="s09-p-down"  d="M 790 184 V 284" stroke="rgba(20,20,22,0.26)" stroke-width="2.3" opacity="0" />
+          <g id="s09-b-left"></g><g id="s09-b-right"></g><g id="s09-b-arch"></g><g id="s09-b-down"></g>
+        </svg>
+
+        <div id="s09-nd-0" class="cm-metal-plate s09-node" style="left:15%;">
+          <span class="cm-screw tl" style="top:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw tr" style="top:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="cm-screw bl" style="bottom:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw br" style="bottom:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="ic-wrap" data-icon="openai" data-size="34" data-pfx="s09oa"></span>
+        </div>
+        <div id="s09-nd-1" class="cm-metal-plate s09-node" style="left:32.5%;">
+          <span class="cm-screw tl" style="top:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw tr" style="top:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="cm-screw bl" style="bottom:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw br" style="bottom:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="ic-wrap" data-icon="perplexity" data-size="34" data-pfx="s09px"></span>
+        </div>
+        <div id="s09-nd-2" class="cm-metal-plate s09-node s09-node--core" style="left:50%;">
+          <span class="cm-screw tl" style="top:7px;left:7px;width:7px;height:7px;"></span><span class="cm-screw tr" style="top:7px;right:7px;width:7px;height:7px;"></span>
+          <span class="cm-screw bl" style="bottom:7px;left:7px;width:7px;height:7px;"></span><span class="cm-screw br" style="bottom:7px;right:7px;width:7px;height:7px;"></span>
+          <span class="ic-wrap" data-icon="gemini" data-size="44" data-pfx="s09gm"></span>
+        </div>
+        <div id="s09-nd-3" class="cm-metal-plate s09-node" style="left:67.5%;">
+          <span class="cm-screw tl" style="top:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw tr" style="top:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="cm-screw bl" style="bottom:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw br" style="bottom:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="ic-wrap" data-icon="claude" data-size="34" data-pfx="s09cl"></span>
+        </div>
+        <div id="s09-nd-4" class="cm-metal-plate s09-node" style="left:85%;">
+          <span class="cm-screw tl" style="top:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw tr" style="top:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="cm-screw bl" style="bottom:5px;left:5px;width:5px;height:5px;"></span><span class="cm-screw br" style="bottom:5px;right:5px;width:5px;height:5px;"></span>
+          <span class="ic-wrap" data-icon="reddit" data-size="34" data-pfx="s09rd"></span>
+        </div>
+
+        <div class="s09-deck">
+          <span class="mono" style="font-size:13.5px;color:var(--slate);">AI Answers + Communities</span>
+          <span class="cm-metal-plate" style="padding:7px 18px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>CiteMerit Core Engine
+          </span>
+          <span class="mono" style="font-size:13.5px;color:var(--slate);">V1 → V3 Unified</span>
+        </div>
+      </div>
+
+      <!-- Flat 4-Column Hairline Strip with REAL INTEGRATION BRAND ICONS! -->
+      <div id="s09-roadmap-strip">
+        <div id="s09-rm-0" class="s09-rm-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="cm-pill cm-pill--orange mono" style="font-weight:600;">V1 · LIVE</span>
+            <span style="display:inline-flex;gap:8px;">
+              <span class="ic-wrap" data-icon="openai" data-size="18" data-pfx="rm0o"></span>
+              <span class="ic-wrap" data-icon="perplexity" data-size="18" data-pfx="rm0p"></span>
+              <span class="ic-wrap" data-icon="gemini" data-size="18" data-pfx="rm0g"></span>
+            </span>
+          </div>
+          <div style="font-size:21px;font-weight:700;">Audit to Weekly Proof</div>
+          <div style="font-size:15px;line-height:1.48;color:var(--slate);">3-engine AI visibility · Source gaps · 11-point crawler readiness · Top 3 actions &amp; drafts.</div>
+        </div>
+
+        <div id="s09-rm-1" class="s09-rm-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="cm-pill cm-pill--dark mono" style="font-weight:600;">V1.5 · NEXT</span>
+            <span style="display:inline-flex;gap:8px;">
+              <span class="ic-wrap" data-icon="reddit" data-size="18" data-pfx="rm1r"></span>
+              <span class="ic-wrap" data-icon="x" data-size="15" data-pfx="rm1x"></span>
+            </span>
+          </div>
+          <div style="font-size:21px;font-weight:700;">Launch Kit &amp; Replies</div>
+          <div style="font-size:15px;line-height:1.48;color:var(--slate);">3-mode Reply Helper for Reddit &amp; X · Subreddit rule checklists · Curated daily threads.</div>
+        </div>
+
+        <div id="s09-rm-2" class="s09-rm-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="cm-pill cm-pill--neutral mono" style="font-weight:600;">V2 · EXPAND</span>
+            <span style="display:inline-flex;gap:8px;">
+              <span class="ic-wrap" data-icon="claude" data-size="18" data-pfx="rm2c"></span>
+              <span class="ic-wrap" data-icon="slack" data-size="18" data-pfx="rm2s"></span>
+              <span class="ic-wrap" data-icon="telegram" data-size="18" data-pfx="rm2t"></span>
+            </span>
+          </div>
+          <div style="font-size:21px;font-weight:700;">Alerts, Claude &amp; Traffic</div>
+          <div style="font-size:15px;line-height:1.48;color:var(--slate);">Claude engine · Instant Slack &amp; Telegram buyer alerts · AI referral traffic &amp; GSC.</div>
+        </div>
+
+        <div id="s09-rm-3" class="s09-rm-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="cm-pill cm-pill--neutral mono" style="font-weight:600;">V3 · SCALE</span>
+            <span style="display:inline-flex;gap:8px;">
+              <span class="ic-wrap" data-icon="webflow" data-size="18" data-pfx="rm3w"></span>
+              <span class="ic-wrap" data-icon="framer" data-size="18" data-pfx="rm3f"></span>
+              <span class="ic-wrap" data-icon="mcp" data-size="18" data-pfx="rm3m"></span>
+            </span>
+          </div>
+          <div style="font-size:21px;font-weight:700;">Workspaces, CMS &amp; MCP</div>
+          <div style="font-size:15px;line-height:1.48;color:var(--slate);">Multi-client workspaces · White-label PDF reports · 1-click Webflow/Framer &amp; MCP.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       S10: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + MONUMENTAL CLOSING BELOW
+  ════════════════════════════════════════════════════════════════════════ -->
+  <div id="scene-s10_closing" class="scene">
+    <div id="s10-lower">
+      <div id="s10-phase-a">
+        <svg width="178" height="82" viewBox="0 0 222 102" fill="none">
+          <path id="s10-stroke-a" d="" stroke="#E85D26" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path id="s10-path-a" d="" fill="#E85D26" opacity="0" />
+        </svg>
+        <div id="s10-wm-a-clip" style="overflow:hidden;padding:6px 4px;"><div id="s10-wm-a">CiteMerit</div></div>
+      </div>
+
+      <div id="s10-phase-b" style="opacity:0;">
+        <svg width="112" height="52" viewBox="0 0 222 102" fill="none"><path id="s10-path-b" d="" fill="#E85D26" /></svg>
+        <div id="s10-domain">citemerit.com</div>
+        <div style="font-size:30px;font-weight:500;color:var(--slate);letter-spacing:-0.02em;">Get found by AI. Join the right conversations.</div>
+        <div style="display:flex;align-items:center;gap:22px;padding:6px 0 4px;">
+          <span class="ic-wrap" data-icon="openai" data-size="24" data-pfx="s10io"></span>
+          <span class="ic-wrap" data-icon="perplexity" data-size="24" data-pfx="s10ip"></span>
+          <span class="ic-wrap" data-icon="gemini" data-size="24" data-pfx="s10ig"></span>
+          <span class="ic-wrap" data-icon="claude" data-size="24" data-pfx="s10ic"></span>
+          <span class="ic-wrap" data-icon="reddit" data-size="24" data-pfx="s10ir"></span>
+          <span class="ic-wrap" data-icon="x" data-size="20" data-pfx="s10ix"></span>
+        </div>
+        <div id="s10-cta" class="cm-btn" style="height:58px;padding:0 32px;font-size:20px;">
+          <span>Join early access</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s10-cursor" class="ui-cursor">
+      <div class="ui-cursor-ring"></div>
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><path d="M5 3L23 13.5L14.5 15.8L11 24L5 3Z" fill="#141416" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div id="s10-eclipse">
+      <svg viewBox="0 0 1440 220" width="100%" height="100%" preserveAspectRatio="none">
+        <path d="M -40 208 Q 720 12 1480 208" fill="none" stroke="#E85D26" stroke-width="2.5" stroke-opacity="0.72" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const clamp01 = (v) => clamp(v, 0, 1);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smootherstep = (e0, e1, x) => {
+  const t = clamp01((x - e0) / (e1 - e0));
+  return t * t * t * (t * (t * 6 - 15) + 10);
+};
+const easeOutQuint = (x) => 1 - Math.pow(1 - clamp01(x), 5);
+const easeOutQuart = (x) => 1 - Math.pow(1 - clamp01(x), 4);
+const easeInOutQuint = (x) => {
+  const t = clamp01(x);
+  return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+};
+const easeOutBack = (x, s = 1.42) => {
+  const t = clamp01(x) - 1;
+  return 1 + (s + 1) * t * t * t + s * t * t;
+};
+
+function setBlurOp(el, op, blurPx, tf = null) {
+  el.style.opacity = clamp01(op).toFixed(4);
+  el.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : "none";
+  if (tf !== null) el.style.transform = tf;
+}
+
+function uniqueSvgIds(svg, pfx) {
+  return svg
+    .replace(/\bid="([^"]+)"/g, `id="${pfx}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${pfx}-$1)`)
+    .replace(/(xlink:)?href="#([^"]+)"/g, `$1href="#${pfx}-$2"`);
+}
+
+function typeSlice(str, u, t0, cps) {
+  if (u <= t0) return "";
+  return str.slice(0, Math.min(str.length, Math.floor((u - t0) * cps)));
+}
+
+const BRAND_MARK_PATH = "M 1.00 62.74 C 0.98 72.79 4.75 82.71 11.78 89.98 C 18.83 97.27 27.63 100.47 37.61 100.93 C 54.21 101.71 68.67 93.03 77.02 78.86 C 78.77 75.90 80.45 72.27 81.75 69.09 C 83.46 64.90 86.09 54.49 91.30 53.77 C 93.92 53.40 95.70 55.25 96.96 57.28 C 104.17 68.95 97.34 96.42 116.12 98.56 C 120.11 99.02 124.35 97.93 127.38 95.22 C 132.14 90.97 133.40 84.63 134.14 78.60 C 134.77 73.46 135.28 67.95 136.60 62.94 C 137.34 60.17 139.30 55.64 141.96 54.27 C 151.89 49.13 153.25 74.99 154.03 79.98 C 154.54 83.22 155.25 86.64 156.58 89.64 C 158.36 93.65 161.28 96.49 165.47 97.90 C 169.02 99.09 172.16 99.04 175.65 97.63 C 188.95 92.26 185.35 72.79 188.76 61.38 C 191.89 50.91 196.47 42.62 205.79 36.49 C 213.22 31.61 220.54 28.47 220.57 18.01 C 220.59 8.95 213.65 1.34 204.53 1.01 C 195.76 0.69 188.31 6.97 187.06 15.67 C 186.36 20.54 187.14 25.61 186.48 30.66 C 185.50 38.16 179.04 57.15 172.68 61.40 C 164.90 66.61 162.45 51.63 161.74 47.03 C 160.33 37.79 158.30 27.42 147.14 25.87 C 143.71 25.40 140.48 26.08 137.55 27.92 C 134.02 30.13 131.83 33.56 130.23 37.31 C 127.92 42.71 124.96 63.06 117.47 62.36 C 105.49 61.24 115.05 24.18 91.95 25.77 C 79.76 26.60 76.64 39.33 73.34 48.81 C 71.81 53.21 70.05 58.23 68.02 62.40 C 65.06 68.51 60.79 73.63 55.15 77.43 C 49.63 81.14 43.52 82.61 36.91 81.92 C 20.74 80.24 15.03 59.70 26.21 48.73 C 31.91 43.14 39.75 41.84 47.06 44.95 C 50.11 46.25 52.46 48.27 55.98 48.13 C 63.50 47.84 67.71 39.16 63.19 33.11 C 60.16 29.05 52.29 26.10 47.42 25.27 C 23.00 21.07 1.05 37.33 1.00 62.74 Z";
+
+// ── 16 AUTHENTIC BRAND & ECOSYSTEM SVG ICONS ────────────────────────────
+const ICONS = {
+  openai: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 512 512" fill="currentColor"><path d="M473.85 197.63c11.59-43.43.35-91.69-33.72-125.77-34.07-34.07-82.32-45.31-125.76-33.72C282.55 6.39 235.15-8 188.6 4.47c-46.54 12.47-80.4 48.64-92.08 92.05-43.41 11.68-79.58 45.54-92.05 92.08C-8 235.15 6.39 282.55 38.15 314.37c-11.59 43.43-.35 91.69 33.72 125.76 34.07 34.07 82.32 45.32 125.76 33.73 31.82 31.75 79.23 46.14 125.77 33.67 46.54-12.47 80.4-48.64 92.08-92.05 43.41-11.68 79.58-45.54 92.05-92.08 12.47-46.54-1.92-93.95-33.68-125.77zM419.21 92.79c23.09 23.09 32.61 54.6 28.57 84.64l-108.43-62.6a14.762 14.762 0 00-14.77 0l-126.95 73.3v-48.07c0-3.37 1.8-6.52 4.73-8.21l96.67-55.81c38.3-21.4 87.63-15.81 120.19 16.75h-.01zM256 188.6l58.38 33.7v67.41L256 323.41l-58.38-33.7V222.3L256 188.6zm-134.34-59.84c.62-43.87 30.12-83.79 74.6-95.71 31.54-8.45 63.59-.94 87.59 17.58l-108.43 62.6a14.783 14.783 0 00-7.39 12.79v146.59l-41.62-24.03a9.505 9.505 0 01-4.75-8.2V128.75v.01zm-88.61 67.5c8.44-31.54 30.98-55.54 59.02-67.06v125.2c0 5.28 2.81 10.15 7.38 12.79l126.96 73.3-41.63 24.03a9.478 9.478 0 01-9.47.01l-96.68-55.81c-37.68-22.47-57.5-67.99-45.58-112.46zm59.74 222.96c-23.09-23.09-32.61-54.61-28.57-84.65l108.43 62.6c4.57 2.64 10.2 2.64 14.77 0l126.95-73.29v48.06c0 3.37-1.8 6.52-4.73 8.21l-96.67 55.81c-38.3 21.4-87.63 15.81-120.19-16.74h.01zm297.55-35.98c-.62 43.87-30.12 83.8-74.6 95.72-31.54 8.44-63.59.93-87.59-17.59l108.43-62.6a14.75 14.75 0 007.39-12.79V239.39l41.62 24.03c2.92 1.69 4.75 4.83 4.75 8.2v111.63-.01zm88.61-67.5c-8.45 31.54-30.98 55.54-59.02 67.06V257.6c0-5.27-2.81-10.15-7.38-12.79l-126.96-73.3 41.63-24.03c2.92-1.68 6.55-1.7 9.47-.01l96.68 55.81c37.68 22.48 57.5 67.99 45.58 112.46z"/></svg>`,
+  perplexity: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="#1B808D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5V21.5"/><path d="M12 8.75L5.75 3.5V9.5L12 14.5L18.25 9.5V3.5L12 8.75Z"/><path d="M3.5 9.5H20.5V16.75H16.25V20.5L12 16.75L7.75 20.5V16.75H3.5V9.5Z"/><path d="M7.75 16.75L12 13L16.25 16.75"/></svg>`,
+  gemini: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 65 65" fill="none"><defs><linearGradient id="gmG" x1="8" y1="56" x2="58" y2="8" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00B95C"/><stop offset="38%" stop-color="#FBBC04"/><stop offset="68%" stop-color="#3186FF"/><stop offset="100%" stop-color="#FC413D"/></linearGradient></defs><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 001.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 005.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 00-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 00-2 5.906 1.485 1.485 0 01-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 00-2-5.905c-2.151-5-5.103-9.375-8.854-13.125-3.75-3.749-8.125-6.702-13.125-8.854a38.973 38.973 0 00-5.905-2A1.485 1.485 0 010 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 005.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 001.999-5.905A1.485 1.485 0 0132.447 0z" fill="url(#gmG)"/></svg>`,
+  claude: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 512 510"><rect width="512" height="510" rx="116" fill="#D77655"/><path fill="#FCF2EE" d="M142.27 316.62l73.66-41.33 1.24-3.59-1.24-2-3.59 0-12.31-.76-42.08-1.14-36.5-1.52-35.36-1.9-8.9-1.9-8.34-10.99.86-5.48 7.48-5.03 10.72.94 23.68 1.62 35.54 2.45 25.78 1.52 38.19 3.97h6.06l.86-2.45-2.07-1.52-1.62-1.52-36.78-24.92-39.81-26.34-20.85-15.17-11.27-7.68-5.69-7.2-2.45-15.72 10.24-11.27 13.75.94 3.51.94 13.93 10.72 29.75 23.03 38.85 28.61 5.69 4.73 2.28-1.62.28-1.14-2.55-4.27-21.13-38.19-22.55-38.85-10.04-16.1-2.65-9.66c-.94-3.97-1.62-7.3-1.62-11.37l11.65-15.82 6.45-2.07 15.55 2.07 6.55 5.69 9.66 22.09 15.65 34.78 24.27 47.29 7.1 14.03 3.79 12.99 1.42 3.97h2.45v-2.28l2-26.64 3.69-32.71 3.59-42.08 1.24-11.85 5.86-14.21 11.65-7.68 9.1 4.35 7.48 10.72-1.04 6.93-4.45 28.92-8.72 45.29-5.69 30.33h3.31l3.79-3.79 15.34-20.37 25.78-32.23 11.37-12.79 13.27-14.13 8.52-6.72h16.1l11.85 17.62-5.31 18.2-16.58 21.03-13.75 17.82-19.72 26.54-12.31 21.23 1.14 1.69 2.93-.28 44.54-9.48 24.06-4.35 28.71-4.93 12.99 6.07 1.42 6.17-5.11 12.61-30.71 7.58-36.02 7.2-53.64 12.69-.66.48.76.94 24.16 2.28 10.34.56h25.3l47.11 3.51 12.31 8.14 7.38 9.96-1.24 7.58-18.96 9.66-25.58-6.07-59.7-14.21-20.47-5.11h-2.83v1.69l17.06 16.68 31.27 28.23 39.15 36.4 2 9-5.03 7.1-5.31-.76-34.4-25.88-13.27-11.65-30.05-25.3h-2v2.65l6.93 10.14 36.57 54.98 1.9 16.86-2.65 5.49-9.48 3.31-10.41-1.9-21.41-30.05-22.09-33.84-17.82-30.33-2.17 1.24-10.52 113.26-4.93 5.79-11.37 4.35-9.48-7.2-5.03-11.65 5.03-23.03 6.07-30.05 4.93-23.89 4.45-29.67 2.65-9.86-.18-.66-2.17.28-22.37 30.71-34.02 45.98-26.92 28.82-6.45 2.55-11.17-5.79 1.04-10.34 6.24-9.2 37.26-47.39 22.47-29.37 14.51-16.96-.1-2.45h-.86l-98.95 64.25-17.62 2.28-7.58-7.1.94-11.65 3.59-3.79 29.75-20.47z"/></svg>`,
+  x: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 512 463" fill="currentColor"><path d="M403.229 0h78.506L310.219 196.04 512 462.799H354.002L230.261 301.007 88.669 462.799h-78.56l183.455-209.683L0 0h161.999l111.856 147.88L403.229 0zm-27.556 415.805h43.505L138.363 44.527h-46.68l283.99 371.278z"/></svg>`,
+  reddit: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 512 512"><rect width="512" height="512" rx="128" fill="#FF4500"/><circle cx="385" cy="245" r="46" fill="#FFF"/><circle cx="127" cy="245" r="46" fill="#FFF"/><ellipse cx="256" cy="300" rx="158" ry="118" fill="#FFF"/><circle cx="192" cy="286" r="24" fill="#FF4500"/><circle cx="320" cy="286" r="24" fill="#FF4500"/><path d="M192 346c18 18 44 26 64 26s46-8 64-26" stroke="#141416" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M256 182l24-66 56 14" stroke="#FFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="356" cy="134" r="26" fill="#FFF"/></svg>`,
+  lordicon: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#08C18A"/><path d="M8.5 16C10.5 11.8 13.2 10 16 10C18.8 10 21.5 11.8 23.5 16C21.5 20.2 18.8 22 16 22C13.2 22 10.5 20.2 8.5 16Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#FFFFFF"/></svg>`,
+  lucide: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#141416"/><path d="M19.5 10A6 6 0 0 0 11 18.5" stroke="#F56565" stroke-width="2.6" stroke-linecap="round"/><path d="M12.5 22A6 6 0 0 0 21 13.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  lottie: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#00DDB3"/><path d="M9 22C13.5 22 14.5 10 23 10" stroke="#062825" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="10" r="2.2" fill="#062825"/><circle cx="9" cy="22" r="2.2" fill="#062825"/></svg>`,
+  rive: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1D1E22"/><path d="M10 9H17.5C20.5 9 22.5 10.8 22.5 13.5C22.5 16.2 20.5 18 17.5 18H13.5L22.5 23.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  slack: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><path d="M10.5 18.5a2 2 0 1 1-2-2h2v2zm1 0a2 2 0 1 1 4 0v5a2 2 0 1 1-4 0v-5z" fill="#E01E5A"/><path d="M13.5 10.5a2 2 0 1 1 2-2v2h-2zm0 1a2 2 0 1 1 0 4h-5a2 2 0 1 1 0-4h5z" fill="#36C5F0"/><path d="M21.5 13.5a2 2 0 1 1 2 2h-2v-2zm-1 0a2 2 0 1 1-4 0v-5a2 2 0 1 1 4 0v5z" fill="#2EB67D"/><path d="M18.5 21.5a2 2 0 1 1-2 2v-2h2zm0-1a2 2 0 1 1 0-4h5a2 2 0 1 1 0 4h-5z" fill="#ECB22E"/></svg>`,
+  telegram: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#26A5E4"/><path d="M22.8 10.2L7.8 15.9L13.1 17.7L20.1 13.1L15.1 18.6L19.9 22.1L22.8 10.2Z" fill="#FFFFFF"/></svg>`,
+  webflow: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#146EF5"/><path d="M24 10L20.4 22H16.8L18.4 16.5H18.3L14.5 22H10.8L8.5 10H12.2L13.4 17.2H13.5L17.3 10H20.3L21.3 17.1H21.4L23 10H24Z" fill="#FFFFFF"/></svg>`,
+  framer: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#141416"/><path d="M10 7H22V13H16L10 7ZM10 13H16L22 19H10V13ZM10 19H16V25L10 19Z" fill="#FFFFFF"/></svg>`,
+  mcp: (sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFEFED" stroke="#141416" stroke-width="1.5"/><path d="M9 12L13 16L9 20M16 20H23" stroke="#141416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+function mountIcons() {
+  document.querySelectorAll("[data-icon]").forEach((el) => {
+    const k = el.getAttribute("data-icon");
+    const sz = el.getAttribute("data-size") || "20";
+    const pfx = el.getAttribute("data-pfx") || "ic";
+    if (ICONS[k]) el.innerHTML = uniqueSvgIds(ICONS[k](sz), pfx);
+  });
+}
+
+function splitHeadline(id, text) {
+  document.getElementById(id).innerHTML = text.split(" ").map((w) => `<span class="w">${w}</span>`).join("");
+}
+
+function animWordsRTL(id, u, dur, t0 = 0.08, stagger = 0.068, wordDur = 0.40) {
+  const spans = document.getElementById(id).querySelectorAll(".w");
+  const exitP = smootherstep(dur - 0.30, dur - 0.02, u);
+  spans.forEach((sp, i) => {
+    const p = easeOutQuint(clamp01((u - (t0 + i * stagger)) / wordDur));
+    const dx = lerp(56, 0, p) - exitP * (50 + i * 6);
+    const op = p * (1 - exitP);
+    const bl = 11 * Math.pow(1 - p, 1.35) + 10 * exitP;
+    setBlurOp(sp, op, bl, `translate3d(${dx.toFixed(2)}px, 0, 0)`);
+  });
+}
+
+function renderCursor(id, u, keys) {
+  const el = document.getElementById(id);
+  const ring = el.querySelector(".ui-cursor-ring");
+  if (!keys.length || u < keys[0].t - 0.15 || u > keys[keys.length - 1].t + 0.5) {
+    el.style.opacity = "0"; return;
+  }
+  const fadeIn = smootherstep(keys[0].t - 0.12, keys[0].t + 0.12, u);
+  const fadeOut = 1 - smootherstep(keys[keys.length - 1].t + 0.18, keys[keys.length - 1].t + 0.48, u);
+  let x = keys[0].x, y = keys[0].y;
+  for (let i = 0; i < keys.length - 1; i++) {
+    if (u >= keys[i].t && u <= keys[i + 1].t) {
+      const f = easeInOutQuint((u - keys[i].t) / Math.max(0.01, keys[i + 1].t - keys[i].t));
+      x = lerp(keys[i].x, keys[i + 1].x, f);
+      y = lerp(keys[i].y, keys[i + 1].y, f);
+      break;
+    } else if (u > keys[i + 1].t) { x = keys[i + 1].x; y = keys[i + 1].y; }
+  }
+  let press = 0, ringScale = 0.2, ringOp = 0;
+  for (const k of keys) {
+    if (k.click) {
+      const d = u - k.t;
+      if (Math.abs(d) < 0.14) press = Math.max(press, Math.exp(-Math.pow(d / 0.055, 2)));
+      if (d >= 0 && d < 0.36) {
+        const rp = easeOutQuint(d / 0.36);
+        ringScale = lerp(0.25, 1.85, rp);
+        ringOp = (1 - rp) * 0.85;
+      }
+    }
+  }
+  el.style.opacity = (fadeIn * fadeOut).toFixed(3);
+  el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1 - 0.18 * press).toFixed(3)})`;
+  ring.style.opacity = ringOp.toFixed(3);
+  ring.style.transform = `scale(${ringScale.toFixed(3)})`;
+}
+
+// ── SLOW CHUNKY PIXELATED 4×4 ORDERED BAYER WEBGL DITHER (ZERO TEXT OVER!) ──
+const DITHER_FRAG = `precision highp float;
+uniform vec2 u_size;
+uniform float u_time;
+uniform float u_top_alpha;
+uniform float u_bot_alpha;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(127.1, 311.7));
+  p += dot(p, p + 34.5);
+  return fract(p.x * p.y);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * vnoise(p);
+    p *= 2.02;
+    a *= 0.5;
+  }
+  return v;
+}
+
+float bayer4(vec2 cellCoord) {
+  vec2 p = mod(floor(cellCoord), 4.0);
+  int idx = int(p.y) * 4 + int(p.x);
+  if (idx == 0)  return  0.0 / 16.0;
+  if (idx == 1)  return  8.0 / 16.0;
+  if (idx == 2)  return  2.0 / 16.0;
+  if (idx == 3)  return 10.0 / 16.0;
+  if (idx == 4)  return 12.0 / 16.0;
+  if (idx == 5)  return  4.0 / 16.0;
+  if (idx == 6)  return 14.0 / 16.0;
+  if (idx == 7)  return  6.0 / 16.0;
+  if (idx == 8)  return  3.0 / 16.0;
+  if (idx == 9)  return 11.0 / 16.0;
+  if (idx == 10) return  1.0 / 16.0;
+  if (idx == 11) return  9.0 / 16.0;
+  if (idx == 12) return 15.0 / 16.0;
+  if (idx == 13) return  7.0 / 16.0;
+  if (idx == 14) return 13.0 / 16.0;
+  return 5.0 / 16.0;
+}
+
+void main() {
+  float cell = 10.0;
+  vec2 px = vec2(gl_FragCoord.x, u_size.y - gl_FragCoord.y);
+  vec2 cellIdx = floor(px / cell);
+  vec2 cellCenter = (cellIdx + 0.5) * cell;
+  vec2 uv = cellCenter / u_size;
+  vec2 localPx = mod(px, cell);
+
+  // Slow calm stepped-feel pixel drift!
+  float slowT = u_time * 0.24;
+
+  // TOP pixelated strip: cleanly ends BEFORE y = 250px (0.23)!
+  float topCov = 0.0;
+  if (u_top_alpha > 0.001) {
+    float wave = 0.145
+      + 0.026 * sin(uv.x * 5.2 - slowT * 1.15)
+      + 0.016 * cos(uv.x * 9.8 + slowT * 0.85)
+      + (fbm(vec2(uv.x * 4.5 + slowT * 0.45, slowT * 0.30)) - 0.5) * 0.045;
+    float d = 1.0 - smoothstep(wave - 0.085, wave + 0.075, uv.y);
+    float b = bayer4(cellIdx);
+    float on = step(b + 0.04, d * 1.06);
+    // Crisp 1px matte grid groove between chunky 9x9px square pixels!
+    float innerSq = step(1.0, localPx.x) * step(1.0, localPx.y);
+    topCov = on * innerSq * u_top_alpha;
+  }
+
+  // BOTTOM pixelated strip: cleanly stays BELOW y = 855px (0.79)!
+  float botCov = 0.0;
+  if (u_bot_alpha > 0.001) {
+    float invY = 1.0 - uv.y;
+    float wave = 0.125
+      + 0.024 * sin(uv.x * 5.4 + slowT * 1.10)
+      + 0.015 * cos(uv.x * 9.2 - slowT * 0.80)
+      + (fbm(vec2(uv.x * 4.5 - slowT * 0.42, 3.1 + slowT * 0.28)) - 0.5) * 0.040;
+    float d = 1.0 - smoothstep(wave - 0.080, wave + 0.070, invY);
+    float b = bayer4(cellIdx);
+    float on = step(b + 0.04, d * 1.06);
+    float innerSq = step(1.0, localPx.x) * step(1.0, localPx.y);
+    botCov = on * innerSq * u_bot_alpha;
+  }
+
+  float alpha = clamp(max(topCov, botCov), 0.0, 1.0);
+  float tone = fbm(vec2(uv.x * 3.8 + slowT * 0.35, uv.y * 4.0));
+  vec3 cDeep = vec3(0.84, 0.29, 0.09);
+  vec3 cMid  = vec3(0.91, 0.365, 0.149);
+  vec3 cWarm = vec3(0.96, 0.48, 0.22);
+  vec3 col = mix(cDeep, cMid, smoothstep(0.25, 0.65, tone));
+  col = mix(col, cWarm, smoothstep(0.65, 0.92, tone) * 0.65);
+
+  gl_FragColor = vec4(col, alpha);
+}`;
+
+const DITHER_VERT = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+let gl = null, glLocs = {};
+function initDitherWebGL() {
+  const canvas = document.getElementById("dither-canvas");
+  gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  if (!gl) return;
+  const compile = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, DITHER_VERT));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, DITHER_FRAG));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a_pos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  glLocs = {
+    size: gl.getUniformLocation(prog, "u_size"),
+    time: gl.getUniformLocation(prog, "u_time"),
+    topA: gl.getUniformLocation(prog, "u_top_alpha"),
+    botA: gl.getUniformLocation(prog, "u_bot_alpha"),
+  };
+}
+function renderDither(t, topAlpha, botAlpha) {
+  if (!gl) return;
+  gl.viewport(0, 0, 1920, 1080);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  if (topAlpha <= 0.002 && botAlpha <= 0.002) return;
+  gl.uniform2f(glLocs.size, 1920, 1080);
+  gl.uniform1f(glLocs.time, t);
+  gl.uniform1f(glLocs.topA, clamp01(topAlpha));
+  gl.uniform1f(glLocs.botA, clamp01(botAlpha));
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+// ── PROGRESSIVE SVG PATHS + COMETS (CARD FIRST -> PATH SECOND!) ─────────
+const PATH_LEN = {};
+function regPath(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const len = el.getTotalLength();
+  PATH_LEN[id] = len;
+  el.style.strokeDasharray = `${len.toFixed(1)} ${len.toFixed(1)}`;
+  el.style.strokeDashoffset = len.toFixed(1);
+  el.setAttribute("opacity", "0");
+}
+function drawPathProg(id, u, tStart, dur) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const len = PATH_LEN[id] || 100;
+  if (u <= tStart) {
+    el.setAttribute("opacity", "0");
+    el.style.strokeDashoffset = len.toFixed(1);
+    return;
+  }
+  const p = easeOutQuint(clamp01((u - tStart) / dur));
+  el.setAttribute("opacity", "1");
+  el.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function createCometRig(groupId, pathId, color, widthScale = 1.0) {
+  const g = document.getElementById(groupId);
+  const pathEl = document.getElementById(pathId);
+  const totalLen = pathEl.getTotalLength();
+  const SEGS = 12, lines = [], styles = [];
+  for (let i = 0; i < SEGS; i++) {
+    const f = i / SEGS;
+    const ln = document.createElementNS(SVG_NS, "line");
+    ln.setAttribute("stroke", f < 0.25 ? "#FFF1E6" : color);
+    ln.setAttribute("stroke-linecap", "round");
+    ln.setAttribute("stroke-width", ((3.2 - f * 2.2) * widthScale).toFixed(2));
+    ln.setAttribute("opacity", "0");
+    g.appendChild(ln);
+    lines.push(ln);
+    styles.push({ baseA: Math.pow(1 - f, 1.55) * 0.94 });
+  }
+  const head = document.createElementNS(SVG_NS, "circle");
+  head.setAttribute("r", (2.1 * widthScale).toFixed(2));
+  head.setAttribute("fill", "#FFFFFF");
+  head.setAttribute("opacity", "0");
+  g.appendChild(head);
+  return { pathEl, totalLen, lines, styles, head };
+}
+function updateCometRig(rig, u, dur, pause, delay, tailLen) {
+  const cycle = dur + pause;
+  const elapsed = u - delay;
+  if (elapsed < 0) {
+    rig.head.setAttribute("opacity", "0");
+    rig.lines.forEach((l) => l.setAttribute("opacity", "0"));
+    return;
+  }
+  const lc = elapsed % cycle;
+  if (lc > dur) {
+    rig.head.setAttribute("opacity", "0");
+    rig.lines.forEach((l) => l.setAttribute("opacity", "0"));
+    return;
+  }
+  const p = lc / dur;
+  const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const headDist = eased * (rig.totalLen + tailLen);
+  const vis = headDist >= 0 && headDist <= rig.totalLen;
+  if (vis) {
+    const pt = rig.pathEl.getPointAtLength(clamp(headDist, 0, rig.totalLen));
+    rig.head.setAttribute("cx", pt.x.toFixed(2));
+    rig.head.setAttribute("cy", pt.y.toFixed(2));
+    rig.head.setAttribute("opacity", "1");
+  } else {
+    rig.head.setAttribute("opacity", "0");
+  }
+  const step = tailLen / rig.lines.length;
+  for (let i = 0; i < rig.lines.length; i++) {
+    const dA = headDist - i * step, dB = headDist - (i + 1) * step;
+    const ln = rig.lines[i];
+    if (dA <= 0 || dB >= rig.totalLen) { ln.setAttribute("opacity", "0"); continue; }
+    const pA = rig.pathEl.getPointAtLength(clamp(dA, 0, rig.totalLen));
+    const pB = rig.pathEl.getPointAtLength(clamp(dB, 0, rig.totalLen));
+    ln.setAttribute("x1", pB.x.toFixed(2)); ln.setAttribute("y1", pB.y.toFixed(2));
+    ln.setAttribute("x2", pA.x.toFixed(2)); ln.setAttribute("y2", pA.y.toFixed(2));
+    ln.setAttribute("opacity", rig.styles[i].baseA.toFixed(3));
+  }
+}
+
+let TL = null, s02BrandLen = 1400, s02WmW = 540, s06SegRects = [], s07TabRects = [], s02BtnRect = null, s04BtnRect = null, s10BtnRect = null;
+const COMETS = {};
+
+async function init() {
+  const resp = await fetch("./timeline.json");
+  TL = await resp.json();
+  await document.fonts.ready;
+  mountIcons();
+
+  ["s02-brand-stroke", "s02-brand-fill", "s06-sb-mark", "s10-stroke-a", "s10-path-a", "s10-path-b"].forEach((id) => {
+    document.getElementById(id).setAttribute("d", BRAND_MARK_PATH);
+  });
+
+  splitHeadline("s03-head", "Drop a URL. Live in 30 seconds.");
+  splitHeadline("s04-title", "Every AI answer, traced to its source.");
+  splitHeadline("s05-head", "See who AI names — and why you're missing.");
+  splitHeadline("s06-head", "Fix crawler blockers. Ship 3 actions a week.");
+  splitHeadline("s07-head", "Honest drafts. Always posted by you.");
+  splitHeadline("s08-head", "Real weekly proof. Right in your inbox.");
+  splitHeadline("s09-head", "Built for day one. Ready to scale.");
+
+  document.getElementById("s03-leds").innerHTML = Array.from({ length: 18 }, (_, i) => `<div id="s03-led-${i}" class="s03-led"></div>`).join("");
+
+  // Temporarily display scenes to measure exact DOM coordinates for 0.0px cursor accuracy!
+  ["s02_brand_hero", "s04_flowchart", "s06_readiness_plan", "s07_content_reply", "s09_ecosystem_roadmap", "s10_closing"].forEach((id) => {
+    document.getElementById(`scene-${id}`).style.display = "flex";
+  });
+
+  s02BrandLen = document.getElementById("s02-brand-stroke").getTotalLength() || 1400;
+  s02WmW = document.getElementById("s02-wordmark").getBoundingClientRect().width || 540;
+  const r02 = document.getElementById("s02-cta-btn").getBoundingClientRect();
+  s02BtnRect = { cx: r02.left + r02.width / 2, cy: r02.top + r02.height / 2 };
+  const r04 = document.getElementById("s04-copy-btn").getBoundingClientRect();
+  s04BtnRect = { cx: r04.left + r04.width / 2, cy: r04.top + r04.height / 2 };
+  s06SegRects = [0, 1, 2].map((i) => {
+    const r = document.getElementById(`s06-so-${i}`).getBoundingClientRect();
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+  });
+  const dockRect = document.getElementById("s07-dock").getBoundingClientRect();
+  s07TabRects = [0, 1, 2, 3].map((i) => {
+    const r = document.getElementById(`s07-dt-${i}`).getBoundingClientRect();
+    return { x: r.left - dockRect.left - 6, w: r.width, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+  });
+  document.getElementById("s10-phase-b").style.opacity = "1";
+  const r10 = document.getElementById("s10-cta").getBoundingClientRect();
+  s10BtnRect = { cx: r10.left + r10.width / 2, cy: r10.top + r10.height / 2 };
+
+  ["s04-p1-l", "s04-p1-c", "s04-p1-r", "s04-p2-l", "s04-p2-c", "s04-p2-r", "s04-p3-g", "s04-p3-b",
+   "s09-p-top", "s09-p-arch", "s09-p-left", "s09-p-right", "s09-p-sub", "s09-p-bus", "s09-p-down"].forEach(regPath);
+
+  COMETS.s04_1c = createCometRig("s04-beam-1c", "s04-p1-c", "#E85D26", 1.15);
+  COMETS.s04_1r = createCometRig("s04-beam-1r", "s04-p1-r", "#E85D26", 0.95);
+  COMETS.s04_2c = createCometRig("s04-beam-2c", "s04-p2-c", "#E85D26", 1.15);
+  COMETS.s04_2l = createCometRig("s04-beam-2l", "s04-p2-l", "#E85D26", 0.95);
+  COMETS.s04_3b = createCometRig("s04-beam-3b", "s04-p3-b", "#E85D26", 1.25);
+
+  COMETS.s09_l = createCometRig("s09-b-left",  "s09-p-left",  "#10A37F", 1.32);
+  COMETS.s09_r = createCometRig("s09-b-right", "s09-p-right", "#E85D26", 1.32);
+  COMETS.s09_a = createCometRig("s09-b-arch",  "s09-p-arch",  "#E85D26", 1.25);
+  COMETS.s09_d = createCometRig("s09-b-down",  "s09-p-down",  "#E85D26", 1.35);
+
+  initDitherWebGL();
+  window.renderAt(0);
+  window.__READY__ = true;
+}
+
+function renderSceneEnvelope(sc, t) {
+  const el = document.getElementById(`scene-${sc.id}`);
+  const active = t >= sc.t_start - 0.02 && t <= sc.t_end + 0.02;
+  if (!active) { el.style.display = "none"; return null; }
+  el.style.display = "flex";
+  const u = t - sc.t_start;
+  const ov = TL.overlap_s;
+  const inP = sc.index === 1 ? smootherstep(0, 0.14, u) : smootherstep(0, ov, u);
+  const outP = sc.index === TL.scenes.length ? 0 : smootherstep(sc.dur - ov, sc.dur, u);
+  const op = inP * (1 - outP);
+  const dx = (sc.index === 1 ? 0 : lerp(48, 0, inP)) - lerp(0, 48, outP);
+  el.style.opacity = op.toFixed(4);
+  el.style.transform = `translate3d(${dx.toFixed(2)}px, 0, 0)`;
+  return { u, dur: sc.dur, op };
+}
+
+// ── S01: GOOGLE SEARCH (PAN) -> CHATGPT (PAN) -> 0/17 BIG-FONT -> FULL-SCREEN CHAT ──
+function renderS01(u) {
+  // Beat 1A: Google Search UI (0.00 -> 2.35s) with 3D macro pan across #1 rank!
+  const gOut = smootherstep(2.05, 2.35, u);
+  const gEl = document.getElementById("s01-google");
+  gEl.style.opacity = (1 - gOut).toFixed(4);
+  gEl.style.transform = `translate3d(${(-gOut * 140).toFixed(1)}px, 0, 0)`;
+  const gPan = easeInOutQuint(clamp01(u / 2.25));
+  document.getElementById("s01-google-cam").style.transform =
+    `perspective(1800px) rotateX(${lerp(8, 2, gPan).toFixed(2)}deg) rotateY(${lerp(-6, 1, gPan).toFixed(2)}deg) translate3d(${lerp(90, -25, gPan).toFixed(1)}px, ${lerp(65, 5, gPan).toFixed(1)}px, 0) scale(${lerp(1.28, 1.12, gPan).toFixed(4)})`;
+
+  // Beat 1B: ChatGPT UI (2.10 -> 5.30s) with 3D camera panning cleanly inside full frame!
+  const cIn = smootherstep(2.05, 2.35, u);
+  const cOut = smootherstep(5.00, 5.28, u);
+  const cEl = document.getElementById("s01-chatgpt");
+  cEl.style.opacity = (cIn * (1 - cOut)).toFixed(4);
+  cEl.style.transform = `translate3d(${(lerp(140, 0, cIn) - cOut * 120).toFixed(1)}px, 0, 0)`;
+  const cPan = easeInOutQuint(clamp01((u - 2.30) / 2.65));
+  document.getElementById("s01-cgpt-cam").style.transform =
+    `perspective(1900px) rotateX(${lerp(3.5, 0.8, cPan).toFixed(2)}deg) rotateY(${lerp(3.0, -1.0, cPan).toFixed(2)}deg) translate3d(${lerp(-14, 10, cPan).toFixed(1)}px, ${lerp(12, -16, cPan).toFixed(1)}px, 0) scale(${lerp(1.01, 1.07, cPan).toFixed(4)})`;
+  [2.55, 2.95, 3.35, 3.75].forEach((t0, i) => {
+    const rp = easeOutQuint(clamp01((u - t0) / 0.36));
+    setBlurOp(document.getElementById(`s01-cg-r${i}`), rp, 8 * (1 - rp), `translate3d(${lerp(36, 0, rp).toFixed(1)}px, 0, 0)`);
+  });
+
+  // Beat 1C: Monumental 240px "0 / 17" Dark Kinetic Flash (5.05 -> 6.75s)!
+  const zIn = smootherstep(5.05, 5.26, u);
+  const zOut = smootherstep(6.48, 6.75, u);
+  const zEl = document.getElementById("s01-zero-flash");
+  zEl.style.opacity = (zIn * (1 - zOut)).toFixed(4);
+  const zPop = easeOutBack(clamp01((u - 5.10) / 0.42), 1.32);
+  document.getElementById("s01-zf-num").style.transform = `scale(${lerp(0.84, 1.0, zPop).toFixed(4)})`;
+  const zsP = easeOutQuint(clamp01((u - 5.28) / 0.34));
+  setBlurOp(document.getElementById("s01-zf-sub"), zsP, 8 * (1 - zsP), `translate3d(0, ${lerp(22, 0, zsP).toFixed(1)}px, 0)`);
+  const ziP = easeOutQuint(clamp01((u - 5.42) / 0.34));
+  setBlurOp(document.getElementById("s01-zf-icons"), ziP, 8 * (1 - ziP), `translate3d(0, ${lerp(20, 0, ziP).toFixed(1)}px, 0)`);
+
+  // Beat 1D: Full-Screen Edge-to-Edge Group Chat (6.52 -> 11.35s, ZERO box/shadow!)
+  const fIn = smootherstep(6.52, 6.80, u);
+  const fEl = document.getElementById("s01-fullchat");
+  fEl.style.opacity = fIn.toFixed(4);
+  const fcCamP = easeOutQuint(clamp01((u - 6.60) / 4.20));
+  document.getElementById("s01-fc-cam").style.transform = `scale(${lerp(1.00, 1.035, fcCamP).toFixed(4)})`;
+
+  const popTurn = (id, t0, fromRight) => {
+    const p = easeOutQuint(clamp01((u - t0) / 0.40));
+    const dx = fromRight ? lerp(36, 0, p) : lerp(-36, 0, p);
+    setBlurOp(document.getElementById(id), p, 7 * (1 - p), `translate3d(${dx.toFixed(1)}px, ${lerp(24, 0, p).toFixed(1)}px, 0)`);
+  };
+  popTurn("fc-t-maya",  6.72, true);
+  popTurn("fc-t-liam",  7.18, false);
+  popTurn("fc-t-vikas", 7.66, false);
+}
+
+// ── S02: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + CLEAN WHITE HERO BELOW ──
+function renderS02(u) {
+  const drawP = easeOutQuart(clamp01((u - 0.08) / 0.56));
+  const fillP = smootherstep(0.50, 0.80, u);
+  const strokeEl = document.getElementById("s02-brand-stroke");
+  strokeEl.style.strokeDasharray = s02BrandLen.toFixed(1);
+  strokeEl.style.strokeDashoffset = (s02BrandLen * (1 - drawP)).toFixed(1);
+  strokeEl.style.opacity = (1 - fillP * 0.94).toFixed(3);
+  document.getElementById("s02-brand-fill").style.opacity = fillP.toFixed(3);
+
+  const splitP = easeOutQuint(clamp01((u - 0.64) / 0.56));
+  const markW = 154, gap = 24, totalW = markW + gap + s02WmW;
+  const markFinalX = -totalW / 2 + markW / 2;
+  const wmFinalX = -totalW / 2 + markW + gap + s02WmW / 2;
+  const markIn = easeOutQuint(clamp01((u - 0.04) / 0.34));
+  setBlurOp(document.getElementById("s02-mark-wrap"), markIn, 8 * (1 - markIn), `translate3d(${lerp(0, markFinalX, splitP).toFixed(1)}px, 0, 0)`);
+
+  document.getElementById("s02-wordmark-clip").style.transform = `translate3d(${wmFinalX.toFixed(1)}px, 0, 0)`;
+  const wmP = easeOutQuint(clamp01((u - 0.72) / 0.52));
+  const wmEl = document.getElementById("s02-wordmark");
+  wmEl.style.clipPath = `inset(0 ${((1 - wmP) * 100).toFixed(2)}% 0 0)`;
+  setBlurOp(wmEl, wmP, 10 * (1 - wmP), `translate3d(${lerp(42, 0, wmP).toFixed(1)}px, 0, 0)`);
+
+  const kIn = easeOutQuint(clamp01((u - 1.18) / 0.48));
+  setBlurOp(document.getElementById("s02-k-row"), kIn, 9 * (1 - kIn), `translate3d(${lerp(52, 0, kIn).toFixed(1)}px, 0, 0)`);
+
+  const ePos = easeInOutQuint(clamp01((u - 2.05) / 0.46))
+             + easeInOutQuint(clamp01((u - 3.05) / 0.46))
+             + easeInOutQuint(clamp01((u - 4.05) / 0.46));
+  for (let i = 0; i < 4; i++) {
+    const d = i - ePos, ad = Math.abs(d);
+    const op = clamp01(1 - ad * 0.85) * (ad < 1.35 ? 1 : 0);
+    setBlurOp(document.getElementById(`s02-es-${i}`), op, ad * 5.2, `translate3d(0, ${(d * 78).toFixed(1)}px, 0) scale(${lerp(1.0, 0.84, clamp01(ad)).toFixed(3)})`);
+  }
+
+  const barIn = easeOutQuint(clamp01((u - 1.72) / 0.48));
+  setBlurOp(document.getElementById("s02-url-bar"), barIn, 8 * (1 - barIn), `translate3d(0, ${lerp(24, 0, barIn).toFixed(1)}px, 0)`);
+  document.getElementById("s02-typed-url").textContent = typeSlice("snapicon.dev", u, 2.10, 15);
+  document.getElementById("s02-url-caret").style.opacity = (u >= 2.05 && u < 3.65 && Math.floor(u * 2.6) % 2 === 0) ? "1" : "0";
+
+  const bt = s02BtnRect || { cx: 1210, cy: 840 };
+  renderCursor("s02-cursor", u, [
+    { t: 3.55, x: bt.cx + 150, y: bt.cy + 130 },
+    { t: 4.15, x: bt.cx, y: bt.cy },
+    { t: 4.20, x: bt.cx, y: bt.cy, click: true },
+    { t: 5.10, x: bt.cx + 28, y: bt.cy + 26 },
+  ]);
+  const press = Math.exp(-Math.pow((u - 4.20) / 0.08, 2));
+  document.getElementById("s02-cta-btn").style.transform = `scale(${(1 - 0.045 * press).toFixed(4)})`;
+}
+
+// ── S03: 30-SECOND SMART ONBOARDING (KEPT & ELEVATED, ZERO DROP SHADOWS!) ──
+function renderS03(u, dur) {
+  const camP = easeOutQuint(clamp01(u / 6.5));
+  document.getElementById("s03-cam").style.transform = `scale(${lerp(0.96, 1.02, camP).toFixed(4)})`;
+
+  animWordsRTL("s03-head", u, dur, 0.08, 0.068, 0.38);
+
+  const stPos = smootherstep(3.45, 3.85, u) + smootherstep(6.05, 6.45, u);
+  document.getElementById("s03-step-thumb").style.transform = `translate3d(${(stPos * 192).toFixed(2)}px, 0, 0)`;
+  for (let i = 0; i < 3; i++) {
+    document.getElementById(`s03-st-${i}`).style.color = Math.abs(stPos - i) < 0.45 ? "#141416" : "#5E626E";
+  }
+
+  const pIn = easeOutQuint(clamp01((u - 0.30) / 0.50));
+  setBlurOp(document.getElementById("s03-plate-wrap"), pIn, 9 * (1 - pIn), `translate3d(0, ${lerp(22, 0, pIn).toFixed(1)}px, 0)`);
+
+  const scanP = easeInOutQuint(clamp01((u - 0.85) / 3.45));
+  const pct = Math.round(scanP * 100);
+  document.getElementById("s03-pct").textContent = `${pct}%`;
+  const dot = document.getElementById("s03-dot");
+  dot.style.background = pct >= 100 ? "#19BD55" : "#E85D26";
+  let stTxt = "Reading snapicon.dev & /pricing…";
+  if (pct < 38) stTxt = typeSlice("Reading snapicon.dev & /pricing…", u, 0.72, 34);
+  else if (pct >= 100) stTxt = "Setup complete · First scan running";
+  document.getElementById("s03-status").textContent = stTxt;
+
+  const lit = Math.round(scanP * 18);
+  for (let i = 0; i < 18; i++) {
+    document.getElementById(`s03-led-${i}`).style.background = i < lit ? (pct >= 100 ? "#19BD55" : "#E85D26") : "rgba(20,20,22,0.09)";
+  }
+
+  const stripIn = easeOutQuint(clamp01((u - 3.95) / 0.48));
+  setBlurOp(document.getElementById("s03-spec-strip"), stripIn, 8 * (1 - stripIn), `translate3d(0, ${lerp(22, 0, stripIn).toFixed(1)}px, 0)`);
+}
+
+// ── S04: CITATION WORKFLOW (CARD FIRST -> PATH SECOND; CAMERA FOLLOW!) ───
+function renderS04(u, dur) {
+  animWordsRTL("s04-title", u, dur, 0.06, 0.068, 0.38);
+
+  // Subtle camera follow panning slightly downward/right as circuit completes
+  const follow = easeInOutQuint(clamp01((u - 2.30) / 1.40));
+  document.getElementById("s04-cam").style.transform = `translate3d(${lerp(20, -28, follow).toFixed(1)}px, ${lerp(18, -14, follow).toFixed(1)}px, 0) scale(${lerp(1.01, 1.04, follow).toFixed(4)})`;
+
+  const metaIn = easeOutQuint(clamp01((u - 0.45) / 0.46));
+  setBlurOp(document.getElementById("s04-left-meta"), metaIn, 8 * (1 - metaIn), `translate3d(${lerp(-32, 0, metaIn).toFixed(1)}px, 0, 0)`);
+  const swapEng = u >= 3.90;
+  document.getElementById("s04-n1-ic-0").style.display = swapEng ? "none" : "inline-flex";
+  document.getElementById("s04-n1-ic-1").style.display = swapEng ? "inline-flex" : "none";
+  document.getElementById("s04-live-lbl").textContent = swapEng ? "Perplexity citation mapped" : "Sources checked · 30 URLs";
+
+  // 1. Node 1 FIRST (0.28s)
+  const n1P = easeOutBack(clamp01((u - 0.28) / 0.42), 1.32);
+  const n1Op = easeOutQuint(clamp01((u - 0.28) / 0.26));
+  setBlurOp(document.getElementById("s04-node1"), n1Op, 8 * (1 - n1Op), `scale(${lerp(0.86, 1.0, n1P).toFixed(4)})`);
+
+  // 2. Path 1 draws SECOND (0.72 -> 1.12s)
+  drawPathProg("s04-p1-c", u, 0.72, 0.36);
+  drawPathProg("s04-p1-l", u, 0.80, 0.34);
+  drawPathProg("s04-p1-r", u, 0.80, 0.34);
+
+  // 3. Node 2 lands (1.10s)
+  const n2P = easeOutQuint(clamp01((u - 1.10) / 0.44));
+  setBlurOp(document.getElementById("s04-node2"), n2P, 9 * (1 - n2P), `translate3d(0, ${lerp(-14, 0, n2P).toFixed(1)}px, 0)`);
+
+  // 4. Path 2 draws AFTER Node 2 (1.62 -> 2.02s)
+  drawPathProg("s04-p2-c", u, 1.62, 0.36);
+  drawPathProg("s04-p2-l", u, 1.70, 0.34);
+  drawPathProg("s04-p2-r", u, 1.70, 0.34);
+
+  // 5. Node 3 lands (2.02s)
+  const n3P = easeOutBack(clamp01((u - 2.02) / 0.38), 1.28);
+  const n3Op = easeOutQuint(clamp01((u - 2.02) / 0.26));
+  setBlurOp(document.getElementById("s04-node3"), n3Op, 8 * (1 - n3Op), `scale(${lerp(0.90, 1.0, n3P).toFixed(4)})`);
+
+  // 6. Path 3 S-Curve draws AFTER Node 3 (2.46 -> 2.90s)
+  drawPathProg("s04-p3-b", u, 2.46, 0.42);
+  drawPathProg("s04-p3-g", u, 2.54, 0.40);
+
+  // 7. Node 4 glides in (2.88s)
+  const n4P = easeOutQuint(clamp01((u - 2.88) / 0.44));
+  setBlurOp(document.getElementById("s04-node4"), n4P, 9 * (1 - n4P), `translate3d(${lerp(48, 0, n4P).toFixed(1)}px, 0, 0)`);
+
+  for (let i = 0; i < 4; i++) {
+    const lp = easeOutQuint(clamp01((u - (3.18 + i * 0.24)) / 0.34));
+    setBlurOp(document.getElementById(`s04-dl-${i}`), lp, 6 * (1 - lp), `translate3d(${lerp(20, 0, lp).toFixed(1)}px, 0, 0)`);
+  }
+
+  updateCometRig(COMETS.s04_1c, u, 1.25, 0.85, 1.12, 34);
+  updateCometRig(COMETS.s04_1r, u, 1.50, 1.10, 1.40, 28);
+  updateCometRig(COMETS.s04_2c, u, 1.25, 0.85, 2.06, 34);
+  updateCometRig(COMETS.s04_2l, u, 1.50, 1.10, 2.38, 28);
+  updateCometRig(COMETS.s04_3b, u, 1.60, 0.80, 2.92, 44);
+
+  const bt = s04BtnRect || { cx: 1510, cy: 610 };
+  const cxAdj = bt.cx - 28 * follow, cyAdj = bt.cy - 14 * follow;
+  renderCursor("s04-cursor", u, [
+    { t: 4.88, x: cxAdj + 140, y: cyAdj + 120 },
+    { t: 5.40, x: cxAdj, y: cyAdj },
+    { t: 5.45, x: cxAdj, y: cyAdj, click: true },
+    { t: 6.25, x: cxAdj + 32, y: cyAdj + 24 },
+  ]);
+  document.getElementById("s04-copy-lbl").textContent = u >= 5.45 ? "Copied ✓" : "Copy draft";
+}
+
+// ── S05: FULL-BLEED PERPLEXITY/GEMINI AUDIT + 3D CAMERA PAN ──────────────
+function renderS05(u, dur) {
+  animWordsRTL("s05-head", u, dur, 0.06, 0.065, 0.38);
+
+  // Subtle zero-clip camera glide from Left Share-of-Voice -> Right Ranked Source Gaps!
+  const panP = easeInOutQuint(clamp01((u - 2.70) / 1.35));
+  document.getElementById("s05-cam").style.transform =
+    `translate3d(${lerp(14, -14, panP).toFixed(1)}px, 0, 0) scale(${lerp(1.015, 1.01, panP).toFixed(4)})`;
+
+  const targets = [59, 53, 47, 35];
+  for (let i = 0; i < 5; i++) {
+    const ip = easeOutQuint(clamp01((u - (0.35 + i * 0.13)) / 0.42));
+    setBlurOp(document.getElementById(`s05-bi-${i}`), ip, 7 * (1 - ip), `translate3d(${lerp(36, 0, ip).toFixed(1)}px, 0, 0)`);
+    if (i < 4) {
+      const bp = easeOutQuint(clamp01((u - (0.50 + i * 0.15)) / 0.68));
+      document.getElementById(`s05-bar-${i}`).style.width = `${(targets[i] * bp).toFixed(2)}%`;
+      document.getElementById(`s05-bv-${i}`).textContent = `${Math.round(targets[i] * bp)}%`;
+    }
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const lp = easeOutQuint(clamp01((u - (1.40 + i * 0.22)) / 0.45));
+    setBlurOp(document.getElementById(`s05-lr-${i}`), lp, 8 * (1 - lp), `translate3d(${lerp(42, 0, lp).toFixed(1)}px, 0, 0)`);
+  }
+}
+
+// ── S06: FULL-SCREEN REAL CITEMERIT DASHBOARD SHELL + CAMERA PAN ─────────
+function renderS06(u, dur) {
+  animWordsRTL("s06-head", u, dur, 0.06, 0.065, 0.38);
+
+  // Subtle macro camera pan from Left Readiness Audit -> Right Action Plan!
+  const panP = easeInOutQuint(clamp01((u - 1.90) / 0.85));
+  document.getElementById("s06-cam").style.transform =
+    `translate3d(${lerp(36, 0, panP).toFixed(1)}px, 0, 0) scale(${lerp(1.06, 1.00, panP).toFixed(4)})`;
+
+  const scP = easeOutQuint(clamp01((u - 0.55) / 1.55));
+  const scVal = Math.round(lerp(48, 100, scP));
+  document.getElementById("s06-score").textContent = scVal;
+  const ring = document.getElementById("s06-ring");
+  ring.setAttribute("stroke-dashoffset", (703.7 * (1 - scVal / 100)).toFixed(1));
+  ring.setAttribute("stroke", scVal >= 96 ? "#19BD55" : "#E85D26");
+
+  const b3 = document.getElementById("s06-b3"), b4 = document.getElementById("s06-b4");
+  if (u >= 1.35) { b3.className = "cm-pill cm-pill--green"; b3.textContent = "Pass"; }
+  else { b3.className = "cm-pill cm-pill--amber"; b3.textContent = "Fixing"; }
+  if (u >= 1.75) { b4.className = "cm-pill cm-pill--green"; b4.textContent = "Pass"; }
+  else { b4.className = "cm-pill cm-pill--amber"; b4.textContent = "Fixing"; }
+
+  [0.55, 0.85, 1.15].forEach((t0, i) => {
+    const ap = easeOutQuint(clamp01((u - t0) / 0.44));
+    setBlurOp(document.getElementById(`s06-a${i}`), ap, 8 * (1 - ap), `translate3d(${lerp(44, 0, ap).toFixed(1)}px, 0, 0)`);
+  });
+
+  const cDoing = s06SegRects[1] || { cx: 1700, cy: 256 };
+  const cDone  = s06SegRects[2] || { cx: 1778, cy: 256 };
+  renderCursor("s06-cursor", u, [
+    { t: 2.15, x: cDoing.cx + 70, y: cDoing.cy + 140 },
+    { t: 2.75, x: cDoing.cx, y: cDoing.cy },
+    { t: 2.80, x: cDoing.cx, y: cDoing.cy, click: true },
+    { t: 3.18, x: cDoing.cx, y: cDoing.cy },
+    { t: 3.60, x: cDone.cx, y: cDone.cy },
+    { t: 3.65, x: cDone.cx, y: cDone.cy, click: true },
+    { t: 4.55, x: cDone.cx + 28, y: cDone.cy + 26 },
+  ]);
+
+  const segPos = smootherstep(2.77, 3.06, u) + smootherstep(3.62, 3.92, u);
+  const thumb = document.getElementById("s06-seg-thumb");
+  thumb.style.transform = `translate3d(${(segPos * 78).toFixed(2)}px, 0, 0)`;
+  const isDone = segPos > 1.55;
+  thumb.style.background = isDone ? "#16A34A" : "#FFFFFF";
+  document.getElementById("s06-so-0").style.color = segPos < 0.5 ? "#141416" : "#5E626E";
+  document.getElementById("s06-so-1").style.color = (segPos >= 0.5 && segPos <= 1.55) ? "#141416" : "#5E626E";
+  document.getElementById("s06-so-2").style.color = isDone ? "#FFFFFF" : "#5E626E";
+}
+
+// ── S07: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + CLEAN WHITE STUDIO BELOW ──
+function renderS07(u, dur) {
+  animWordsRTL("s07-head", u, dur, 0.08, 0.068, 0.38);
+
+  const tabPos = easeInOutQuint(clamp01((u - 3.08) / 0.38))
+               + easeInOutQuint(clamp01((u - 5.43) / 0.38))
+               + easeInOutQuint(clamp01((u - 7.13) / 0.38));
+
+  const idxLo = Math.min(2, Math.floor(tabPos)), frac = tabPos - idxLo;
+  if (s07TabRects.length === 4) {
+    const px = lerp(s07TabRects[idxLo].x, s07TabRects[idxLo + 1].x, frac);
+    const pw = lerp(s07TabRects[idxLo].w, s07TabRects[idxLo + 1].w, frac);
+    const pill = document.getElementById("s07-dock-pill");
+    pill.style.width = `${pw.toFixed(1)}px`;
+    pill.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
+
+    renderCursor("s07-cursor", u, [
+      { t: 2.35, x: s07TabRects[0].cx + 80, y: s07TabRects[0].cy + 130 },
+      { t: 3.05, x: s07TabRects[1].cx, y: s07TabRects[1].cy },
+      { t: 3.10, x: s07TabRects[1].cx, y: s07TabRects[1].cy, click: true },
+      { t: 4.85, x: s07TabRects[1].cx + 12, y: s07TabRects[1].cy + 16 },
+      { t: 5.40, x: s07TabRects[2].cx, y: s07TabRects[2].cy },
+      { t: 5.45, x: s07TabRects[2].cx, y: s07TabRects[2].cy, click: true },
+      { t: 6.55, x: s07TabRects[2].cx + 12, y: s07TabRects[2].cy + 16 },
+      { t: 7.10, x: s07TabRects[3].cx, y: s07TabRects[3].cy },
+      { t: 7.15, x: s07TabRects[3].cx, y: s07TabRects[3].cy, click: true },
+      { t: 8.60, x: s07TabRects[3].cx + 55, y: s07TabRects[3].cy + 85 },
+    ]);
+  }
+
+  for (let i = 0; i < 4; i++) {
+    const active = Math.abs(tabPos - i) < 0.5;
+    document.getElementById(`s07-dt-${i}`).style.color = active ? "#FFFFFF" : "#5E626E";
+    const diff = i - tabPos, ad = Math.abs(diff);
+    setBlurOp(document.getElementById(`s07-v-${i}`), clamp01(1 - ad * 1.45), ad * 9, `translate3d(${(diff * 80).toFixed(1)}px, 0, 0)`);
+  }
+
+  const v0Txt = "Animate only icons that respond to a real action — like save, copy, or notify. Respect prefers-reduced-motion so motion clarifies instead of distracting.";
+  document.getElementById("s07-type-0").textContent = typeSlice(v0Txt, u, 0.55, 68);
+  document.getElementById("s07-caret-0").style.opacity = (u >= 0.55 && u < 3.05 && Math.floor(u * 2.6) % 2 === 0) ? "1" : "0";
+}
+
+// ── S08: FULL-BLEED PROOF CURVE + HAIRLINE MONDAY EMAIL PANE ─────────────
+function renderS08(u, dur) {
+  animWordsRTL("s08-head", u, dur, 0.06, 0.068, 0.38);
+
+  const drawP = easeInOutQuint(clamp01((u - 0.50) / 2.25));
+  const splitP = easeInOutQuint(clamp01((u - 2.60) / 0.80));
+  document.getElementById("s08-chart-zone").style.transform =
+    `scale(${lerp(1.06, 0.92, splitP).toFixed(4)})`;
+  document.getElementById("s08-clip-rect").setAttribute("width", (drawP * 1280).toFixed(1));
+
+  [1.00, 1.65, 2.25].forEach((t0, i) => {
+    const mp = easeOutBack(clamp01((u - t0) / 0.36), 1.25);
+    const op = easeOutQuint(clamp01((u - t0) / 0.24));
+    const g = document.getElementById(`s08-mk-${i + 1}`);
+    g.setAttribute("opacity", op.toFixed(3));
+    g.setAttribute("transform", `translate(0, ${lerp(12, 0, mp).toFixed(1)})`);
+  });
+
+  const dOp = easeOutQuint(clamp01((u - 2.50) / 0.30));
+  setBlurOp(document.getElementById("s08-delta-pill"), dOp, 6 * (1 - dOp));
+
+  const paneEl = document.getElementById("s08-digest-pane");
+  paneEl.style.transform = `translate3d(${lerp(590, 0, splitP).toFixed(1)}px, 0, 0)`;
+  paneEl.style.opacity = smootherstep(2.55, 2.95, u).toFixed(4);
+}
+
+// ── S09: KEPT APPHUB ROUTER + FLAT V1-V3 STRIP (BOTTOM DITHER CLEAR!) ────
+function renderS09(u, dur) {
+  animWordsRTL("s09-head", u, dur, 0.06, 0.068, 0.38);
+
+  const rtP = easeOutQuint(clamp01((u - 0.22) / 0.45));
+  setBlurOp(document.getElementById("s09-router-stage"), rtP, 9 * (1 - rtP), `translate3d(0, ${lerp(18, 0, rtP).toFixed(1)}px, 0)`);
+
+  [0.54, 0.40, 0.28, 0.40, 0.54].forEach((t0, i) => {
+    const p = easeOutBack(clamp01((u - t0) / 0.38), 1.30);
+    const op = easeOutQuint(clamp01((u - t0) / 0.24));
+    setBlurOp(document.getElementById(`s09-nd-${i}`), op, 7 * (1 - op), `scale(${lerp(0.78, 1.0, p).toFixed(4)})`);
+  });
+
+  drawPathProg("s09-p-left",  u, 0.72, 0.44);
+  drawPathProg("s09-p-right", u, 0.72, 0.44);
+  drawPathProg("s09-p-arch",  u, 0.80, 0.46);
+  drawPathProg("s09-p-down",  u, 0.86, 0.38);
+  drawPathProg("s09-p-top",   u, 0.90, 0.36);
+  drawPathProg("s09-p-sub",   u, 0.92, 0.42);
+  drawPathProg("s09-p-bus",   u, 0.94, 0.38);
+
+  updateCometRig(COMETS.s09_l, u, 1.50, 0.65, 1.18, 56);
+  updateCometRig(COMETS.s09_r, u, 1.50, 0.65, 1.28, 56);
+  updateCometRig(COMETS.s09_a, u, 1.90, 0.70, 1.38, 66);
+  updateCometRig(COMETS.s09_d, u, 1.15, 0.70, 1.48, 38);
+
+  const stripIn = easeOutQuint(clamp01((u - 1.20) / 0.48));
+  setBlurOp(document.getElementById("s09-roadmap-strip"), stripIn, 8 * (1 - stripIn), `translate3d(0, ${lerp(20, 0, stripIn).toFixed(1)}px, 0)`);
+
+  [1.45, 3.85, 6.05, 8.15].forEach((t0, i) => {
+    const col = document.getElementById(`s09-rm-${i}`);
+    const lit = u >= t0;
+    col.style.opacity = lit ? "1" : "0.42";
+    col.style.background = (u >= t0 && u < t0 + 2.1) ? "#FFF9F6" : "#FFFFFF";
+  });
+}
+
+// ── S10: SLOW PIXELATED TOP DITHER (TEXT-FREE!) + HERO CLOSING BELOW ─────
+function renderS10(u, dur) {
+  const ecOp = easeOutQuint(clamp01((u - 0.10) / 0.70));
+  document.getElementById("s10-eclipse").style.opacity = ecOp.toFixed(4);
+
+  const drawP = easeOutQuart(clamp01((u - 0.06) / 0.56));
+  const fillP = smootherstep(0.48, 0.78, u);
+  const stA = document.getElementById("s10-stroke-a");
+  stA.style.strokeDasharray = s02BrandLen.toFixed(1);
+  stA.style.strokeDashoffset = (s02BrandLen * (1 - drawP)).toFixed(1);
+  stA.style.opacity = (1 - fillP * 0.94).toFixed(3);
+  document.getElementById("s10-path-a").style.opacity = fillP.toFixed(3);
+
+  const wmP = easeOutQuint(clamp01((u - 0.50) / 0.52));
+  document.getElementById("s10-wm-a").style.clipPath = `inset(0 ${((1 - wmP) * 100).toFixed(2)}% 0 0)`;
+
+  const aOut = smootherstep(2.05, 2.55, u);
+  setBlurOp(document.getElementById("s10-phase-a"), 1 - aOut, 12 * aOut, `translate3d(${(-aOut * 90).toFixed(1)}px, 0, 0)`);
+
+  const bIn = easeOutQuint(clamp01((u - 2.35) / 0.58));
+  const endFade = 1 - smootherstep(dur - 0.42, dur, u);
+  setBlurOp(document.getElementById("s10-phase-b"), bIn * endFade, 12 * (1 - bIn), `translate3d(${lerp(80, 0, bIn).toFixed(1)}px, 0, 0)`);
+
+  const bt = s10BtnRect || { cx: 960, cy: 760 };
+  renderCursor("s10-cursor", u, [
+    { t: 4.55, x: bt.cx + 150, y: bt.cy + 120 },
+    { t: 5.15, x: bt.cx, y: bt.cy },
+    { t: 5.20, x: bt.cx, y: bt.cy, click: true },
+    { t: 6.10, x: bt.cx + 24, y: bt.cy + 20 },
+  ]);
+  const cPress = Math.exp(-Math.pow((u - 5.20) / 0.08, 2));
+  document.getElementById("s10-cta").style.transform = `scale(${(1 - 0.045 * cPress).toFixed(4)})`;
+}
+
+// ── MASTER DETERMINISTIC FRAME ENTRYPOINT ───────────────────────────────
+window.renderAt = function renderAt(t) {
+  if (!TL) return;
+  let topDither = 0, botDither = 0;
+
+  for (const sc of TL.scenes) {
+    const env = renderSceneEnvelope(sc, t);
+    if (!env) continue;
+    if (sc.dither === "top") topDither = Math.max(topDither, env.op);
+    if (sc.dither === "bottom") botDither = Math.max(botDither, env.op);
+
+    switch (sc.id) {
+      case "s01_problem":           renderS01(env.u); break;
+      case "s02_brand_hero":        renderS02(env.u); break;
+      case "s03_onboarding":        renderS03(env.u, env.dur); break;
+      case "s04_flowchart":         renderS04(env.u, env.dur); break;
+      case "s05_visibility_gaps":   renderS05(env.u, env.dur); break;
+      case "s06_readiness_plan":    renderS06(env.u, env.dur); break;
+      case "s07_content_reply":     renderS07(env.u, env.dur); break;
+      case "s08_proof_digest":      renderS08(env.u, env.dur); break;
+      case "s09_ecosystem_roadmap": renderS09(env.u, env.dur); break;
+      case "s10_closing":           renderS10(env.u, env.dur); break;
+    }
+  }
+  const masterEnd = 1 - smootherstep(TL.total_dur_s - 0.42, TL.total_dur_s, t);
+  renderDither(t, topDither * masterEnd, botDither * masterEnd);
+};
+
+init().catch((err) => { window.__INIT_ERR__ = String(err && err.stack || err); });
+</script>
+</body>
+</html>

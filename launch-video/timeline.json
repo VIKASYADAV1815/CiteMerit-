@@ -1,0 +1,314 @@
+{
+  "project": "CiteMerit",
+  "version": 1,
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "bpm": 118,
+  "key": "D Major / G Lydian",
+  "overlap_s": 0.24,
+  "total_dur_s": 77.7833,
+  "total_frames": 4667,
+  "scenes": [
+    {
+      "index": 1,
+      "id": "s01_problem",
+      "title": "The Invisible Problem",
+      "dither": "none",
+      "t_start": 0.0,
+      "t_end": 11.35,
+      "dur": 11.35,
+      "frames": 681
+    },
+    {
+      "index": 2,
+      "id": "s02_brand_hero",
+      "title": "Meet CiteMerit",
+      "dither": "top",
+      "t_start": 11.1167,
+      "t_end": 16.8833,
+      "dur": 5.7667,
+      "frames": 346
+    },
+    {
+      "index": 3,
+      "id": "s03_onboarding",
+      "title": "30-Second Smart Onboarding",
+      "dither": "none",
+      "t_start": 16.65,
+      "t_end": 25.05,
+      "dur": 8.4,
+      "frames": 504
+    },
+    {
+      "index": 4,
+      "id": "s04_flowchart",
+      "title": "Animated Citation Flowchart",
+      "dither": "bottom",
+      "t_start": 24.8167,
+      "t_end": 32.6667,
+      "dur": 7.85,
+      "frames": 471
+    },
+    {
+      "index": 5,
+      "id": "s05_visibility_gaps",
+      "title": "AI Visibility & Source Gaps",
+      "dither": "none",
+      "t_start": 32.4333,
+      "t_end": 38.9667,
+      "dur": 6.5333,
+      "frames": 392
+    },
+    {
+      "index": 6,
+      "id": "s06_readiness_plan",
+      "title": "AI-Readiness & Top 3 Weekly Plan",
+      "dither": "none",
+      "t_start": 38.7333,
+      "t_end": 44.55,
+      "dur": 5.8167,
+      "frames": 349
+    },
+    {
+      "index": 7,
+      "id": "s07_content_reply",
+      "title": "Reply Helper & GEO Comparison Studio",
+      "dither": "top",
+      "t_start": 44.3167,
+      "t_end": 54.0667,
+      "dur": 9.75,
+      "frames": 585
+    },
+    {
+      "index": 8,
+      "id": "s08_proof_digest",
+      "title": "Verified Proof & Monday Digest",
+      "dither": "none",
+      "t_start": 53.8333,
+      "t_end": 59.7333,
+      "dur": 5.9,
+      "frames": 354
+    },
+    {
+      "index": 9,
+      "id": "s09_ecosystem_roadmap",
+      "title": "AppHub Router & V1-V3 Roadmap",
+      "dither": "bottom",
+      "t_start": 59.5,
+      "t_end": 70.7333,
+      "dur": 11.2333,
+      "frames": 674
+    },
+    {
+      "index": 10,
+      "id": "s10_closing",
+      "title": "Hero Closing Endplate",
+      "dither": "top",
+      "t_start": 70.5,
+      "t_end": 77.7833,
+      "dur": 7.2833,
+      "frames": 437
+    }
+  ],
+  "vo_lines": [
+    {
+      "id": "s01_maya",
+      "scene_id": "s01_problem",
+      "scene": 1,
+      "speaker": "maya",
+      "text": "We rank top three on Google... yet signups dropped again.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s01_maya.wav",
+      "t_start": 0.38,
+      "t_end": 3.356,
+      "dur_s": 2.976
+    },
+    {
+      "id": "s01_liam",
+      "scene_id": "s01_problem",
+      "scene": 1,
+      "speaker": "liam",
+      "text": "I asked ChatGPT and Perplexity. Zero of seventeen answers named us.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s01_liam.wav",
+      "t_start": 3.536,
+      "t_end": 7.551,
+      "dur_s": 4.015
+    },
+    {
+      "id": "s01_vikas",
+      "scene_id": "s01_problem",
+      "scene": 1,
+      "speaker": "vikas",
+      "text": "Buyers stopped scrolling links. AI only cites what it trusts.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s01_vikas.wav",
+      "t_start": 7.771,
+      "t_end": 10.908,
+      "dur_s": 3.137
+    },
+    {
+      "id": "s02_vikas",
+      "scene_id": "s02_brand_hero",
+      "scene": 2,
+      "speaker": "vikas",
+      "text": "Meet Cite Merit. Answer Engine Optimization built for founders \u2014 from audit to verified proof.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s02_vikas.wav",
+      "t_start": 11.567,
+      "t_end": 16.236,
+      "dur_s": 4.669
+    },
+    {
+      "id": "s03_maya",
+      "scene_id": "s03_onboarding",
+      "scene": 3,
+      "speaker": "maya",
+      "text": "Do we have to set up fifty spreadsheets first?",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s03_maya.wav",
+      "t_start": 16.93,
+      "t_end": 19.123,
+      "dur_s": 2.193
+    },
+    {
+      "id": "s03_vikas",
+      "scene_id": "s03_onboarding",
+      "scene": 3,
+      "speaker": "vikas",
+      "text": "Just drop your URL. In thirty seconds, Cite Merit maps your rivals and scans real buyer questions.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s03_vikas.wav",
+      "t_start": 19.303,
+      "t_end": 24.575,
+      "dur_s": 5.272
+    },
+    {
+      "id": "s04_liam",
+      "scene_id": "s04_flowchart",
+      "scene": 4,
+      "speaker": "liam",
+      "text": "Wait \u2014 it traces every AI answer back to the exact Reddit thread or guide behind it?",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s04_liam.wav",
+      "t_start": 25.117,
+      "t_end": 29.403,
+      "dur_s": 4.286
+    },
+    {
+      "id": "s04_vikas",
+      "scene_id": "s04_flowchart",
+      "scene": 4,
+      "speaker": "vikas",
+      "text": "Every single citation. So you know why rivals win.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s04_vikas.wav",
+      "t_start": 29.583,
+      "t_end": 32.127,
+      "dur_s": 2.544
+    },
+    {
+      "id": "s05_maya",
+      "scene_id": "s05_visibility_gaps",
+      "scene": 5,
+      "speaker": "maya",
+      "text": "Thirty cited pages... and we're missing from every single one.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s05_maya.wav",
+      "t_start": 32.713,
+      "t_end": 36.134,
+      "dur_s": 3.421
+    },
+    {
+      "id": "s05_liam",
+      "scene_id": "s05_visibility_gaps",
+      "scene": 5,
+      "speaker": "liam",
+      "text": "And it ranks which gaps actually move the needle.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s05_liam.wav",
+      "t_start": 36.314,
+      "t_end": 38.484,
+      "dur_s": 2.17
+    },
+    {
+      "id": "s06_vikas",
+      "scene_id": "s06_readiness_plan",
+      "scene": 6,
+      "speaker": "vikas",
+      "text": "First, we audit how AI crawlers read your site and pricing. Then you get three clear actions every week.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s06_vikas.wav",
+      "t_start": 39.033,
+      "t_end": 44.066,
+      "dur_s": 5.033
+    },
+    {
+      "id": "s07_liam",
+      "scene_id": "s07_content_reply",
+      "scene": 7,
+      "speaker": "liam",
+      "text": "Hold on \u2014 no spam bots or fake Reddit accounts?",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s07_liam.wav",
+      "t_start": 44.597,
+      "t_end": 47.255,
+      "dur_s": 2.658
+    },
+    {
+      "id": "s07_vikas",
+      "scene_id": "s07_content_reply",
+      "scene": 7,
+      "speaker": "vikas",
+      "text": "Never. Founder-disclosed replies, author outreach, and schema comparison drafts \u2014 always reviewed and posted by you.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s07_vikas.wav",
+      "t_start": 47.435,
+      "t_end": 53.552,
+      "dur_s": 6.117
+    },
+    {
+      "id": "s08_maya",
+      "scene_id": "s08_proof_digest",
+      "scene": 8,
+      "speaker": "maya",
+      "text": "Every Monday, you see what moved right next to what you shipped.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s08_maya.wav",
+      "t_start": 54.113,
+      "t_end": 57.133,
+      "dur_s": 3.02
+    },
+    {
+      "id": "s08_liam",
+      "scene_id": "s08_proof_digest",
+      "scene": 8,
+      "speaker": "liam",
+      "text": "Honest proof. Zero vanity charts.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s08_liam.wav",
+      "t_start": 57.313,
+      "t_end": 59.257,
+      "dur_s": 1.944
+    },
+    {
+      "id": "s09_vikas",
+      "scene_id": "s09_ecosystem_roadmap",
+      "scene": 9,
+      "speaker": "vikas",
+      "text": "Start on version one across ChatGPT, Perplexity, and Gemini \u2014 scaling into Reply Helper, Slack and Telegram alerts, Claude, agencies, CMS publishing, and M C P.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s09_vikas.wav",
+      "t_start": 59.8,
+      "t_end": 70.158,
+      "dur_s": 10.358
+    },
+    {
+      "id": "s10_maya",
+      "scene_id": "s10_closing",
+      "scene": 10,
+      "speaker": "maya",
+      "text": "Dropping our domain right now.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s10_maya.wav",
+      "t_start": 70.85,
+      "t_end": 72.374,
+      "dur_s": 1.524
+    },
+    {
+      "id": "s10_vikas",
+      "scene_id": "s10_closing",
+      "scene": 10,
+      "speaker": "vikas",
+      "text": "Find where AI leaves you out. Join early access at cite merit dot com.",
+      "wav": "d:\\project\\NEW-STARTUPS\\new\\launch-video\\vo\\lines\\s10_vikas.wav",
+      "t_start": 72.654,
+      "t_end": 76.434,
+      "dur_s": 3.78
+    }
+  ]
+}
