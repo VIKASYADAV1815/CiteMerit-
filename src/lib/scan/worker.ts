@@ -32,17 +32,29 @@ export async function runWorkerPass(budgetMs: number) {
   return { ...scans, sourcesChecked: sources.checked, digests, moreWork };
 }
 
-/* Starts another worker run. It waits only until the request is sent, not for the run. */
-export async function kickWorker(origin: string) {
+/* Starts another worker run. It waits only until the request is sent, not for the run.
+   Retries a couple of times first: this call is the only thing chaining one worker pass to the
+   next (Vercel Cron is just the once-a-day safety net on the Hobby plan), so a single dropped
+   request here used to silently stall a scan until the next day's cron picked it up. */
+export async function kickWorker(origin: string, attempt = 1) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return;
   try {
-    await fetch(new URL(WORKER_PATH, origin), {
+    const response = await fetch(new URL(WORKER_PATH, origin), {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}` },
-      signal: AbortSignal.timeout(2_000),
+      signal: AbortSignal.timeout(5_000),
     });
-  } catch {
-    /* A timeout here is expected: the next run carries on without us waiting */
+    if (!response.ok && attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1_000));
+      return kickWorker(origin, attempt + 1);
+    }
+    if (!response.ok) console.error(`kickWorker: worker responded ${response.status} after ${attempt} attempts`);
+  } catch (error) {
+    if (attempt < 3) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1_000));
+      return kickWorker(origin, attempt + 1);
+    }
+    console.error("kickWorker: failed after 3 attempts", error instanceof Error ? error.message : error);
   }
 }

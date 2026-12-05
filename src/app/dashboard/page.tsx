@@ -63,7 +63,10 @@ export default function OverviewPage() {
           <Card>
             <p className="m-0 text-[13px] text-black/60 dark:text-white/60">
               A scan is running: {scan.tasks.done + scan.tasks.failed} of{" "}
-              {scan.tasks.queued + scan.tasks.running + scan.tasks.done + scan.tasks.failed} answers so far. Results appear here when it finishes.
+              {scan.tasks.queued + scan.tasks.running + scan.tasks.done + scan.tasks.failed} answers so far. Results appear here as they come in.
+            </p>
+            <p className="m-0 mt-1 text-[11.5px] font-light text-black/40 dark:text-white/40">
+              A full scan usually takes a few minutes. Larger ones can take longer — feel free to close this and check back; nothing is lost.
             </p>
           </Card>
         )}
@@ -178,7 +181,9 @@ export default function OverviewPage() {
               />
               {s.gaps.length === 0 ? (
                 <p className="m-0 text-[12.5px] text-black/45 dark:text-white/45">
-                  {s.coverage.checked < s.coverage.cited ? "Cited pages are still being checked." : "No checked page leaves you out."}
+                  {s.coverage.checked < s.coverage.cited
+                    ? "Cited pages are still being checked — a few land every few minutes, this list fills in on its own."
+                    : "No checked page leaves you out."}
                 </p>
               ) : (
                 <ul className="m-0 list-none space-y-2.5 p-0">

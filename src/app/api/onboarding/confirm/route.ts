@@ -1,5 +1,5 @@
 import { after, type NextRequest } from "next/server";
-import { loadWorkspaceUsage, checkNewBrand, checkPromptCount } from "@/lib/billing/limits";
+import { loadWorkspaceUsage, checkNewBrand, checkPromptCount, checkScan } from "@/lib/billing/limits";
 import { validateSetup } from "@/lib/onboarding/setup";
 import { runAndSaveReadiness } from "@/lib/readiness/save";
 import { enabledEngines } from "@/lib/scan/engines";
@@ -96,17 +96,25 @@ export async function POST(request: NextRequest) {
 
     let scan: { scanId: string; tasks: number } | null = null;
     let note = "";
-    try {
-      scan = await startScan(
-        supabaseScanRepo(createAdminClient()),
-        { brandId, trigger: "onboarding" },
-        enabledEngines(),
-        { monthlyLimit: Number(process.env.SCAN_MONTHLY_ANSWER_LIMIT) || 300 }
-      );
-      after(() => kickWorker(request.nextUrl.origin));
-    } catch (error) {
-      if (!(error instanceof ScanError)) throw error;
-      note = error.message;
+    const scanCheck = checkScan(usage);
+    if (!scanCheck.ok) {
+      /* No plan, or this month's scans used up: setup is still saved, just no free scan from it.
+         Without this, editing setup repeatedly was a way to get an unlimited number of scans on
+         a plan that allows none. */
+      note = scanCheck.reason ?? "Pick a plan to run scans.";
+    } else {
+      try {
+        scan = await startScan(
+          supabaseScanRepo(createAdminClient()),
+          { brandId, trigger: "onboarding" },
+          enabledEngines(),
+          { monthlyLimit: Number(process.env.SCAN_MONTHLY_ANSWER_LIMIT) || 300 }
+        );
+        after(() => kickWorker(request.nextUrl.origin));
+      } catch (error) {
+        if (!(error instanceof ScanError)) throw error;
+        note = error.message;
+      }
     }
 
     return Response.json({ brandId, scan, note, engines: enabledEngines().map((e) => e.label) });
