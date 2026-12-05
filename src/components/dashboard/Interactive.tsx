@@ -108,7 +108,13 @@ export function ActionStatus({ id, status }: { id: string; status: string }) {
   );
 }
 
-export function DraftEditor({ draft }: { draft: { id: string; title: string; body: string; status: string; kind: string } }) {
+export function DraftEditor({
+  draft,
+  agentPromptEnabled = false,
+}: {
+  draft: { id: string; title: string; body: string; status: string; kind: string };
+  agentPromptEnabled?: boolean;
+}) {
   const router = useRouter();
   const [title, setTitle] = useState(draft.title);
   const [body, setBody] = useState(draft.body);
@@ -158,6 +164,20 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
         >
           Copy text
         </button>
+        {agentPromptEnabled && (
+          <button
+            type="button"
+            onClick={async () => {
+              const { buildAgentPrompt } = await import("@/lib/drafts/agentPrompt");
+              await navigator.clipboard?.writeText(buildAgentPrompt(draft)).catch(() => {});
+              setState("copied");
+            }}
+            className="rounded-[9px] border border-dashed border-[#E85D26]/50 bg-[#E85D26]/5 px-2.5 py-1.5 text-[11.5px] font-medium text-[#c94b1f] transition-colors hover:bg-[#E85D26]/10 dark:border-[#ff9a6b]/40 dark:bg-[#E85D26]/10 dark:text-[#ff9a6b]"
+            title="Copies a ready-made prompt for Claude, ChatGPT or your own agent to find the contact and finish this for you"
+          >
+            Copy as agent prompt
+          </button>
+        )}
         <button
           type="button"
           onClick={() => save(draft.kind === "comparison_page" ? "published" : "sent")}

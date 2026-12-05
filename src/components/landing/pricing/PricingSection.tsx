@@ -27,7 +27,7 @@ const PLANS: PlanSpec[] = [
     yearlyMonthlyEquivalent: 31,
     yearlyTotal: "$372 yearly · planned",
     ctaLabel: "Join waitlist",
-    limitsSummary: "1 domain · 10 prompts · 3 engines",
+    limitsSummary: "1 domain · 10 prompts · up to 480 AI answers checked a month",
     features: [
       { label: "Weekly AI visibility scan" },
       { label: "Source gaps & AI-readiness check" },
@@ -40,15 +40,15 @@ const PLANS: PlanSpec[] = [
     ],
   },
   {
-    id: "growth",
-    name: "Growth",
+    id: "pro",
+    name: "Pro",
     tagline: "For founders working on more prompts, products and conversations.",
     monthlyPrice: 99,
     yearlyMonthlyEquivalent: 79,
     yearlyTotal: "$948 yearly · planned",
     popular: true,
     ctaLabel: "Join waitlist",
-    limitsSummary: "3 domains · 25 prompts · 3 engines",
+    limitsSummary: "3 domains · 15 prompts · up to 2,400 AI answers checked a month",
     features: [
       { label: "Weekly AI visibility scan + limited extra scans" },
       { label: "Source gaps & AI-readiness check" },
@@ -77,7 +77,7 @@ const PLANS: PlanSpec[] = [
   },
 ];
 
-/* Subtle brushed-metal border highlight for the recommended Growth outer tray */
+/* Subtle brushed-metal border highlight for the recommended Pro outer tray */
 const POPULAR_TRAY_STYLE: CSSProperties = {
   background:
     "linear-gradient(155deg, #eceef3 0%, #dfe2ea 52%, #d6dae4 100%)",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { withBrand } from "@/components/dashboard/Gate";
 import { DraftEditor, NewComparisonDraft } from "@/components/dashboard/Interactive";
 import { Card, CardTitle, EmptyState, formatDate, Pill } from "@/components/dashboard/ui";
-import { loadDrafts, loadSetup } from "@/lib/dashboard/data";
+import { loadBilling, loadDrafts, loadSetup } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,12 @@ const KIND = { comparison_page: "Comparison page", outreach_email: "Email", repl
 
 export default function ContentPage({ searchParams }: { searchParams: Promise<{ draft?: string }> }) {
   return withBrand(async (brand) => {
-    const [{ draft: selectedId }, drafts, setup] = await Promise.all([searchParams, loadDrafts(brand.id), loadSetup(brand.id)]);
+    const [{ draft: selectedId }, drafts, setup, billing] = await Promise.all([
+      searchParams,
+      loadDrafts(brand.id),
+      loadSetup(brand.id),
+      loadBilling(brand.workspaceId),
+    ]);
     const selected = drafts.find((d) => d.id === selectedId) ?? drafts[0];
 
     return (
@@ -46,7 +51,7 @@ export default function ContentPage({ searchParams }: { searchParams: Promise<{ 
               </ul>
             </Card>
             <Card>
-              <DraftEditor key={selected.id} draft={selected} />
+              <DraftEditor key={selected.id} draft={selected} agentPromptEnabled={billing.plan === "pro"} />
             </Card>
           </div>
         )}

@@ -29,6 +29,8 @@ export interface EmailContent {
   paragraphs: string[];
   /* Short titled lists, e.g. "What changed" or "This week's actions" */
   sections?: { heading: string; items: string[] }[];
+  /* A small heading + subheading right above the image, e.g. "See the loop in action" */
+  imageCaption?: { title: string; subtitle: string };
   /* A full-width illustration between the intro text and the feature cards, e.g. workflow.png */
   image?: { file: string; width: number; height: number };
   /* Short feature highlights shown as cards, stacked on top of each other (email-safe, no CSS grid) */
@@ -36,6 +38,8 @@ export interface EmailContent {
   button?: { label: string; href: string };
   /* Small grey line under the button */
   note?: string;
+  /* A short personal sign-off with the founder's smile mark, e.g. "- Vikas, founder" */
+  signature?: string;
   /* Extra footer link, e.g. unsubscribe */
   footerLink?: { label: string; href: string };
 }
@@ -67,21 +71,33 @@ ${section.items
     )
     .join("\n");
 
+  const imageCaption = content.imageCaption
+    ? `<p style="margin:26px 0 2px;font-family:${FONT};font-size:17px;font-weight:500;letter-spacing:-0.01em;color:${INK};">${escapeHtml(content.imageCaption.title)}</p>
+<p style="margin:0 0 4px;font-family:${FONT};font-size:13.5px;line-height:1.5;color:${MUTED};">${escapeHtml(content.imageCaption.subtitle)}</p>`
+    : "";
+
   const image = content.image
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 4px;">
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:${content.imageCaption ? "10" : "26"}px 0 4px;">
   <tr><td align="center" style="padding:0;line-height:0;">
     <img src="${assetBase}/${content.image.file}" width="${content.image.width}" height="${content.image.height}" alt="" style="display:block;width:100%;max-width:${content.image.width}px;height:auto;border:0;">
   </td></tr>
 </table>`
     : "";
 
+  /* Same rim-plus-white-card look as the dashboard's own Card component, so this blends with
+     the page instead of reading as a stray bordered box: a slightly darker grey rim (not a hard
+     black-opacity border) around a plain white inner cell. */
   const cards = (content.cards ?? [])
     .map(
       (card) => `  <tr><td style="padding:0 0 10px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid rgba(0,0,0,0.08);border-radius:12px;">
-      <tr><td style="padding:16px 18px;">
-        <p style="margin:0 0 4px;font-family:${FONT};font-size:14.5px;font-weight:500;color:${INK};">${escapeHtml(card.title)}</p>
-        <p style="margin:0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:${MUTED};">${escapeHtml(card.body)}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#e4e5e9;border-radius:14px;">
+      <tr><td style="padding:3px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border-radius:11px;">
+          <tr><td style="padding:16px 18px;">
+            <p style="margin:0 0 4px;font-family:${FONT};font-size:14.5px;font-weight:500;color:${INK};">${escapeHtml(card.title)}</p>
+            <p style="margin:0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:${MUTED};">${escapeHtml(card.body)}</p>
+          </td></tr>
+        </table>
       </td></tr>
     </table>
   </td></tr>`
@@ -103,6 +119,15 @@ ${cards}
 
   const note = content.note
     ? `<p style="margin:16px 0 0;font-family:${FONT};font-size:12.5px;line-height:1.55;color:#8d8d94;">${escapeHtml(content.note)}</p>`
+    : "";
+
+  const signature = content.signature
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0;">
+  <tr>
+    <td style="font-family:${FONT};font-size:14px;color:${INK};padding-right:6px;">${escapeHtml(content.signature)}</td>
+    <td style="padding:0;line-height:0;"><img src="${assetBase}/smile.png" width="18" height="18" alt="" style="display:block;border:0;width:18px;height:18px;"></td>
+  </tr>
+</table>`
     : "";
 
   return `<!DOCTYPE html>
@@ -134,7 +159,7 @@ a{color:${INK};}
   </td></tr>
   <tr><td class="cm-pad" style="padding:30px 40px 0;">
     <h1 class="cm-h1" style="margin:0 0 14px;font-family:${FONT};font-size:28px;font-weight:500;line-height:1.18;letter-spacing:-0.025em;color:${INK};">${escapeHtml(content.heading)}</h1>
-    ${[paragraphs, image, sections, cardsTable, button, note].filter(Boolean).join("\n    ")}
+    ${[paragraphs, imageCaption, image, sections, cardsTable, button, note, signature].filter(Boolean).join("\n    ")}
   </td></tr>
   <tr><td class="cm-pad" style="padding:40px 40px 44px;">
     <div style="height:1px;line-height:1px;background-color:rgba(0,0,0,0.08);">&nbsp;</div>
@@ -155,10 +180,12 @@ export function renderText(content: EmailContent): string {
     content.heading,
     "",
     ...content.paragraphs.flatMap((p) => [p, ""]),
+    ...(content.imageCaption ? [content.imageCaption.title, content.imageCaption.subtitle, ""] : []),
     ...(content.sections ?? []).filter((x) => x.items.length).flatMap((x) => [x.heading.toUpperCase(), ...x.items.map((i) => `- ${i}`), ""]),
     ...(content.cards ?? []).flatMap((c) => [c.title, c.body, ""]),
     ...(content.button ? [`${content.button.label}: ${content.button.href}`, ""] : []),
     ...(content.note ? [content.note, ""] : []),
+    ...(content.signature ? [content.signature, ""] : []),
     "--",
     `CiteMerit. Questions? Write to ${SUPPORT_EMAIL}.`,
     ...(content.footerLink ? [`${content.footerLink.label}: ${content.footerLink.href}`] : []),

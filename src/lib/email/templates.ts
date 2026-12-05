@@ -24,7 +24,8 @@ export function waitlistWelcome(productUrl: string, options?: EmailOptions): Ren
         "More buyers now ask AI which tool to use instead of searching Google. CiteMerit checks whether ChatGPT, Gemini and Perplexity name your product when they ask, shows you exactly who gets named instead, and gives you a short, concrete to-do list every week to fix it.",
         ...(site ? [`We noted your site: ${site}. We'll use it to set up your workspace the moment your invite is ready.`] : []),
       ],
-      image: { file: "workflow.png", width: 600, height: 160 },
+      imageCaption: { title: "See the loop in action", subtitle: "What happens every week, once you're in:" },
+      image: { file: "workflow.png", width: 560, height: 168 },
       cards: [
         { title: "See the sources AI cites", body: "Find the exact pages ChatGPT, Perplexity and Gemini used as their source — and whether they mention you." },
         { title: "3 clear actions every week", body: "Each action explains why it matters, how much effort it takes, and comes with a draft that does most of the work." },
@@ -32,6 +33,7 @@ export function waitlistWelcome(productUrl: string, options?: EmailOptions): Ren
       ],
       button: { label: "See what we're building", href: SITE },
       note: "There's nothing you need to do now — we'll email you the moment early access opens. If you didn't sign up, you can ignore this email.",
+      signature: "— Vikas, founder",
     },
     options
   );
@@ -48,7 +50,8 @@ export function firstPurchaseWelcome(planName: string, options?: EmailOptions): 
         "Thanks for trusting CiteMerit with this. Your plan is active, and your first scan will use it right away: asking ChatGPT and Gemini your buyer questions, and checking every page they cite.",
         "Here's what you get every week from here on:",
       ],
-      image: { file: "workflow.png", width: 600, height: 160 },
+      imageCaption: { title: "See the loop in action", subtitle: "What happens every week, from here on:" },
+      image: { file: "workflow.png", width: 560, height: 168 },
       cards: [
         { title: "A weekly scan, done for you", body: "Every Monday, a fresh scan runs automatically and a summary lands in your inbox — no need to remember to check." },
         { title: "3 clear actions every week", body: "Each one explains why it matters, how much effort it takes, and comes with a draft ready to review." },
@@ -56,6 +59,7 @@ export function firstPurchaseWelcome(planName: string, options?: EmailOptions): 
       ],
       button: { label: "Open your dashboard", href: `${SITE}/dashboard` },
       note: "Questions about your plan or billing? Just reply to this email.",
+      signature: "— Vikas, founder",
     },
     options
   );

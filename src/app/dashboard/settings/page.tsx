@@ -2,7 +2,7 @@ import Link from "next/link";
 import { withBrand } from "@/components/dashboard/Gate";
 import { ApiButton, BillingButton, DeleteAccountButton } from "@/components/dashboard/Interactive";
 import { Card, CardTitle, formatDate, Pill } from "@/components/dashboard/ui";
-import { PLANS } from "@/lib/billing/plans";
+import { isPaidPlan, maxAnswersPerMonth, PLANS } from "@/lib/billing/plans";
 import { loadBilling, loadReadiness, loadSetup, loadWeeklyEmail } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +37,12 @@ export default function SettingsPage() {
             <dd className="m-0 text-[#141416] dark:text-white">Up to {billing.limits.prompts}</dd>
             <dt className="text-black/45 dark:text-white/45">Scans per month</dt>
             <dd className="m-0 text-[#141416] dark:text-white">{billing.limits.scansPerMonth || "None on this plan"}</dd>
+            {isPaidPlan(billing.plan) && (
+              <>
+                <dt className="text-black/45 dark:text-white/45">AI answers checked</dt>
+                <dd className="m-0 text-[#141416] dark:text-white">Up to {maxAnswersPerMonth(billing.plan).toLocaleString()} a month</dd>
+              </>
+            )}
           </dl>
           <div className="flex flex-wrap gap-2">
             {Object.values(PLANS).map((p) => (

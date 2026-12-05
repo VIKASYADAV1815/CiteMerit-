@@ -53,3 +53,12 @@ export function limitsForPlan(plan: string | null | undefined): Plan["limits"] {
 export function isPaidPlan(plan: string | null | undefined): plan is PlanId {
   return plan === "starter" || plan === "pro";
 }
+
+/* Same cap as SCAN_LIMITS.maxAnswersPerScan in src/lib/scan/runner.ts (kept separate so this file
+   stays import-safe from client/landing code). Used only to describe a plan's ceiling in plain
+   numbers ("up to N AI answers a month"), not to enforce anything. */
+const MAX_ANSWERS_PER_SCAN = 120;
+
+export function maxAnswersPerMonth(planId: PlanId): number {
+  return PLANS[planId].limits.scansPerMonth * MAX_ANSWERS_PER_SCAN;
+}

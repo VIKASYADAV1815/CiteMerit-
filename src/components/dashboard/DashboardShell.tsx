@@ -88,7 +88,18 @@ function SidebarContent({ pathname, brand, email, scan, onNavigate }: Omit<Shell
         <div className="mt-5 rounded-[16px] bg-[#e4e5e9] p-1 dark:bg-[#242424]">
           <div className="flex items-center gap-2.5 rounded-[12px] bg-white px-3 py-2.5 dark:bg-[#171717]">
             <span className="inline-grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#f5f6f8] text-[#E85D26] dark:bg-white/10">
-              <Globe className="h-3.5 w-3.5" />
+              {brand ? (
+                // eslint-disable-next-line @next/next/no-img-element -- tiny favicon, not a page asset worth next/image's overhead
+                <img
+                  src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(brand.domain)}&sz=64`}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="rounded-[3px]"
+                />
+              ) : (
+                <Globe className="h-3.5 w-3.5" />
+              )}
             </span>
             <div className="min-w-0">
               <div className="truncate text-[13px] font-medium leading-tight text-[#141416] dark:text-white">{brand?.name ?? "No product yet"}</div>
