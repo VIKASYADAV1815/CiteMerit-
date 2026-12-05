@@ -55,7 +55,7 @@ export function ApiButton({
           if (goTo) router.push(goTo);
           else router.refresh();
         }}
-        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee]"}`}
+        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85 dark:bg-white dark:text-[#141416]" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
       >
         {busy ? busyLabel ?? "Working" : label}
       </button>
@@ -76,7 +76,7 @@ export function ActionStatus({ id, status }: { id: string; status: string }) {
   const [current, setCurrent] = useState(status);
   const [busy, setBusy] = useState(false);
   return (
-    <div className="inline-flex rounded-[10px] bg-[#f2f3f6] p-0.5" role="group" aria-label="Action status">
+    <div className="inline-flex rounded-[10px] bg-[#f2f3f6] p-0.5 dark:bg-white/10" role="group" aria-label="Action status">
       {ACTION_STATUSES.map((s) => (
         <button
           key={s.value}
@@ -94,7 +94,11 @@ export function ActionStatus({ id, status }: { id: string; status: string }) {
             }
           }}
           className={`rounded-[8px] px-2.5 py-1 text-[11px] font-medium transition-colors ${
-            current === s.value ? (s.value === "done" ? "bg-emerald-600 text-white" : "bg-white text-[#141416] shadow-sm") : "text-black/50 hover:text-[#141416]"
+            current === s.value
+              ? s.value === "done"
+                ? "bg-emerald-600 text-white"
+                : "bg-white text-[#141416] shadow-sm dark:bg-[#242424] dark:text-white"
+              : "text-black/50 hover:text-[#141416] dark:text-white/50 dark:hover:text-white"
           }`}
         >
           {s.label}
@@ -122,7 +126,7 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <Pill tone={draft.status === "draft" ? "neutral" : "green"}>{draft.status}</Pill>
-        <span className="text-[11.5px] text-black/45">
+        <span className="text-[11.5px] text-black/45 dark:text-white/45">
           {state === "saving" ? "Saving" : state === "saved" ? "Saved" : state === "copied" ? "Copied" : state === "error" ? "Could not save" : dirty ? "Unsaved changes" : ""}
         </span>
       </div>
@@ -131,14 +135,14 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
         maxLength={200}
         onChange={(e) => setTitle(e.target.value)}
         aria-label="Draft title"
-        className="w-full rounded-[10px] bg-[#f5f6f8] px-3 py-2 text-[13.5px] font-medium text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
+        className="w-full rounded-[10px] bg-[#f5f6f8] px-3 py-2 text-[13.5px] font-medium text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20 dark:bg-white/[0.06] dark:text-white"
       />
       <textarea
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={18}
         aria-label="Draft text"
-        className="w-full resize-y rounded-[10px] bg-[#f5f6f8] px-3 py-2.5 font-mono text-[12.5px] leading-[1.6] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20"
+        className="w-full resize-y rounded-[10px] bg-[#f5f6f8] px-3 py-2.5 font-mono text-[12.5px] leading-[1.6] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20 dark:bg-white/[0.06] dark:text-white"
       />
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={!dirty || state === "saving"} onClick={() => save()} className={`${BUTTON} bg-[#141416] text-white hover:opacity-85`}>
@@ -150,14 +154,22 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
             await navigator.clipboard?.writeText(body).catch(() => {});
             setState("copied");
           }}
-          className={`${BUTTON} bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee]`}
+          className={`${BUTTON} bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15`}
         >
           Copy text
         </button>
-        <button type="button" onClick={() => save(draft.kind === "comparison_page" ? "published" : "sent")} className={`${BUTTON} bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee]`}>
+        <button
+          type="button"
+          onClick={() => save(draft.kind === "comparison_page" ? "published" : "sent")}
+          className={`${BUTTON} bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15`}
+        >
           {draft.kind === "comparison_page" ? "Mark published" : "Mark sent"}
         </button>
-        <button type="button" onClick={() => save("discarded")} className={`${BUTTON} bg-[#f2f3f6] text-rose-700 hover:bg-rose-50`}>
+        <button
+          type="button"
+          onClick={() => save("discarded")}
+          className={`${BUTTON} bg-[#f2f3f6] text-rose-700 hover:bg-rose-50 dark:bg-white/10 dark:text-rose-400 dark:hover:bg-rose-950/40`}
+        >
           Discard
         </button>
       </div>
@@ -167,14 +179,14 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
 
 export function NewComparisonDraft({ brandId, rivals }: { brandId: string; rivals: string[] }) {
   const [rival, setRival] = useState(rivals[0] ?? "");
-  if (rivals.length === 0) return <span className="text-[12px] text-black/45">Add competitors in Settings to draft a comparison page.</span>;
+  if (rivals.length === 0) return <span className="text-[12px] text-black/45 dark:text-white/45">Add competitors in Settings to draft a comparison page.</span>;
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
       <select
         value={rival}
         onChange={(e) => setRival(e.target.value)}
         aria-label="Competitor"
-        className="rounded-[9px] bg-[#f2f3f6] px-2.5 py-1.5 text-[12px] text-[#141416] focus:outline-none"
+        className="rounded-[9px] bg-[#f2f3f6] px-2.5 py-1.5 text-[12px] text-[#141416] focus:outline-none dark:bg-white/10 dark:text-white"
       >
         {rivals.map((r) => (
           <option key={r} value={r}>
@@ -219,7 +231,7 @@ export function BillingButton({
           }
           window.location.href = result.data.url;
         }}
-        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee]"}`}
+        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85 dark:bg-white dark:text-[#141416]" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
       >
         {busy ? busyLabel ?? "Working" : label}
       </button>
@@ -238,8 +250,8 @@ export function DeleteAccountButton({ confirmWith }: { confirmWith: string }) {
 
   return (
     <div className="space-y-2">
-      <label className="block text-[12px] text-black/55">
-        Type <span className="font-mono font-medium text-[#141416]">{confirmWith}</span> to confirm
+      <label className="block text-[12px] text-black/55 dark:text-white/55">
+        Type <span className="font-mono font-medium text-[#141416] dark:text-white">{confirmWith}</span> to confirm
         <input
           value={typed}
           onChange={(e) => setTyped(e.target.value)}

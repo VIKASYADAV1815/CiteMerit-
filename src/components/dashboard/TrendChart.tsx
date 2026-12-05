@@ -62,7 +62,7 @@ export function TrendChart({ trend }: { trend: Trend }) {
       </svg>
 
       {trend.points.length === 1 && (
-        <p className="m-0 mt-2 text-[12px] font-light text-black/45">One scan so far. The line appears after the next weekly scan.</p>
+        <p className="m-0 mt-2 text-[12px] font-light text-black/45 dark:text-white/45">One scan so far. The line appears after the next weekly scan.</p>
       )}
       {trend.markers.length > 0 && (
         <ol className="m-0 mt-3 list-none space-y-1.5 p-0">
@@ -71,8 +71,8 @@ export function TrendChart({ trend }: { trend: Trend }) {
               <span className="mt-[1px] inline-flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-full bg-[#141416] text-[9.5px] font-semibold text-white">
                 {i + 1}
               </span>
-              <span className="text-[#141416]">
-                {m.title} <span className="text-black/40">· done {formatDate(m.at)}</span>
+              <span className="text-[#141416] dark:text-white">
+                {m.title} <span className="text-black/40 dark:text-white/40">· done {formatDate(m.at)}</span>
               </span>
             </li>
           ))}

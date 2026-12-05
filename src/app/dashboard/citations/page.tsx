@@ -1,6 +1,6 @@
 import { withBrand } from "@/components/dashboard/Gate";
 import { ApiButton } from "@/components/dashboard/Interactive";
-import { Card, CardTitle, EmptyState, Pill } from "@/components/dashboard/ui";
+import { Card, CardTitle, EmptyState, EngineLogo, Pill } from "@/components/dashboard/ui";
 import { loadReport } from "@/lib/dashboard/data";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default function SourceGapsPage() {
             hint={`${s.coverage.cited} pages were cited. ${s.coverage.checked} checked: ${s.coverage.listsYou} list you, ${s.gaps.length} leave you out. Pages that need JavaScript are marked "could not check" rather than guessed.`}
           />
           {s.sources.length === 0 ? (
-            <p className="m-0 text-[12.5px] text-black/45">The answers in this scan did not cite any pages.</p>
+            <p className="m-0 text-[12.5px] text-black/45 dark:text-white/45">The answers in this scan did not cite any pages.</p>
           ) : (
             <div className="space-y-2">
               {s.sources.map((source) => {
@@ -36,18 +36,23 @@ export default function SourceGapsPage() {
                 const status = STATUS[source.status];
                 const isThread = THREAD_HOSTS.test(source.host);
                 return (
-                  <article key={source.id} className="rounded-[12px] bg-[#f7f8fa] px-3.5 py-3">
+                  <article key={source.id} className="rounded-[12px] bg-[#f7f8fa] px-3.5 py-3 dark:bg-white/[0.03]">
                     <div className="flex flex-wrap items-center gap-2">
                       <Pill tone={status.tone}>{status.label}</Pill>
                       {gap && <Pill tone={gap.priority === 1 ? "orange" : "neutral"}>P{gap.priority}</Pill>}
-                      <a href={source.url} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#141416]">
+                      <a href={source.url} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#141416] dark:text-white">
                         {source.title ?? source.host}
                       </a>
-                      <span className="text-[11.5px] tabular-nums text-black/45">
-                        cited {source.citedIn}× · {source.engines.join(", ")}
+                      <span className="flex items-center gap-1.5 text-[11.5px] tabular-nums text-black/45 dark:text-white/45">
+                        cited {source.citedIn}×
+                        <span className="flex items-center gap-1">
+                          {source.engines.map((e) => (
+                            <EngineLogo key={e} label={e} size={13} />
+                          ))}
+                        </span>
                       </span>
                     </div>
-                    <p className="m-0 mt-1.5 text-[12px] font-light leading-[1.5] text-black/55">
+                    <p className="m-0 mt-1.5 text-[12px] font-light leading-[1.5] text-black/55 dark:text-white/55">
                       {gap?.why ?? (source.rivalsListed.length ? `Lists ${source.rivalsListed.join(", ")}.` : source.host)}
                     </p>
                     {source.status === "missing_you" && (

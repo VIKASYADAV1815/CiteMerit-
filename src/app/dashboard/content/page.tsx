@@ -32,14 +32,14 @@ export default function ContentPage({ searchParams }: { searchParams: Promise<{ 
                   <li key={d.id}>
                     <Link
                       href={`/dashboard/content?draft=${d.id}`}
-                      className={`block rounded-[10px] px-2.5 py-2 no-underline ${d.id === selected.id ? "bg-[#f2f3f6]" : "hover:bg-[#f7f8fa]"}`}
+                      className={`block rounded-[10px] px-2.5 py-2 no-underline ${d.id === selected.id ? "bg-[#f2f3f6] dark:bg-white/10" : "hover:bg-[#f7f8fa] dark:hover:bg-white/5"}`}
                     >
                       <div className="flex items-center gap-1.5">
                         <Pill>{KIND[d.kind] ?? d.kind}</Pill>
                         {d.status !== "draft" && <Pill tone="green">{d.status}</Pill>}
                       </div>
-                      <div className="mt-1 truncate text-[12.5px] font-medium text-[#141416]">{d.title}</div>
-                      <div className="text-[11px] text-black/40">{formatDate(d.updatedAt)}</div>
+                      <div className="mt-1 truncate text-[12.5px] font-medium text-[#141416] dark:text-white">{d.title}</div>
+                      <div className="text-[11px] text-black/40 dark:text-white/40">{formatDate(d.updatedAt)}</div>
                     </Link>
                   </li>
                 ))}

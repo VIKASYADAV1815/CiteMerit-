@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { enabledEngines } from "@/lib/scan/engines";
 import { getDashboardContext, loadLatestScan } from "@/lib/dashboard/data";
 
 export const metadata: Metadata = {
@@ -20,7 +21,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     <DashboardShell
       email={context.state === "ready" ? context.email : null}
       brand={brand ? { id: brand.id, name: brand.name, domain: brand.domain } : null}
-      scan={scan ? { status: scan.status, done: scan.tasks.done + scan.tasks.failed, total, finishedAt: scan.finishedAt } : null}
+      scan={scan ? { status: scan.status, done: scan.tasks.done + scan.tasks.failed, total, finishedAt: scan.finishedAt, scanId: scan.id } : null}
+      engines={enabledEngines().map((e) => e.label)}
     >
       {children}
     </DashboardShell>

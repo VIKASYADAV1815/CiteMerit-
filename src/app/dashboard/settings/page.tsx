@@ -31,12 +31,12 @@ export default function SettingsPage() {
             }
           />
           <dl className="m-0 mb-3 grid grid-cols-[150px_1fr] gap-x-3 gap-y-2 text-[12.5px]">
-            <dt className="text-black/45">Websites</dt>
-            <dd className="m-0 text-[#141416]">Up to {billing.limits.brands}</dd>
-            <dt className="text-black/45">Buyer questions</dt>
-            <dd className="m-0 text-[#141416]">Up to {billing.limits.prompts}</dd>
-            <dt className="text-black/45">Scans per month</dt>
-            <dd className="m-0 text-[#141416]">{billing.limits.scansPerMonth || "None on this plan"}</dd>
+            <dt className="text-black/45 dark:text-white/45">Websites</dt>
+            <dd className="m-0 text-[#141416] dark:text-white">Up to {billing.limits.brands}</dd>
+            <dt className="text-black/45 dark:text-white/45">Buyer questions</dt>
+            <dd className="m-0 text-[#141416] dark:text-white">Up to {billing.limits.prompts}</dd>
+            <dt className="text-black/45 dark:text-white/45">Scans per month</dt>
+            <dd className="m-0 text-[#141416] dark:text-white">{billing.limits.scansPerMonth || "None on this plan"}</dd>
           </dl>
           <div className="flex flex-wrap gap-2">
             {Object.values(PLANS).map((p) => (
@@ -64,29 +64,29 @@ export default function SettingsPage() {
               }
             />
             <dl className="m-0 grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-[12.5px]">
-              <dt className="text-black/45">Name</dt>
-              <dd className="m-0 font-medium text-[#141416]">{brand.name}</dd>
-              <dt className="text-black/45">Website</dt>
-              <dd className="m-0 text-[#141416]">{brand.domain}</dd>
-              <dt className="text-black/45">Category</dt>
-              <dd className="m-0 text-[#141416]">{brand.category || "–"}</dd>
-              <dt className="text-black/45">What it does</dt>
-              <dd className="m-0 text-[#141416]">{brand.summary || "–"}</dd>
+              <dt className="text-black/45 dark:text-white/45">Name</dt>
+              <dd className="m-0 font-medium text-[#141416] dark:text-white">{brand.name}</dd>
+              <dt className="text-black/45 dark:text-white/45">Website</dt>
+              <dd className="m-0 text-[#141416] dark:text-white">{brand.domain}</dd>
+              <dt className="text-black/45 dark:text-white/45">Category</dt>
+              <dd className="m-0 text-[#141416] dark:text-white">{brand.category || "–"}</dd>
+              <dt className="text-black/45 dark:text-white/45">What it does</dt>
+              <dd className="m-0 text-[#141416] dark:text-white">{brand.summary || "–"}</dd>
             </dl>
           </Card>
           <Card>
             <CardTitle title="Account" />
             <dl className="m-0 grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-[12.5px]">
-              <dt className="text-black/45">Signed in as</dt>
-              <dd className="m-0 text-[#141416]">{email}</dd>
-              <dt className="text-black/45">Weekly email</dt>
-              <dd className="m-0 flex flex-wrap items-center gap-2 text-[#141416]">
+              <dt className="text-black/45 dark:text-white/45">Signed in as</dt>
+              <dd className="m-0 text-[#141416] dark:text-white">{email}</dd>
+              <dt className="text-black/45 dark:text-white/45">Weekly email</dt>
+              <dd className="m-0 flex flex-wrap items-center gap-2 text-[#141416] dark:text-white">
                 <span>{weeklyEmail ? "On, every Monday after the weekly scan" : "Off"}</span>
                 <ApiButton url="/api/workspace/weekly-email" method="PATCH" body={{ on: !weeklyEmail }} label={weeklyEmail ? "Turn off" : "Turn on"} busyLabel="Saving" />
               </dd>
             </dl>
             <form action="/auth/signout" method="post" className="mt-4">
-              <button type="submit" className="rounded-[9px] bg-[#f2f3f6] px-2.5 py-1.5 text-[11.5px] font-medium text-[#141416] hover:bg-[#e8e9ee]">
+              <button type="submit" className="rounded-[9px] bg-[#f2f3f6] px-2.5 py-1.5 text-[11.5px] font-medium text-[#141416] dark:text-white hover:bg-[#e8e9ee]">
                 Sign out
               </button>
             </form>
@@ -100,15 +100,15 @@ export default function SettingsPage() {
               {setup.competitors.length ? (
                 setup.competitors.map((c) => <Pill key={c.id}>{c.name}</Pill>)
               ) : (
-                <span className="text-[12.5px] text-black/45">None yet.</span>
+                <span className="text-[12.5px] text-black/45 dark:text-white/45">None yet.</span>
               )}
             </div>
           </Card>
           <Card>
             <CardTitle title="Buyer questions" hint={`${setup.prompts.filter((p) => p.active).length} active`} />
-            <ul className="m-0 list-none space-y-1.5 p-0 text-[12.5px] text-[#141416]">
+            <ul className="m-0 list-none space-y-1.5 p-0 text-[12.5px] text-[#141416] dark:text-white">
               {setup.prompts.map((p) => (
-                <li key={p.id} className={p.active ? "" : "text-black/35 line-through"}>
+                <li key={p.id} className={p.active ? "" : "text-black/35 line-through dark:text-white/35"}>
                   {p.text}
                 </li>
               ))}
@@ -125,13 +125,13 @@ export default function SettingsPage() {
           {readiness && (
             <ul className="m-0 list-none space-y-2 p-0">
               {readiness.items.map((item) => (
-                <li key={item.id} className="rounded-[12px] bg-[#f7f8fa] px-3.5 py-2.5">
+                <li key={item.id} className="rounded-[12px] bg-[#f7f8fa] px-3.5 py-2.5 dark:bg-white/[0.03]">
                   <div className="flex flex-wrap items-center gap-2">
                     <Pill tone={TONE[item.status]}>{item.status}</Pill>
-                    <span className="text-[12.5px] font-medium text-[#141416]">{item.label}</span>
+                    <span className="text-[12.5px] font-medium text-[#141416] dark:text-white">{item.label}</span>
                   </div>
-                  <p className="m-0 mt-1 text-[12px] font-light leading-[1.5] text-black/55">{item.detail}</p>
-                  {item.fix && <p className="m-0 mt-1 text-[12px] leading-[1.5] text-[#141416]">Fix: {item.fix}</p>}
+                  <p className="m-0 mt-1 text-[12px] font-light leading-[1.5] text-black/55 dark:text-white/55">{item.detail}</p>
+                  {item.fix && <p className="m-0 mt-1 text-[12px] leading-[1.5] text-[#141416] dark:text-white">Fix: {item.fix}</p>}
                 </li>
               ))}
             </ul>
