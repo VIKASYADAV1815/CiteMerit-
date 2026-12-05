@@ -36,12 +36,16 @@ export async function POST(request: NextRequest) {
     if (!member) return Response.json({ error: "No workspace found. Sign out and sign in again." }, { status: 409 });
     const workspaceId = member.workspace_id as string;
 
-    const fields = { name: setup.name, summary: setup.summary || null, category: setup.category || null, audience: setup.audience || null };
+    const fields = { name: setup.name, domain: setup.domain, summary: setup.summary || null, category: setup.category || null, audience: setup.audience || null };
+    /* The one brand this workspace already set up, if any — not matched by domain, so editing
+       the domain (e.g. from the "Edit setup" link) updates it in place instead of silently
+       creating a second brand that the UI never shows (it always picks the oldest one). */
     const { data: existing } = await db
       .from("brands")
       .select("id")
       .eq("workspace_id", workspaceId)
-      .eq("domain", setup.domain)
+      .order("created_at")
+      .limit(1)
       .maybeSingle();
 
     const usage = await loadWorkspaceUsage(db, workspaceId);
@@ -64,7 +68,7 @@ export async function POST(request: NextRequest) {
     } else {
       const { data: created, error } = await db
         .from("brands")
-        .insert({ workspace_id: workspaceId, domain: setup.domain, ...fields })
+        .insert({ workspace_id: workspaceId, ...fields })
         .select("id")
         .single();
       if (error || !created) throw new Error(`create brand: ${error?.message}`);
