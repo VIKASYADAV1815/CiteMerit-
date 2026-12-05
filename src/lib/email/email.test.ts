@@ -7,7 +7,7 @@ describe("email templates", () => {
   it("welcomes a waitlist signup and escapes what they typed", () => {
     const email = waitlistWelcome(`<script>alert(1)</script>.com`);
     expect(email.subject).toBe("You're on the CiteMerit waitlist");
-    expect(email.html).toContain("You&#39;re on the list.");
+    expect(email.html).toContain("you&#39;re on the list.");
     expect(email.html).not.toContain("<script>");
     expect(email.html).toContain("&lt;script&gt;");
     expect(email.text).toContain("<script>alert(1)</script>.com");

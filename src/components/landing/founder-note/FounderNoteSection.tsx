@@ -26,8 +26,8 @@ export function FounderNoteSection() {
             </p>
             <p className="m-0">
               I&apos;m building it to turn that answer into a few honest actions
-              each week, with drafts you review yourself. No bot accounts and no
-              promised rankings.
+              each week, with drafts you review and send yourself &mdash; real
+              numbers from your own scans, not a guess.
             </p>
           </div>
 

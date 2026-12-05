@@ -5,7 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { signInLink, waitlistWelcome } from "../src/lib/email/templates";
+import { firstPurchaseWelcome, signInLink, waitlistWelcome } from "../src/lib/email/templates";
 
 const previews = path.join("drafts", "email-preview");
 fs.mkdirSync(previews, { recursive: true });
@@ -13,6 +13,7 @@ const local = { assetBase: "../../public/email" };
 
 const files: [string, string][] = [
   [path.join(previews, "waitlist-welcome.html"), waitlistWelcome("snapicon.dev", local).html],
+  [path.join(previews, "first-purchase-welcome.html"), firstPurchaseWelcome("Pro", local).html],
   [path.join(previews, "sign-in-link.html"), signInLink("https://www.citemerit.com/auth/callback?next=/dashboard", local).html],
   [path.join("supabase", "templates", "magic-link.html"), signInLink().html],
 ];

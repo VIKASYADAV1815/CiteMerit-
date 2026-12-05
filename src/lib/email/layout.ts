@@ -29,6 +29,10 @@ export interface EmailContent {
   paragraphs: string[];
   /* Short titled lists, e.g. "What changed" or "This week's actions" */
   sections?: { heading: string; items: string[] }[];
+  /* A full-width illustration between the intro text and the feature cards, e.g. workflow.png */
+  image?: { file: string; width: number; height: number };
+  /* Short feature highlights shown as cards, stacked on top of each other (email-safe, no CSS grid) */
+  cards?: { title: string; body: string }[];
   button?: { label: string; href: string };
   /* Small grey line under the button */
   note?: string;
@@ -62,6 +66,32 @@ ${section.items
 </table>`
     )
     .join("\n");
+
+  const image = content.image
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 4px;">
+  <tr><td align="center" style="padding:0;line-height:0;">
+    <img src="${assetBase}/${content.image.file}" width="${content.image.width}" height="${content.image.height}" alt="" style="display:block;width:100%;max-width:${content.image.width}px;height:auto;border:0;">
+  </td></tr>
+</table>`
+    : "";
+
+  const cards = (content.cards ?? [])
+    .map(
+      (card) => `  <tr><td style="padding:0 0 10px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid rgba(0,0,0,0.08);border-radius:12px;">
+      <tr><td style="padding:16px 18px;">
+        <p style="margin:0 0 4px;font-family:${FONT};font-size:14.5px;font-weight:500;color:${INK};">${escapeHtml(card.title)}</p>
+        <p style="margin:0;font-family:${FONT};font-size:13.5px;line-height:1.55;color:${MUTED};">${escapeHtml(card.body)}</p>
+      </td></tr>
+    </table>
+  </td></tr>`
+    )
+    .join("\n");
+  const cardsTable = cards
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;">
+${cards}
+</table>`
+    : "";
 
   const button = content.button
     ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;">
@@ -104,10 +134,7 @@ a{color:${INK};}
   </td></tr>
   <tr><td class="cm-pad" style="padding:30px 40px 0;">
     <h1 class="cm-h1" style="margin:0 0 14px;font-family:${FONT};font-size:28px;font-weight:500;line-height:1.18;letter-spacing:-0.025em;color:${INK};">${escapeHtml(content.heading)}</h1>
-    ${paragraphs}
-    ${sections}
-    ${button}
-    ${note}
+    ${[paragraphs, image, sections, cardsTable, button, note].filter(Boolean).join("\n    ")}
   </td></tr>
   <tr><td class="cm-pad" style="padding:40px 40px 44px;">
     <div style="height:1px;line-height:1px;background-color:rgba(0,0,0,0.08);">&nbsp;</div>
@@ -129,6 +156,7 @@ export function renderText(content: EmailContent): string {
     "",
     ...content.paragraphs.flatMap((p) => [p, ""]),
     ...(content.sections ?? []).filter((x) => x.items.length).flatMap((x) => [x.heading.toUpperCase(), ...x.items.map((i) => `- ${i}`), ""]),
+    ...(content.cards ?? []).flatMap((c) => [c.title, c.body, ""]),
     ...(content.button ? [`${content.button.label}: ${content.button.href}`, ""] : []),
     ...(content.note ? [content.note, ""] : []),
     "--",
