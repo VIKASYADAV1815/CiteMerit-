@@ -47,7 +47,7 @@ export default function SourceGapsPage() {
                         cited {source.citedIn}×
                         <span className="flex items-center gap-1">
                           {source.engines.map((e) => (
-                            <EngineLogo key={e} label={e} size={13} />
+                            <EngineLogo key={e} label={e} size={16} />
                           ))}
                         </span>
                       </span>

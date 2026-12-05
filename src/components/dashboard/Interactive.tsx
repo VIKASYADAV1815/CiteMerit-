@@ -55,7 +55,7 @@ export function ApiButton({
           if (goTo) router.push(goTo);
           else router.refresh();
         }}
-        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85 dark:bg-white dark:text-[#141416]" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
+        className={`${BUTTON} ${primary ? "bg-[#E85D26] text-white hover:opacity-85" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
       >
         {busy ? busyLabel ?? "Working" : label}
       </button>
@@ -145,7 +145,7 @@ export function DraftEditor({ draft }: { draft: { id: string; title: string; bod
         className="w-full resize-y rounded-[10px] bg-[#f5f6f8] px-3 py-2.5 font-mono text-[12.5px] leading-[1.6] text-[#141416] focus:outline-none focus:ring-2 focus:ring-[#E85D26]/20 dark:bg-white/[0.06] dark:text-white"
       />
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={!dirty || state === "saving"} onClick={() => save()} className={`${BUTTON} bg-[#141416] text-white hover:opacity-85`}>
+        <button type="button" disabled={!dirty || state === "saving"} onClick={() => save()} className={`${BUTTON} bg-[#E85D26] text-white hover:opacity-85`}>
           Save
         </button>
         <button
@@ -231,7 +231,7 @@ export function BillingButton({
           }
           window.location.href = result.data.url;
         }}
-        className={`${BUTTON} ${primary ? "bg-[#141416] text-white hover:opacity-85 dark:bg-white dark:text-[#141416]" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
+        className={`${BUTTON} ${primary ? "bg-[#E85D26] text-white hover:opacity-85" : "bg-[#f2f3f6] text-[#141416] hover:bg-[#e8e9ee] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"}`}
       >
         {busy ? busyLabel ?? "Working" : label}
       </button>

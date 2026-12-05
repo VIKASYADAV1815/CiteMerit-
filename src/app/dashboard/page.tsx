@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Lightbulb } from "lucide-react";
 import { ActionCard } from "@/components/dashboard/ActionCard";
+import { MiniWorkflow } from "@/components/dashboard/MiniWorkflow";
 import { TrendChart } from "@/components/dashboard/TrendChart";
 import { withBrand } from "@/components/dashboard/Gate";
 import { Card, CardTitle, CompetitorLogo, EmptyState, formatDate, Pill, Stat } from "@/components/dashboard/ui";
@@ -24,31 +26,40 @@ export default function OverviewPage() {
 
     return (
       <div className="space-y-4">
-        <Card>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="m-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-black/40 dark:text-white/40">
-                {brand.name} · {brand.domain}
-              </p>
-              <h2 className="m-0 mt-1 text-[22px] font-medium leading-[1.15] tracking-[-0.025em] text-[#141416] dark:text-white sm:text-[24px]">
-                Welcome back, {firstName.charAt(0).toUpperCase() + firstName.slice(1)}
-              </h2>
-              <p className="m-0 mt-1 max-w-[520px] text-[12.5px] font-light leading-[1.5] text-black/55 dark:text-white/50">
-                {s
-                  ? `Named in ${s.named} of ${s.answers} answers (${s.namedRate}%) as of the scan on ${formatDate(report?.scan?.finishedAt ?? report?.scan?.createdAt)}.`
-                  : scanning
-                    ? "Your first scan is running now."
-                    : "Run your first scan to see where AI leaves you out."}
-              </p>
-            </div>
-            <Link
-              href="/dashboard/actions"
-              className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-[9px] bg-[#141416] px-3.5 text-[12px] font-medium text-white no-underline transition-opacity hover:opacity-85 dark:bg-white dark:text-[#141416]"
-            >
-              Open this week&apos;s plan
-            </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+          <div className="min-w-0">
+            <p className="m-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-black/40 dark:text-white/40">
+              {brand.name} · {brand.domain}
+            </p>
+            <h2 className="m-0 mt-1 text-[22px] font-medium leading-[1.15] tracking-[-0.025em] text-[#141416] dark:text-white sm:text-[24px]">
+              Welcome back, {firstName.charAt(0).toUpperCase() + firstName.slice(1)}
+            </h2>
+            <p className="m-0 mt-1 max-w-[520px] text-[12.5px] font-light leading-[1.5] text-black/55 dark:text-white/50">
+              {s
+                ? `Named in ${s.named} of ${s.answers} answers (${s.namedRate}%) as of the scan on ${formatDate(report?.scan?.finishedAt ?? report?.scan?.createdAt)}.`
+                : scanning
+                  ? "Your first scan is running now."
+                  : "Run your first scan to see where AI leaves you out."}
+            </p>
           </div>
-        </Card>
+          <MiniWorkflow />
+          <Link
+            href="/dashboard/actions"
+            className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-[9px] bg-[#E85D26] px-3.5 text-[12px] font-medium text-white no-underline transition-opacity hover:opacity-85"
+          >
+            Open this week&apos;s plan
+          </Link>
+        </div>
+
+        {actions.length > 0 && (
+          <div className="flex items-start gap-2.5 px-1 text-[12.5px] text-black/65 dark:text-white/65">
+            <Lightbulb className="mt-[1px] h-[15px] w-[15px] shrink-0 text-[#E85D26]" />
+            <p className="m-0">
+              <span className="font-medium text-[#141416] dark:text-white">Top suggestion:</span> {actions[0].title}
+              {actions[0].why ? ` — ${actions[0].why}` : ""}
+            </p>
+          </div>
+        )}
 
         {scanning && (
           <Card>

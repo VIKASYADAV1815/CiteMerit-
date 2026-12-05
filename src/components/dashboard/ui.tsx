@@ -56,7 +56,7 @@ export function EmptyState({ title, body, href, cta }: { title: string; body: Re
         {href && cta && (
           <Link
             href={href}
-            className="mt-4 inline-flex rounded-[10px] bg-[#141416] px-4 py-2 text-[12.5px] font-medium text-white no-underline transition-opacity hover:opacity-85 dark:bg-white dark:text-[#141416]"
+            className="mt-4 inline-flex rounded-[10px] bg-[#E85D26] px-4 py-2 text-[12.5px] font-medium text-white no-underline transition-opacity hover:opacity-85"
           >
             {cta}
           </Link>
@@ -102,20 +102,21 @@ function PerplexityMark({ className = "h-full w-full" }: { className?: string })
   );
 }
 
-const ENGINE_MARKS: { test: RegExp; Icon: typeof OpenAiMark; bg: string }[] = [
-  { test: /openai|chatgpt/i, Icon: OpenAiMark, bg: "bg-[#10A37F] text-white" },
-  { test: /gemini/i, Icon: GeminiMark, bg: "bg-[#4285F4] text-white" },
-  { test: /perplexity/i, Icon: PerplexityMark, bg: "bg-[#20808D] text-white" },
+const ENGINE_MARKS: { test: RegExp; Icon: typeof OpenAiMark }[] = [
+  { test: /openai|chatgpt/i, Icon: OpenAiMark },
+  { test: /gemini/i, Icon: GeminiMark },
+  { test: /perplexity/i, Icon: PerplexityMark },
 ];
 
-/* A small round logo for whichever engine a label names ("OpenAI API", "openai", ...). Falls
-   back to nothing (just the text) for a label that matches none, rather than guessing. */
-export function EngineLogo({ label, size = 16 }: { label: string; size?: number }) {
+/* A small logo for whichever engine a label names ("OpenAI API", "openai", ...). Plain
+   monochrome mark, no background box, so it reads like the engine's own icon rather than a
+   colored badge. Falls back to nothing (just the text) for a label that matches none. */
+export function EngineLogo({ label, size = 16, className = "" }: { label: string; size?: number; className?: string }) {
   const match = ENGINE_MARKS.find((m) => m.test.test(label));
   if (!match) return null;
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full p-[3px] ${match.bg}`}
+      className={`inline-flex shrink-0 items-center justify-center text-[#141416] dark:text-white ${className}`}
       style={{ width: size, height: size }}
     >
       <match.Icon />

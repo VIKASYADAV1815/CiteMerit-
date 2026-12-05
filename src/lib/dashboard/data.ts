@@ -141,15 +141,26 @@ export async function loadTrend(brandId: string): Promise<Trend | null> {
     .limit(12);
   if (!scans?.length) return null;
 
-  const counted = await Promise.all(
-    scans.map(async (scan) => {
-      const [all, named] = await Promise.all([
-        db.from("answers").select("id", { count: "exact", head: true }).eq("scan_id", scan.id),
-        db.from("answers").select("id", { count: "exact", head: true }).eq("scan_id", scan.id).eq("brand_named", true),
-      ]);
-      return { id: scan.id, at: scan.finished_at ?? scan.created_at, answers: all.count ?? 0, named: named.count ?? 0 };
-    })
-  );
+  /* One query for every scan's answers (not one pair of count queries per scan — that was up
+     to 24 separate round trips competing for the same connection pool slots). */
+  const { data: answerRows } = await db
+    .from("answers")
+    .select("scan_id, brand_named")
+    .in(
+      "scan_id",
+      scans.map((s) => s.id)
+    );
+  const counts = new Map<string, { answers: number; named: number }>();
+  for (const row of answerRows ?? []) {
+    const bucket = counts.get(row.scan_id) ?? { answers: 0, named: 0 };
+    bucket.answers += 1;
+    if (row.brand_named) bucket.named += 1;
+    counts.set(row.scan_id, bucket);
+  }
+  const counted = scans.map((scan) => {
+    const bucket = counts.get(scan.id) ?? { answers: 0, named: 0 };
+    return { id: scan.id, at: scan.finished_at ?? scan.created_at, answers: bucket.answers, named: bucket.named };
+  });
   const oldest = scans[scans.length - 1].created_at;
   const { data: done } = await db
     .from("actions")

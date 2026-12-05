@@ -143,7 +143,6 @@ function SidebarContent({ pathname, brand, email, scan, onNavigate }: Omit<Shell
         <div className="flex items-center gap-2.5 px-2 py-0.5">
           <span className="inline-grid h-[32px] w-[32px] shrink-0 place-items-center rounded-[9px] bg-white text-[12px] font-medium text-[#141416] dark:bg-white/10 dark:text-white">{initial}</span>
           <div className="min-w-0 flex-1 truncate text-[11.5px] font-light text-black/55 dark:text-white/55">{email ?? "Not signed in"}</div>
-          <ThemeToggle />
           {email && (
             <form action="/auth/signout" method="post" className="shrink-0">
               <button type="submit" className="rounded-[7px] px-2 py-1 text-[10.5px] font-medium text-black/45 dark:text-white/45 transition-colors hover:bg-black/[0.05] hover:text-[#141416] dark:hover:bg-white/10 dark:hover:text-white">
@@ -164,7 +163,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[7px] text-black/45 transition-colors hover:bg-black/[0.05] hover:text-[#141416] dark:text-white/45 dark:hover:bg-white/10 dark:hover:text-white"
+      className="inline-grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[10px] bg-white text-[#E85D26] transition-colors hover:bg-[#f6f7f9] dark:bg-white/10 dark:hover:bg-white/15"
     >
       {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
     </button>
@@ -272,7 +271,10 @@ export function DashboardShell({ email, brand, scan, engines, children }: ShellP
                   <p className="m-0 hidden truncate text-[12px] font-light text-black/45 dark:text-white/45 sm:block">{meta.subtitle}</p>
                 </div>
               </div>
-              <RunScanButton brandId={brand?.id ?? null} domain={brand?.domain ?? null} engines={engines} busy={busy} />
+              <div className="flex shrink-0 items-center gap-2">
+                <ThemeToggle />
+                <RunScanButton brandId={brand?.id ?? null} domain={brand?.domain ?? null} engines={engines} busy={busy} />
+              </div>
             </div>
           </header>
 
