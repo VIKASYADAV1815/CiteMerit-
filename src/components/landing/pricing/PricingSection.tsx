@@ -20,6 +20,23 @@ interface PlanSpec {
 
 const PLANS: PlanSpec[] = [
   {
+    id: "free",
+    name: "Free",
+    tagline: "Set up your product and look around before you pay for anything.",
+    monthlyPrice: 0,
+    yearlyMonthlyEquivalent: 0,
+    yearlyTotal: "",
+    ctaLabel: "Join waitlist",
+    limitsSummary: "1 domain · 3 prompts · no scans yet",
+    features: [
+      { label: "Set up your product and buyer questions" },
+      { label: "See every dashboard screen" },
+      { label: "AI-readiness check" },
+      { label: "Weekly AI visibility scan", detail: "Needs a paid plan" },
+      { label: "Source gaps & actions", detail: "Needs a paid plan" },
+    ],
+  },
+  {
     id: "starter",
     name: "Starter",
     tagline: "For a solo founder who wants to know where AI leaves them out.",
@@ -177,8 +194,8 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* 3 Detailed Architectural Pricing Cards (Matching Site #e4e5e9 p-1 Shell, Zero Drop Shadows) */}
-        <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {/* 4 Detailed Architectural Pricing Cards (Matching Site #e4e5e9 p-1 Shell, Zero Drop Shadows) */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((plan) => {
             const displayPrice =
               period === "yearly"
@@ -208,7 +225,7 @@ export function PricingSection() {
                         </span>
                       ) : (
                         <span className="font-mono text-[10px] text-black/35">
-                          {plan.id === "starter" ? "Solo" : "Teams"}
+                          {plan.id === "free" ? "Preview" : plan.id === "starter" ? "Solo" : "Teams"}
                         </span>
                       )}
                     </div>
@@ -229,6 +246,8 @@ export function PricingSection() {
                     <div className="mt-1 font-mono text-[10.5px] text-black/40">
                       {plan.id === "agency"
                         ? "Not available yet"
+                        : plan.id === "free"
+                        ? "Always free"
                         : period === "yearly"
                         ? plan.yearlyTotal
                         : "Planned price · not on sale yet"}
