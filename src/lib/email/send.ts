@@ -3,6 +3,13 @@ import { SUPPORT_EMAIL } from "./layout";
 
 export const FROM = "CiteMerit <hello@citemerit.com>";
 
+export interface EmailAttachment {
+  filename: string;
+  content: string;
+  content_id?: string;
+  content_type?: string;
+}
+
 /* Sends through the Resend API. Returns false (and logs) instead of throwing, so a mail problem
    never breaks the action that triggered it. */
 export async function sendEmail(
@@ -12,7 +19,13 @@ export async function sendEmail(
     key = process.env.RESEND_API_KEY,
     send = fetch,
     headers,
-  }: { key?: string; send?: typeof fetch; headers?: Record<string, string> } = {}
+    attachments,
+  }: {
+    key?: string;
+    send?: typeof fetch;
+    headers?: Record<string, string>;
+    attachments?: EmailAttachment[];
+  } = {}
 ): Promise<boolean> {
   if (!key) {
     console.error("email not sent: RESEND_API_KEY is not set");
@@ -30,6 +43,7 @@ export async function sendEmail(
         html: email.html,
         text: email.text,
         ...(headers ? { headers } : {}),
+        ...(attachments?.length ? { attachments } : {}),
       }),
     });
     if (!response.ok) {

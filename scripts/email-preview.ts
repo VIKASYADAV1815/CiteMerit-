@@ -9,7 +9,7 @@ import { firstPurchaseWelcome, signInLink, waitlistWelcome } from "../src/lib/em
 
 const previews = path.join("drafts", "email-preview");
 fs.mkdirSync(previews, { recursive: true });
-const local = { assetBase: "../../public/email" };
+const local = { assetBase: "../../public/email", name: "Vikash" };
 
 const files: [string, string][] = [
   [path.join(previews, "waitlist-welcome.html"), waitlistWelcome("snapicon.dev", local).html],
