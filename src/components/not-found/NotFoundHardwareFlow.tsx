@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Compass, Unlink2 } from "lucide-react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import {
   HardwareScrews,
   MagneticHousing,
@@ -31,15 +31,10 @@ export function NotFoundHardwareFlow() {
         <div className="mb-8 flex justify-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[#141416] no-underline transition-opacity hover:opacity-75"
+            className="inline-flex items-center gap-2 no-underline transition-opacity hover:opacity-75"
           >
-            <BrandMark className="h-[27px] w-[27px]" />
-            <span
-              translate="no"
-              className="text-[15px] font-medium tracking-[-0.02em] text-[#141416]"
-            >
-              CiteMerit
-            </span>
+            <BrandMark className="h-[18px] w-auto" />
+            <BrandWordmark className="text-[19px]" />
           </Link>
         </div>
 

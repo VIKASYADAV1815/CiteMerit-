@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Compass, FileText, Globe, LayoutGrid, ListChecks, Menu, MessageSquareQuote, Moon, RotateCw, Settings, Sun, X } from "lucide-react";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import { ScanLoaderOverlay } from "./ScanLoaderOverlay";
 
 export interface ShellProps {
@@ -78,9 +78,9 @@ function SidebarContent({ pathname, brand, email, scan, onNavigate }: Omit<Shell
     <div className="flex h-full flex-col justify-between px-3.5 py-5">
       <div>
         <div className="flex items-center justify-between px-2">
-          <Link href="/" onClick={onNavigate} className="inline-flex items-center gap-2 text-[#141416] dark:text-white no-underline transition-opacity hover:opacity-75">
-            <BrandMark className="h-[26px] w-[26px]" />
-            <span translate="no" className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416] dark:text-white">CiteMerit</span>
+          <Link href="/" onClick={onNavigate} className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-75">
+            <BrandMark className="h-[15px] w-auto" />
+            <BrandWordmark darkInvert className="text-[16px]" />
           </Link>
           <span className="rounded-[6px] bg-white/90 px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-[#E85D26] dark:bg-white/10">Early access</span>
         </div>

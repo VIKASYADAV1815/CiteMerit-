@@ -1,6 +1,6 @@
 import "./footer-glow.css";
 import Link from "next/link";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 
 const COLUMNS = [
   {
@@ -45,10 +45,10 @@ export function Footer() {
           <div className="dh-footer-brand-block">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[15.5px] font-medium tracking-[-0.02em] text-[#141416] no-underline"
+              className="inline-flex items-center gap-2 no-underline"
             >
-              <BrandMark className="h-[27px] w-[27px]" />
-              <span translate="no">CiteMerit</span>
+              <BrandMark className="h-[17px] w-auto" />
+              <BrandWordmark className="text-[18px]" />
             </Link>
             <p>
               AEO for founders: see where AI leaves you out,
@@ -76,7 +76,7 @@ export function Footer() {
       <div className="dh-footer-bottom-zone" aria-hidden="true">
         <div className="dh-footer-wordmark-wrap">
           <div translate="no" className="dh-footer-wordmark">
-            CiteMerit
+            Citemerit
           </div>
         </div>
       </div>

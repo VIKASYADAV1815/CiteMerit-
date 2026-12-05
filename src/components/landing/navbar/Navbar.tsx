@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 
 const NAV_LINKS = [
   { label: "Citations", href: "#visibility-gap" },
@@ -27,13 +27,8 @@ export function Navbar() {
           href="/"
           className="inline-flex items-center gap-2 justify-self-start text-white no-underline transition-opacity hover:opacity-90 sm:gap-2.5"
         >
-          <BrandMark onOrange className="h-[25px] w-[25px] sm:h-[28px] sm:w-[28px]" />
-          <span
-            translate="no"
-            className="font-['Open_Runde',system-ui,sans-serif] text-[19px] leading-none font-medium tracking-[-0.032em] text-white sm:text-[22px]"
-          >
-            CiteMerit
-          </span>
+          <BrandMark onOrange className="h-[18px] w-auto sm:h-[21px]" />
+          <BrandWordmark onOrange className="text-[20px] sm:text-[23px]" />
         </Link>
 
         {/* Center Nav Links with Smooth Framer Motion Sliding Translucent Hover Box */}

@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import {
   HardwareScrews,
   METALLIC_PLATE_STYLE,
@@ -266,15 +266,10 @@ export function OnboardingWizard({
       <header className="mx-auto flex h-[72px] max-w-[920px] items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[#141416] no-underline transition-opacity hover:opacity-75"
+          className="inline-flex items-center gap-2 no-underline transition-opacity hover:opacity-75"
         >
-          <BrandMark className="h-[26px] w-[26px]" />
-          <span
-            translate="no"
-            className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"
-          >
-            CiteMerit
-          </span>
+          <BrandMark className="h-[17px] w-auto" />
+          <BrandWordmark className="text-[18px]" />
         </Link>
 
         {/* Compact 3-Step Indicator */}

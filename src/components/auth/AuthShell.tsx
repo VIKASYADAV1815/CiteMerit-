@@ -7,8 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Check, Eye, EyeOff, Link2, Lock, Mail, User } from "lucide-react";
 import { DitherField } from "@/components/ui/dither-field/dither-field";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
-import { METALLIC_PLATE_STYLE } from "@/components/landing/visibility-gap/HardwarePrimitives";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 
 function GoogleColorIcon() {
   return (
@@ -33,10 +32,10 @@ function GoogleColorIcon() {
   );
 }
 
-/* Machined brushed-aluminum app emblem inside subtle dot-matrix halo (100% CiteMerit hardware DNA) */
+/* Clean floating app mark inside subtle dot-matrix halo (no box) */
 function BrushedAuthEmblem() {
   return (
-    <div className="relative mx-auto flex h-[64px] w-[64px] items-center justify-center">
+    <div className="relative mx-auto flex h-[56px] w-[88px] items-center justify-center">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-35"
@@ -50,12 +49,7 @@ function BrushedAuthEmblem() {
             "radial-gradient(circle at center, black 26%, transparent 72%)",
         }}
       />
-      <div
-        className="relative z-10 grid h-[44px] w-[44px] place-items-center rounded-[13px]"
-        style={METALLIC_PLATE_STYLE}
-      >
-        <BrandMark className="h-[28px] w-[28px]" />
-      </div>
+      <BrandMark className="relative z-10 h-[26px] w-auto" />
     </div>
   );
 }
@@ -133,13 +127,8 @@ export function AuthShell({
             href="/"
             className="inline-flex items-center gap-2 text-white no-underline transition-opacity hover:opacity-85"
           >
-            <BrandMark onOrange className="h-[28px] w-[28px]" />
-            <span
-              translate="no"
-              className="text-[15.5px] font-medium tracking-[-0.02em] text-white"
-            >
-              CiteMerit
-            </span>
+            <BrandMark onOrange className="h-[18px] w-auto" />
+            <BrandWordmark onOrange className="text-[19px]" />
           </Link>
 
           <Link

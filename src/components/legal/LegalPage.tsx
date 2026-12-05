@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 
 /* Shared shell for Privacy and Terms: same background and type as the rest of the site,
    plain prose rather than the landing page's visual sections. */
@@ -8,9 +8,9 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <main id="main-content" className="min-h-dvh bg-[#ededed] px-4 py-10 text-[#141416] sm:py-16">
       <div className="mx-auto max-w-[720px]">
-        <Link href="/" className="inline-flex items-center gap-2 text-[14.5px] font-medium tracking-[-0.02em] text-[#141416] no-underline">
-          <BrandMark className="h-[26px] w-[26px]" />
-          <span translate="no">CiteMerit</span>
+        <Link href="/" className="inline-flex items-center gap-2 no-underline">
+          <BrandMark className="h-[17px] w-auto" />
+          <BrandWordmark className="text-[18px]" />
         </Link>
 
         <h1 className="m-0 mt-8 text-[30px] font-medium tracking-[-0.025em] sm:text-[36px]">{title}</h1>

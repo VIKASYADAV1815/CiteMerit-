@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Link2, RotateCw, Search } from "lucide-react";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import { normalizeDomainInput } from "@/lib/audit/generateAuditReport";
 
 export function AuditTopBar({
@@ -68,15 +68,10 @@ export function AuditTopBar({
         {/* Mobile/Tablet Brand (Desktop brand lives in Sidebar) */}
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2 text-[#141416] no-underline lg:hidden"
+          className="inline-flex shrink-0 items-center gap-1.5 no-underline lg:hidden"
         >
-          <BrandMark className="h-[26px] w-[26px]" />
-          <span
-            translate="no"
-            className="hidden text-[14.5px] font-medium tracking-[-0.02em] text-[#141416] sm:inline"
-          >
-            CiteMerit
-          </span>
+          <BrandMark className="h-[16px] w-auto" />
+          <BrandWordmark className="hidden text-[16.5px] sm:inline" />
         </Link>
 
         {/* Responsive Borderless Tonal Domain Switcher */}

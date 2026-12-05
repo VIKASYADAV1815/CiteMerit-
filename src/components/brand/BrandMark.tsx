@@ -1,5 +1,8 @@
+const BRAND_MARK_PATH =
+  "M 1.00 62.74 C 0.98 72.79 4.75 82.71 11.78 89.98 C 18.83 97.27 27.63 100.47 37.61 100.93 C 54.21 101.71 68.67 93.03 77.02 78.86 C 78.77 75.90 80.45 72.27 81.75 69.09 C 83.46 64.90 86.09 54.49 91.30 53.77 C 93.92 53.40 95.70 55.25 96.96 57.28 C 104.17 68.95 97.34 96.42 116.12 98.56 C 120.11 99.02 124.35 97.93 127.38 95.22 C 132.14 90.97 133.40 84.63 134.14 78.60 C 134.77 73.46 135.28 67.95 136.60 62.94 C 137.34 60.17 139.30 55.64 141.96 54.27 C 151.89 49.13 153.25 74.99 154.03 79.98 C 154.54 83.22 155.25 86.64 156.58 89.64 C 158.36 93.65 161.28 96.49 165.47 97.90 C 169.02 99.09 172.16 99.04 175.65 97.63 C 188.95 92.26 185.35 72.79 188.76 61.38 C 191.89 50.91 196.47 42.62 205.79 36.49 C 213.22 31.61 220.54 28.47 220.57 18.01 C 220.59 8.95 213.65 1.34 204.53 1.01 C 195.76 0.69 188.31 6.97 187.06 15.67 C 186.36 20.54 187.14 25.61 186.48 30.66 C 185.50 38.16 179.04 57.15 172.68 61.40 C 164.90 66.61 162.45 51.63 161.74 47.03 C 160.33 37.79 158.30 27.42 147.14 25.87 C 143.71 25.40 140.48 26.08 137.55 27.92 C 134.02 30.13 131.83 33.56 130.23 37.31 C 127.92 42.71 124.96 63.06 117.47 62.36 C 105.49 61.24 115.05 24.18 91.95 25.77 C 79.76 26.60 76.64 39.33 73.34 48.81 C 71.81 53.21 70.05 58.23 68.02 62.40 C 65.06 68.51 60.79 73.63 55.15 77.43 C 49.63 81.14 43.52 82.61 36.91 81.92 C 20.74 80.24 15.03 59.70 26.21 48.73 C 31.91 43.14 39.75 41.84 47.06 44.95 C 50.11 46.25 52.46 48.27 55.98 48.13 C 63.50 47.84 67.71 39.16 63.19 33.11 C 60.16 29.05 52.29 26.10 47.42 25.27 C 23.00 21.07 1.05 37.33 1.00 62.74 Z";
+
 export function BrandMark({
-  className = "h-[30px] w-[30px]",
+  className = "h-[20px] w-auto",
   onOrange = false,
 }: {
   className?: string;
@@ -7,36 +10,43 @@ export function BrandMark({
 }) {
   return (
     <svg
-      viewBox="0 0 100 100"
+      viewBox="0 0 222 102"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`shrink-0 ${className}`}
+      className={`shrink-0 -translate-y-[1px] ${className}`}
       aria-hidden="true"
     >
-      {/* Crisp white squircle badge everywhere */}
-      <rect
-        x="1"
-        y="1"
-        width="98"
-        height="98"
-        rx="24"
-        fill="#FFFFFF"
-        stroke={onOrange ? "rgba(255, 255, 255, 0.25)" : "rgba(0, 0, 0, 0.08)"}
-        strokeWidth="2"
-      />
-
-      {/* Sculptural cm mark: Signal Vermilion #E85D26 "c" + #1F1F1F "m" & dot */}
-      <g transform="translate(50 52.5) scale(1.13) translate(-50 -50)">
-        <path
-          d="M 38.42 40.27 A 17.5 17.5 0 1 0 30.75 73.5 C 38.6 73.0 42.8 63.0 42.6 52.0 C 41.75 59.5 37.55 64.5 30.75 64.5 A 8.5 8.5 0 1 1 34.48 48.36 Z"
-          fill="#E85D26"
-        />
-        <path
-          d="M 30.75 73.5 C 37.55 73.0 41.75 63.0 41.75 52.0 A 13.5 13.5 0 0 1 64.25 41.94 A 13.5 13.5 0 0 1 86.75 52.0 V 73.5 H 77.75 V 52.0 A 4.5 4.5 0 0 0 68.75 52.0 V 73.5 H 59.75 V 52.0 A 4.5 4.5 0 0 0 50.75 52.0 C 50.75 64.5 43.25 73.5 30.75 73.5 Z"
-          fill="#1F1F1F"
-        />
-        <circle cx="82.25" cy="25.0" r="5.1" fill="#1F1F1F" />
-      </g>
+      <path d={BRAND_MARK_PATH} fill={onOrange ? "#FFFFFF" : "#E85D26"} />
     </svg>
+  );
+}
+
+export function BrandWordmark({
+  className = "text-[18px]",
+  onOrange = false,
+  darkInvert = false,
+}: {
+  className?: string;
+  onOrange?: boolean;
+  darkInvert?: boolean;
+}) {
+  return (
+    <span
+      translate="no"
+      className={`font-['Open_Runde',system-ui,sans-serif] leading-none font-bold tracking-[-0.032em] ${className}`}
+    >
+      <span
+        className={
+          onOrange
+            ? "text-[#000000]"
+            : darkInvert
+              ? "text-[#141416] dark:text-white"
+              : "text-[#141416]"
+        }
+      >
+        Cite
+      </span>
+      <span className={onOrange ? "text-white" : "text-[#E85D26]"}>merit</span>
+    </span>
   );
 }

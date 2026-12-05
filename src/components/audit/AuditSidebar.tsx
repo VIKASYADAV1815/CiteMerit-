@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import {
   ArrowRight,
   Bell,
@@ -128,15 +128,10 @@ export function AuditSidebar({
           <div className="flex items-center justify-between px-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[#141416] no-underline transition-opacity hover:opacity-75"
+              className="inline-flex items-center gap-1.5 no-underline transition-opacity hover:opacity-75"
             >
-              <BrandMark className="h-[26px] w-[26px]" />
-              <span
-                translate="no"
-                className="text-[14.5px] font-medium tracking-[-0.02em] text-[#141416]"
-              >
-                CiteMerit
-              </span>
+              <BrandMark className="h-[15px] w-auto" />
+              <BrandWordmark className="text-[16px]" />
             </Link>
             <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-black/45">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />

@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { sendSignInLink } from "@/app/login/actions";
-import { BrandMark } from "@/components/brand/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/brand/BrandMark";
 import { RimButton } from "@/components/ui/rim-button/rim-button";
 
 const ERRORS: Record<string, string> = {
@@ -20,8 +20,8 @@ export function LoginForm({ error }: { error?: string }) {
       <div className="w-full max-w-[400px] rounded-[20px] bg-[#e4e5e9] p-1 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.35)]">
         <div className="rounded-[16px] bg-white p-6 sm:p-8">
           <Link href="/" className="mx-auto mb-5 flex w-fit items-center gap-2 no-underline">
-            <BrandMark className="h-[28px] w-[28px]" />
-            <span translate="no" className="text-[15px] font-medium text-[#141416]">CiteMerit</span>
+            <BrandMark className="h-[18px] w-auto" />
+            <BrandWordmark className="text-[19px]" />
           </Link>
 
           <h1 className="m-0 text-center text-[22px] font-medium tracking-[-0.025em]">Sign in</h1>
